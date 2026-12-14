@@ -35,27 +35,27 @@ Las skills están en inglés. El agente te habla en el idioma de la línea `Lang
 <table>
 <tr>
 <td align="center" valign="top" width="20%">
-<img src="docs/assets/hl-1-plan-evidence.png" width="120" alt="A checklist with ticked items next to an unfolded map with a route" /><br />
+<img src="docs/assets/hl-1-plan-evidence.png" width="120" alt="Una lista con ítems tildados al lado de un mapa desplegado con un recorrido" /><br />
 <strong>Plan con evidencia</strong><br />
 Cada criterio cierra con su test o corrida en la app y el commit.
 </td>
 <td align="center" valign="top" width="20%">
-<img src="docs/assets/hl-2-separate-review.png" width="120" alt="One person hands a document to another, who inspects it with a magnifying glass" /><br />
+<img src="docs/assets/hl-2-separate-review.png" width="120" alt="Una persona le pasa un documento a otra, que lo revisa con una lupa" /><br />
 <strong>Review aparte</strong><br />
 Revisa un agente distinto del que implementó.
 </td>
 <td align="center" valign="top" width="20%">
-<img src="docs/assets/hl-3-memory.png" width="120" alt="A lighthouse standing on an open book with a bookmark" /><br />
+<img src="docs/assets/hl-3-memory.png" width="120" alt="Un faro parado sobre un libro abierto con un señalador" /><br />
 <strong>Memoria entre sesiones</strong><br />
 <code>.cazul/</code> guarda comandos, decisiones y avance para «seguí».
 </td>
 <td align="center" valign="top" width="20%">
-<img src="docs/assets/hl-4-token-estimates.png" width="120" alt="A gauge next to two bars comparing an estimate with the actual value" /><br />
+<img src="docs/assets/hl-4-token-estimates.png" width="120" alt="Un medidor al lado de dos barras que comparan lo estimado con lo real" /><br />
 <strong>Estimado contra real</strong><br />
 Cada tarea se estima en tokens y se compara con lo que costó de verdad.
 </td>
 <td align="center" valign="top" width="20%">
-<img src="docs/assets/hl-5-roles.png" width="120" alt="One coordinator box connected to three role boxes below it" /><br />
+<img src="docs/assets/hl-5-roles.png" width="120" alt="Una caja coordinadora conectada con tres cajas de roles debajo" /><br />
 <strong>Roles y modelos</strong><br />
 Implementar, revisar e investigar van al modelo que elegís para cada rol.
 </td>
@@ -104,7 +104,8 @@ flowchart TD
     R -->|Bajo: sin plan| L(["Acordás el alcance en el chat"])
     R -->|Moderado o Crítico| P["Plan: criterios, etapas y tareas"]
     P --> PA(["Aprobás el plan"])
-    L --> IT
+    L --> ITL["implement-task<br/>+ autocontrol del diff y los tests"]
+    ITL -->|review de otro agente opcional| PU
     PA --> IT["implement-task<br/>de a una tarea, delegada"]
     IT -->|siguiente tarea| IT
     IT -->|etapa terminada| RC["review-changes<br/>otro agente"]
@@ -119,7 +120,7 @@ Cuánto cuesta cada paso lo decide el riesgo:
 
 | Riesgo | Plan | Review |
 |---|---|---|
-| Bajo | No: el alcance queda en el chat | Opcional |
+| Bajo | No: el alcance queda en el chat | Autocontrol del diff y los tests; otro agente, opcional |
 | Moderado | Sí | Otro agente, enfocado |
 | Crítico | Sí | Otro agente, con comprobaciones reforzadas |
 

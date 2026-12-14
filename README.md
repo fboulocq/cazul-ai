@@ -104,7 +104,8 @@ flowchart TD
     R -->|Low: no plan| L(["You agree on the scope in the chat"])
     R -->|Moderate or Critical| P["Plan: criteria, stages and tasks"]
     P --> PA(["You approve the plan"])
-    L --> IT
+    L --> ITL["implement-task<br/>+ self-check of the diff and tests"]
+    ITL -->|review by another agent optional| PU
     PA --> IT["implement-task<br/>one task at a time, delegated"]
     IT -->|next task| IT
     IT -->|stage done| RC["review-changes<br/>a different agent"]
@@ -119,7 +120,7 @@ What each step costs depends on the risk:
 
 | Risk | Plan | Review |
 |---|---|---|
-| Low | No: the scope stays in the chat | Optional |
+| Low | No: the scope stays in the chat | Self-check of the diff and tests; another agent, optional |
 | Moderate | Yes | Another agent, focused |
 | Critical | Yes | Another agent, with reinforced checks |
 
