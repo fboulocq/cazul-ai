@@ -15,7 +15,7 @@ How to work on this project. Check here before looking for commands or documenta
 |---|---|---|
 | `flow/`, `conventions/`, `analysis/`, `communication/`, `meta/` | Skills in Markdown (`SKILL.md`) | `.claude-plugin/plugin.json` |
 | `hooks/` | Bash hooks, TSX progress band; tests in PowerShell 7 | `.claude-plugin/plugin.json` |
-| `scripts/` | PowerShell 7 (`pwsh`) | `README.md` |
+| `scripts/` | PowerShell 7 (`pwsh`) | `CONTRIBUTING.md` |
 
 ## Skills
 
@@ -48,7 +48,9 @@ Architecture: Claude Code plugin made of skills — source: `README.md`, `docs/t
 | Test plan checker | `pwsh -NoProfile -File conventions/workflow-conventions/assets/test_check_plan.ps1` | root | ✅ verified 2026-12-14; 375 scenarios |
 | Test hooks | `pwsh -NoProfile -File hooks/test-hooks.ps1` | root | ✅ verified 2026-12-14; times each script (< 1 s), so a slow start can fail it: rerun |
 | Test run-session | `pwsh -NoProfile -File scripts/test-run-session.ps1` | root | ✅ verified 2026-12-14; ~30 s |
-| Validate plugin | `claude plugin validate .` | root | ✅ verified 2026-12-14 |
+| Validate plugin | `claude plugin validate .` | root | ✅ verified 2026-12-14; also without login (empty `CLAUDE_CONFIG_DIR`) |
+| Test progress band module | `claude plugin test .` | root | ✅ verified 2026-12-14; 11 tests, no login needed |
+| CI | `.github/workflows/checks.yml`, job `checks`, on pull requests and push to `main`: every check above but the real session | — | ✅ verified 2026-12-14 on ubuntu-latest (PR #1); ~1.5 min |
 | Real session | `pwsh -NoProfile -File scripts/run-session.ps1 -Scenario <scenario>` | root | ✅ verified 2026-12-14 with scope-change (sonnet); ~33 s, ~51k tokens; uses the human's plan quota, ask first |
 
 ## Where to look
@@ -58,13 +60,14 @@ Architecture: Claude Code plugin made of skills — source: `README.md`, `docs/t
 - Changes: `CHANGELOG.md`.
 - Dependencies: none yet.
 - Technical Design: `docs/technical-design/index.md`.
+- Options, agent roles, hooks and progress band: `docs/guides/configuration.md`; problems: `docs/guides/troubleshooting.md`.
 - Real-session tests with a toy scenario: `docs/guides/run-session.md`.
 
 ## Conventions
 
 - Everything in English; only `README.es.md` and `ACKNOWLEDGMENTS.es.md` in Argentine Spanish with voseo, updated in the same commit as their English counterpart; skill and folder names in English, kebab-case — source: `AGENTS.md`.
 - Changes reach `main` only through pull requests — source: `AGENTS.md`, `CONTRIBUTING.md`.
-- The kit validator (`check-skills.ps1`) runs in the `pre-commit` hook (`.githooks/`) — source: `README.md`.
+- The kit validator (`check-skills.ps1`) runs in the `pre-commit` hook (`.githooks/`) — source: `CONTRIBUTING.md`.
 - When touching a skill or an agent (`agents/`), always with the skill `write-skill`, also in delegated assignments — source: human, 2026-12-14.
 - Examples for the human use things from the project itself; no texts in languages or alphabets the human does not understand — source: human, 2026-12-14.
 

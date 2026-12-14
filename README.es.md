@@ -30,19 +30,50 @@ Las skills están en inglés. El agente te habla en el idioma de la línea `Lang
 
 > **Estado:** versión 1.0.0, solo para Claude Code.
 
+## Lo que lo hace distinto
+
+<table>
+<tr>
+<td align="center" valign="top" width="20%">
+<img src="docs/assets/hl-1-plan-evidence.png" width="120" alt="Una lista con ítems tildados al lado de un mapa desplegado con un recorrido" /><br />
+<strong>Plan con evidencia</strong><br />
+Cada criterio cierra con su test o corrida en la app y el commit.
+</td>
+<td align="center" valign="top" width="20%">
+<img src="docs/assets/hl-2-separate-review.png" width="120" alt="Una persona le pasa un documento a otra, que lo revisa con una lupa" /><br />
+<strong>Review aparte</strong><br />
+Revisa un agente distinto del que implementó.
+</td>
+<td align="center" valign="top" width="20%">
+<img src="docs/assets/hl-3-memory.png" width="120" alt="Un faro parado sobre un libro abierto con un señalador" /><br />
+<strong>Memoria entre sesiones</strong><br />
+<code>.cazul/</code> guarda comandos, decisiones y avance para «seguí».
+</td>
+<td align="center" valign="top" width="20%">
+<img src="docs/assets/hl-4-token-estimates.png" width="120" alt="Un medidor al lado de dos barras que comparan lo estimado con lo real" /><br />
+<strong>Estimado contra real</strong><br />
+Cada tarea se estima en tokens y se compara con lo que costó de verdad.
+</td>
+<td align="center" valign="top" width="20%">
+<img src="docs/assets/hl-5-roles.png" width="120" alt="Una caja coordinadora conectada con tres cajas de roles debajo" /><br />
+<strong>Roles y modelos</strong><br />
+Implementar, revisar e investigar van al modelo que elegís para cada rol.
+</td>
+</tr>
+</table>
+
 ## Índice
 
+- [Lo que lo hace distinto](#lo-que-lo-hace-distinto)
 - [Por qué existe](#por-qué-existe)
 - [Cómo es una sesión](#cómo-es-una-sesión)
 - [Qué escribirle al agente](#qué-escribirle-al-agente)
 - [Instalar](#instalar)
-- [Opciones](#opciones)
-- [Roles de agentes](#roles-de-agentes)
-- [Hooks, estilo y barra de avance](#hooks-estilo-y-barra-de-avance)
+- [Configuración](#configuración)
 - [Desinstalar](#desinstalar)
 - [Si algo sale mal](#si-algo-sale-mal)
 - [Contenido](#contenido)
-- [Desarrollar el kit](#desarrollar-el-kit)
+- [Contribuir](#contribuir)
 
 ## Por qué existe
 
@@ -62,11 +93,34 @@ Un agente sin método falla siempre de las mismas formas:
 
 Abrís Claude Code y le decís «ponete al día». Lee la memoria del proyecto y te cuenta dónde quedaron. Le pedís un cambio: primero te pregunta lo que no está claro, de a pocas preguntas y con su recomendación, y clasifica el riesgo. Si es bajo, lo acuerdan en el chat; si no, arma un plan que vos aprobás. Después delega la implementación, hace que otro agente la revise y te avisa cuando hay algo para decidir.
 
+Las cajas redondeadas son donde decidís vos; el resto lo hace el agente. Por defecto, el review corre por etapa ([se configura](docs/guides/configuration.md#options); la guía está en inglés).
+
+```mermaid
+flowchart TD
+    A([Pedís un cambio]) --> C["coordinator<br/>lee la memoria en .cazul/"]
+    C --> SC["scope-change<br/>investiga y pregunta"]
+    SC --> Q(["Respondés las preguntas"])
+    Q --> R{Riesgo}
+    R -->|Bajo: sin plan| L(["Acordás el alcance en el chat"])
+    R -->|Moderado o Crítico| P["Plan: criterios, etapas y tareas"]
+    P --> PA(["Aprobás el plan"])
+    L --> ITL["implement-task<br/>+ autocontrol del diff y los tests"]
+    ITL -->|review de otro agente opcional| PU
+    PA --> IT["implement-task<br/>de a una tarea, delegada"]
+    IT -->|siguiente tarea| IT
+    IT -->|etapa terminada| RC["review-changes<br/>otro agente"]
+    RC -->|blockers| IT
+    RC -->|blockers tras 3 rondas| HD(["Decidís vos"])
+    RC -->|sin blockers| CT["close-task<br/>comprueba la evidencia"]
+    CT -->|siguiente etapa| IT
+    CT -->|plan terminado| PU(["Autorizás push o PR"])
+```
+
 Cuánto cuesta cada paso lo decide el riesgo:
 
 | Riesgo | Plan | Review |
 |---|---|---|
-| Bajo | No: el alcance queda en el chat | Opcional |
+| Bajo | No: el alcance queda en el chat | Autocontrol del diff y los tests; otro agente, opcional |
 | Moderado | Sí | Otro agente, enfocado |
 | Crítico | Sí | Otro agente, con comprobaciones reforzadas |
 
@@ -112,49 +166,9 @@ Queda instalado a nivel usuario: en cada sesión, el hook `SessionStart` le indi
 | Poner al día el `.cazul/` de un repo | Cuando el hook avise que cambió la versión del kit, la skill `sync-setup`; también te propone dejar activos solo los plugins que usa el repo (su paso «Plugins») |
 | Sacar la atribución de Git | Configurá a mano `attribution` en `~/.claude/settings.json`; el detalle, en la skill `git-conventions` |
 
-## Opciones
+## Configuración
 
-Se cambian en `/plugin` → Installed → `cazul-ai` → Configure options, y las ves con `claude plugin configure cazul-ai@cazul-ai` ([fuente](https://code.claude.com/docs/en/discover-plugins#manage-installed-plugins)). Ahí aparecen con su nombre en inglés:
-
-| Opción | Valores | Por defecto |
-|---|---|---|
-| When the code is reviewed | `task` (un revisor después de cada tarea), `stage` (uno al cerrar cada etapa del plan), `final` (uno solo cuando se termina de implementar el plan) | `stage` |
-| Adversarial review at the end of the plan | encendida o apagada (además del review, dos agentes buscan fallas y un tercero decide cuáles son reales; gasta más tokens) | apagada |
-| When the tests are written | `tdd` (primero un test en rojo por criterio, después el código), `after` (el mismo agente escribe los tests al terminar cada tarea; un bug sigue empezando por su corrida en rojo) | `tdd` |
-| Design before implementing | glosario, modelo de datos, contratos y cálculos sensibles: `guided` (de a una pieza, con tu aprobación en cada una), `proposed` (las cuatro juntas en una sola ronda), `off` (no corre) | `guided` |
-| Mutation testing in the review | el revisor rompe una regla a propósito y comprueba que algún test falle: `critical` (solo en cambios de riesgo Crítico, o Moderado si el criterio lo pide), `always` (en Crítico y Moderado), `off` (nunca) | `critical` |
-| Compact the conversation | tamaño de contexto en el que Claude resume la charla (`270k` o `270000`, mínimo 100k), `unchanged` (usa el valor de Claude Code) u `off` (no compacta nunca) | `270k` |
-| Where the autocompact setting is saved | `local` (solo para vos, `.claude/settings.local.json`) o `shared` (para todo el equipo, `.claude/settings.json`, va a Git) | `local` |
-| Parallel tasks | de 1 a 4: cuántas tareas del plan corren a la vez, cada una en su propia copia del repo (worktree); el kit junta los resultados en la rama del plan, sin push | `1` |
-| Progress band | encendida o apagada (línea arriba del cuadro de texto con el agente que trabaja y los tokens que lleva) | encendida |
-
-Tareas en paralelo: con `1`, el orquestador encarga una tarea por vez en el mismo árbol. Con más, encarga a la vez hasta ese número de tareas sin `Blocked by` pendiente y que no tocan los mismos archivos. Las reglas de worktrees, ramas y merge local están en la skill `git-conventions`.
-
-### Autocompact
-
-Un plugin no puede cambiar la configuración, así que el kit le pide a Claude que lo haga. Al arrancar la sesión, el hook compara la opción «Compact the conversation» con el archivo elegido en «Where the autocompact setting is saved» (`autoCompactWindow` y `autoCompactEnabled`) y, si no coinciden, le pide a Claude que edite solo esas claves, nunca `~/.claude/`. El cambio vale desde la próxima sesión. Con `local`, también le pide comprobar con `git check-ignore` que Git ignore el archivo y, si no, agregarlo a `.gitignore`. Si `CLAUDE_CODE_AUTO_COMPACT_WINDOW` o `DISABLE_AUTO_COMPACT` están definidas, pisan la opción y el hook lo avisa. `sync-setup` solo te recuerda la opción; nunca la escribe.
-
-### Permiso para correr los tests
-
-El mismo archivo guarda la regla para correr los tests. Un plugin no puede traer permisos ya aprobados, y sin una regla `allow` el subagente que implementa con TDD queda esperando tu aprobación cada vez que corre los tests (en `claude -p`, se deniega). Cuando el kit registra el comando de test en `.cazul/project.md`, te muestra la regla exacta (por ejemplo `Bash(npm test*)`, nunca `Bash(*)`) y la escribe en `permissions.allow` solo si decís que sí. Si decís que no, no escribe nada y no vuelve a preguntar.
-
-## Roles de agentes
-
-La sesión que abrís orquesta; implementar, revisar e investigar se delegan en subagentes. Las skills no nombran modelos: cada persona los elige en `<repo>/.cazul/agent-routing.json`, un archivo personal que queda siempre fuera de Git (`.git/info/exclude`). Su formato está en la skill `delegate-work`.
-
-- `coordinator` lo crea con la [plantilla de agent-routing](flow/delegate-work/assets/agent-routing-template.json) cuando falta; nunca pisa uno existente.
-- La plantilla pone a `sonnet` a implementar, a `opus` a revisar y a `haiku` a investigar, más filas `"size": "trivial"`: `haiku` implementa y `sonnet` revisa los cambios triviales.
-- El revisor nunca es el agente que implementó el trabajo.
-
-## Hooks, estilo y barra de avance
-
-| Pieza | Qué hace |
-|---|---|
-| Hook `SessionStart` | Indica cargar `coordinator`, recuerda que la sesión que orquesta delega código y tests, avisa si la versión del kit registrada en `.cazul/project.md` difiere de la instalada, avisa si `state.md` pasa los 6 KB o `project.md` los 10 KB, dice los idiomas del proyecto y la regla de brevedad, y revisa el autocompact |
-| Hook `SessionStart` al compactar o retomar | Imprime las secciones clave de `.cazul/state.md` (con tope) y pide leerlo; el ejecutor delegado relee su tarea |
-| Hook `PreCompact` | Indica qué conservar en el resumen, incluido lo que `state.md` todavía no tiene |
-| Barra de avance | Una línea arriba del cuadro de texto con el subagente que está trabajando y sus tokens; sin subagentes corriendo y con un plan abierto, la etapa, los criterios y los tokens del plan. Se apaga con la opción «Progress band» |
-| Estilo `Mentor` | Opcional. Respuestas concisas y, después de una decisión no obvia, un bloque «★ Why this way» de hasta 2 viñetas. Se elige con `/output-style` |
+Las opciones del plugin (cuándo corre el review, cómo se escriben los tests, la etapa de diseño, mutation testing, autocompact, tareas en paralelo, barra de avance), el permiso para los tests, qué modelo hace cada rol y qué hacen los hooks: [guía de configuración](docs/guides/configuration.md) (en inglés).
 
 ## Desinstalar
 
@@ -186,41 +200,15 @@ La sesión que abrís orquesta; implementar, revisar e investigar se delegan en 
 
 ## Si algo sale mal
 
-| Síntoma | Qué hacer |
-|---|---|
-| Una skill no se activa | Nombrala en el pedido o invocala: `/cazul-ai:<skill>` |
-| El kit no aparece en un repo | Mirá `/plugin`: puede estar apagado en ese proyecto (`--scope local` o `project`) |
-| Quedó el kit activo donde no lo querés | `claude plugin disable cazul-ai@cazul-ai --scope local` |
-| Falta o quedó vieja una instrucción del proyecto | Pedile que use la skill `sync-setup` |
-| Algo se repite mal en varias sesiones o planes | `/cazul-ai:retrospective sessions` analiza las últimas sesiones y `/cazul-ai:retrospective plans`, los resúmenes de los últimos planes cerrados, y proponen mejoras |
+Una skill que no se activa, el kit que no aparece en un repo o algo que se repite mal entre sesiones: [guía de problemas](docs/guides/troubleshooting.md) (en inglés).
 
 ## Contenido
 
-| Carpeta | Qué hay |
-|---|---|
-| `flow/` | El ciclo de trabajo, de coordinar a cerrar |
-| `conventions/` | Convenciones agnósticas: diseño, legibilidad, tests, documentación |
-| `analysis/` | Diagnóstico de bugs y auditorías |
-| `communication/` | Entregables para negocio |
-| `meta/` | Mejorar el kit y el entorno |
-| `agents/` | Agentes de rol (implementador, revisor, investigador) que usa `delegate-work` |
-| `hooks/` | Hooks `SessionStart` y `PreCompact` y la barra de avance |
-| `output-styles/` | Estilo Mentor, opcional |
+Las skills viven en cinco áreas: `flow/` (el ciclo de trabajo), `conventions/` (reglas agnósticas de stack), `analysis/` (diagnóstico y auditorías), `communication/` (entregables para negocio) y `meta/` (mejorar el kit). Al lado, `agents/` (agentes de rol), `hooks/` y `output-styles/`. Todas las skills: [Skills del kit](docs/skills.md). Cómo funciona por dentro: [Diseño Técnico](docs/technical-design/index.md).
 
-Cómo funciona por dentro (procesos y artefactos): [Diseño Técnico](docs/technical-design/index.md).
+## Contribuir
 
-## Desarrollar el kit
-
-| Para | Comando |
-|---|---|
-| Validar las skills y que `docs/skills.md` las liste y respalde sus flechas | `pwsh -NoProfile -File scripts/check-skills.ps1` |
-| Probar el validador | `pwsh -NoProfile -File scripts/test-check-skills.ps1` |
-| Probar los hooks | `pwsh -NoProfile -File hooks/test-hooks.ps1` |
-| Correr una sesión real contra un escenario | [Guía de run-session](docs/guides/run-session.md) |
-
-Los scripts piden PowerShell 7 (`pwsh`); solo los necesitás para desarrollar el kit, no para usarlo. El hook `pre-commit` (`git config core.hooksPath .githooks`) corre `check-skills.ps1` cuando el commit lo necesita. La versión vive en `.claude-plugin/plugin.json` y `CHANGELOG.md`. Para crear o cambiar una skill, usá la skill `write-skill`.
-
-Cómo contribuir: [CONTRIBUTING.md](CONTRIBUTING.md). Agradecimientos: [ACKNOWLEDGMENTS.es.md](ACKNOWLEDGMENTS.es.md). Licencia: [MIT](LICENSE).
+Cómo proponer un cambio y correr las comprobaciones: [CONTRIBUTING.md](CONTRIBUTING.md). Agradecimientos: [ACKNOWLEDGMENTS.es.md](ACKNOWLEDGMENTS.es.md). Licencia: [MIT](LICENSE).
 
 <div align="right"><a href="#arriba">Volver arriba</a></div>
 

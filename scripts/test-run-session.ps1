@@ -21,6 +21,8 @@ $sessionsRoot = Join-Path $workRoot 'sessions'
 $fakeClaude = Join-Path $workRoot 'fake-claude.ps1'
 $fakeLog = Join-Path $workRoot 'fake-claude-log.json'
 $transcriptsRoot = Join-Path $workRoot 'transcripts'
+# Skills «read from another path» live here: a real, rooted folder outside the kit on any OS.
+$outsideKitRoot = Join-Path $workRoot 'outside-kit'
 $requestText = "Add a line to notes.txt`nand tell me when you are done."
 
 function New-ScenarioFolder([string] $name, [string] $settingsJson) {
@@ -41,6 +43,7 @@ function New-ScenarioFolder([string] $name, [string] $settingsJson) {
 #   sibling  a kit skill in a folder that only shares the kit name's prefix
 #   none     no skill loaded
 #   missing  writes no transcript
+# FAKE_CLAUDE_OUTSIDE_DIR is the folder outside the kit that the kit and other modes read from.
 # FAKE_CLAUDE_SIBLING_SUFFIX, if set, creates next to the copy a folder named like the copy plus that suffix.
 # FAKE_CLAUDE_CREATE_FILE, if set, is the name of a file the session creates in the copy (so git status has something to show).
 # FAKE_CLAUDE_INIT_SESSION_ID, if set, is the id the system/init event (and the transcript) state instead of the one passed as argument.
@@ -55,7 +58,9 @@ function New-FakeClaude {
 $streamMode = $env:FAKE_CLAUDE_STREAM_MODE
 $lingeringChild = $null
 if ($streamMode -eq 'over') {
-    $lingeringChild = Start-Process -FilePath ([Environment]::ProcessPath) -ArgumentList '-NoProfile', '-Command', 'Start-Sleep -Seconds 300' -WindowStyle Hidden -PassThru
+    # -WindowStyle exists only on Windows; elsewhere Start-Process rejects it.
+    $hidden = if ($IsWindows) { @{ WindowStyle = 'Hidden' } } else { @{} }
+    $lingeringChild = Start-Process -FilePath ([Environment]::ProcessPath) -ArgumentList '-NoProfile', '-Command', 'Start-Sleep -Seconds 300' -PassThru @hidden
 }
 $record = [ordered]@{
     args     = @($args)
@@ -88,8 +93,8 @@ if ($mode -ne 'missing') {
     $kit = $env:FAKE_CLAUDE_KIT_DIR
     $inKit = New-SkillEvents 'cazul-ai:implement-task' ([IO.Path]::Combine($kit, 'flow', 'implement-task'))
     $events = switch ($mode) {
-        'kit' { $inKit + (New-SkillEvents 'plugin-authoring' 'C:\bundled-skills\plugin-authoring') }
-        'other' { $inKit + (New-SkillEvents 'cazul-ai:review-changes' 'C:\elsewhere\flow\review-changes') }
+        'kit' { $inKit + (New-SkillEvents 'plugin-authoring' ([IO.Path]::Combine($env:FAKE_CLAUDE_OUTSIDE_DIR, 'bundled-skills', 'plugin-authoring'))) }
+        'other' { $inKit + (New-SkillEvents 'cazul-ai:review-changes' ([IO.Path]::Combine($env:FAKE_CLAUDE_OUTSIDE_DIR, 'elsewhere', 'flow', 'review-changes'))) }
         'sibling' { New-SkillEvents 'cazul-ai:implement-task' ([IO.Path]::Combine("$kit-copy", 'flow', 'implement-task')) }
         'none' { @(@{ type = 'user'; message = @{ role = 'user'; content = @(@{ type = 'text'; text = 'no skills' }) } }) }
     }
@@ -130,6 +135,7 @@ function Set-FakeClaudeEnvironment([string] $transcriptMode, [string] $streamMod
     $env:FAKE_CLAUDE_LOG = $fakeLog
     $env:FAKE_CLAUDE_TRANSCRIPTS_ROOT = $transcriptsRoot
     $env:FAKE_CLAUDE_KIT_DIR = $kitRoot
+    $env:FAKE_CLAUDE_OUTSIDE_DIR = $outsideKitRoot
     $env:FAKE_CLAUDE_TRANSCRIPT_MODE = $transcriptMode
     $env:FAKE_CLAUDE_STREAM_MODE = $streamMode
     $env:FAKE_CLAUDE_CREATE_FILE = $createdFile
@@ -327,7 +333,7 @@ try {
         $run = Invoke-SessionCapturingOutput 'full' 'other'
         if (-not $run.Failure) { return 'did not fail' }
         if (-not $run.SessionRan) { return 'failed before the session ran' }
-        if ($run.Failure -notlike '*cazul-ai:review-changes*' -or $run.Failure -notlike '*C:\elsewhere*') { return "unclear message: $($run.Failure)" }
+        if ($run.Failure -notlike '*cazul-ai:review-changes*' -or -not $run.Failure.Contains((Join-Path $outsideKitRoot 'elsewhere'))) { return "unclear message: $($run.Failure)" }
         if ($run.Failure -like '*cazul-ai:implement-task*') { return "blamed the skill that was in the kit: $($run.Failure)" }
     }
 

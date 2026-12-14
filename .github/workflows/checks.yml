@@ -1,0 +1,55 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Validate skills
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/check-skills.ps1
+
+      - name: Test the kit validator
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/test-check-skills.ps1
+
+      - name: Test the plan checker
+        shell: pwsh
+        run: pwsh -NoProfile -File conventions/workflow-conventions/assets/test_check_plan.ps1
+
+      - name: Test run-session
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/test-run-session.ps1
+
+      # The hook tests time each script (under 1 s); a slow start can fail them, so they get up to 3 tries.
+      - name: Test the hooks
+        shell: pwsh
+        run: |
+          foreach ($try in 1..3) {
+              pwsh -NoProfile -File hooks/test-hooks.ps1
+              if ($LASTEXITCODE -eq 0) { exit 0 }
+              Write-Host "Hook tests failed on try $try of 3."
+          }
+          exit 1
+
+      # validate and test need no login: checked with an empty CLAUDE_CONFIG_DIR and no token.
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code@2.1.334
+
+      - name: Validate the plugin
+        run: claude plugin validate .
+
+      - name: Test the progress band module
+        run: claude plugin test .

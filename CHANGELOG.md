@@ -8,6 +8,15 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Added
+
+- Checks on every pull request and push to `main` (GitHub Actions job `checks`): kit validator, plan checker, hook and run-session tests, plugin validation and the progress band tests.
+- `CODEOWNERS`: every change asks for the maintainer's review.
+
+### Changed
+
+- Shorter README, in English and Spanish, with five highlights and a diagram of how a session flows; options, agent roles, hooks and troubleshooting moved to guides in `docs/guides/`.
+
 ## [1.0.0] - 2026-12-14
 
 Initial public release.
