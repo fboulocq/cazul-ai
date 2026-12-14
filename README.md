@@ -116,6 +116,8 @@ flowchart TD
     CT -->|plan done| PU(["You allow push or PR"])
 ```
 
+Delegating and reviewing with another agent costs more than doing everything in one session.
+
 What each step costs depends on the risk:
 
 | Risk | Plan | Review |
@@ -125,6 +127,13 @@ What each step costs depends on the risk:
 | Critical | Yes | Another agent, with reinforced checks |
 
 Every skill and the whole flow, drawn: [Kit skills](docs/skills.md).
+
+Signs it is working:
+
+- Before touching code, the agent asks what is unclear.
+- Each plan says what will be tested and how, and closes with evidence.
+- In a new session, «catch up» knows where you left off.
+- Diffs carry only what was asked, with files where the project map says.
 
 ## What to tell the agent
 

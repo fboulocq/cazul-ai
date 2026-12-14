@@ -16,6 +16,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 ### Changed
 
 - Shorter README, in English and Spanish, with five highlights and a diagram of how a session flows; options, agent roles, hooks and troubleshooting moved to guides in `docs/guides/`.
+- README, in English and Spanish: a note that delegating and reviewing costs more than a single session, and a list of signs the kit is working.
 
 ### Fixed
 

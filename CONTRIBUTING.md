@@ -40,6 +40,7 @@ The scripts need PowerShell 7 (`pwsh`). The `pre-commit` hook runs the ones your
 | You touched `scripts/check-skills.ps1` or its test | `pwsh -NoProfile -File scripts/test-check-skills.ps1` |
 | You touched `hooks/` or `.claude-plugin/plugin.json` | `pwsh -NoProfile -File hooks/test-hooks.ps1` |
 | You touched `workflow-conventions`, `plan-conventions` or the plan checker | `pwsh -NoProfile -File conventions/workflow-conventions/assets/test_check_plan.ps1` |
+| You touched `scripts/run-session.ps1` or `tests/sessions/` | `pwsh -NoProfile -File scripts/test-run-session.ps1` |
 | You touched `.claude-plugin/` | `claude plugin validate .` |
 
 Every pull request also runs these checks, plus `claude plugin test .`, in the `checks` job on GitHub Actions ([workflow](.github/workflows/checks.yml)).

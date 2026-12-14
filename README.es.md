@@ -116,6 +116,8 @@ flowchart TD
     CT -->|plan terminado| PU(["Autorizás push o PR"])
 ```
 
+Delegar y hacer revisar con otro agente cuesta más que hacerlo todo en una sola sesión.
+
 Cuánto cuesta cada paso lo decide el riesgo:
 
 | Riesgo | Plan | Review |
@@ -125,6 +127,13 @@ Cuánto cuesta cada paso lo decide el riesgo:
 | Crítico | Sí | Otro agente, con comprobaciones reforzadas |
 
 Todas las skills y el flujo completo, dibujado: [Skills del kit](docs/skills.md).
+
+Señales de que funciona:
+
+- Antes de tocar código, el agente pregunta lo que no está claro.
+- Cada plan dice qué se va a probar y cómo, y cierra con evidencia.
+- En una sesión nueva, «ponete al día» sabe dónde quedaste.
+- Los diffs traen solo lo que pediste, con los archivos donde dice el mapa del proyecto.
 
 ## Qué escribirle al agente
 
