@@ -638,7 +638,8 @@ foreach ($inputPath in $Paths) {
             # General structure
             if ($null -ne $fence) { $problems.Add('unclosed code block') }
             if ($h1 -ne 1 -or $source -notmatch '^# \S') { $problems.Add('the plan starts with a single H1 title') }
-            if ($sections.Count -eq 0 -or $sections[0] -ne 'Status') { $problems.Add('the first section must be ## Status') }
+            if ($sections.Count -gt 0 -and $sections[0] -eq 'Estado') { $problems.Add('the first section must be ## Status: this plan uses the pre-1.0 Spanish format, which is not supported; rewrite it with the plan template') }
+            elseif ($sections.Count -eq 0 -or $sections[0] -ne 'Status') { $problems.Add('the first section must be ## Status') }
             if ($isNew) {
                 foreach ($required in @('Status', 'Problem', 'Stages')) {
                     if (@($sections | Where-Object { $_ -eq $required }).Count -ne 1) { $problems.Add("exactly one ## $required section is required") }

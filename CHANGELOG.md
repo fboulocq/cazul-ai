@@ -21,6 +21,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 - `design-solution`: skipping the design for one change no longer depends on the Spanish word «rápido»; any request to skip it works.
 - `documentation-conventions`: the README template uses a placeholder for the banner path instead of a file the kit no longer ships.
+- Plan checker: a plan in the pre-1.0 Spanish format gets a message saying the format is not supported and to rewrite it with the template, instead of only the generic first-section error.
 
 ## [1.0.0] - 2026-12-14
 
