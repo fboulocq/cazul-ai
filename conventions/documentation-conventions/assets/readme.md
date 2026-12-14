@@ -5,7 +5,7 @@
 
 <div align="center">
 
-<img width="100%" src="docs/assets/banner.svg" alt="<what the banner shows>" />
+<img width="100%" src="<path to the banner>" alt="<what the banner shows>" />
 
 <h1><Project></h1>
 

@@ -20,6 +20,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 ### Fixed
 
 - `design-solution`: skipping the design for one change no longer depends on the Spanish word «rápido»; any request to skip it works.
+- `documentation-conventions`: the README template uses a placeholder for the banner path instead of a file the kit no longer ships.
 
 ## [1.0.0] - 2026-12-14
 
