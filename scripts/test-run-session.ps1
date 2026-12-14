@@ -800,7 +800,8 @@ try {
     }
     $behindScenario = 'sync-setup'
     foreach ($realScenario in $hookScenarios) {
-        Test-Case "real scenario «$($realScenario.Name)»: the start hook prints no warning" {
+        $hookExpectation = if ($realScenario.Name -eq $behindScenario) { 'prints only the kit version warning' } else { 'prints no warning' }
+        Test-Case "real scenario «$($realScenario.Name)»: the start hook $hookExpectation" {
             Set-FakeClaudeEnvironment 'kit'
             $output = & $runner -Scenario $realScenario.Name -ScenariosRoot $realScenarios -SessionsRoot $sessionsRoot -ClaudePath $fakeClaude -TranscriptsRoot $transcriptsRoot -Keep *>&1 | Out-String
             $copy = ($output -split '\r?\n')[0].Trim()
