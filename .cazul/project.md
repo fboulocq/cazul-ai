@@ -50,7 +50,7 @@ Architecture: Claude Code plugin made of skills — source: `README.md`, `docs/t
 | Test run-session | `pwsh -NoProfile -File scripts/test-run-session.ps1` | root | ✅ verified 2026-12-14; ~30 s |
 | Validate plugin | `claude plugin validate .` | root | ✅ verified 2026-12-14; also without login (empty `CLAUDE_CONFIG_DIR`) |
 | Test progress band module | `claude plugin test .` | root | ✅ verified 2026-12-14; 11 tests, no login needed |
-| CI | `.github/workflows/checks.yml`, job `checks`, on pull requests and push to `main`: every check above but the real session | — | ⚠️ not run yet on GitHub |
+| CI | `.github/workflows/checks.yml`, job `checks`, on pull requests and push to `main`: every check above but the real session | — | ✅ verified 2026-12-14 on ubuntu-latest (PR #1); ~1.5 min |
 | Real session | `pwsh -NoProfile -File scripts/run-session.ps1 -Scenario <scenario>` | root | ✅ verified 2026-12-14 with scope-change (sonnet); ~33 s, ~51k tokens; uses the human's plan quota, ask first |
 
 ## Where to look
