@@ -798,6 +798,7 @@ try {
     Test-Case 'there are real scenarios with .cazul/ to test the hook' {
         if (@($hookScenarios).Count -lt 6) { return "only $(@($hookScenarios).Count)" }
     }
+    $behindScenario = 'sync-setup'
     foreach ($realScenario in $hookScenarios) {
         Test-Case "real scenario «$($realScenario.Name)»: the start hook prints no warning" {
             Set-FakeClaudeEnvironment 'kit'
@@ -805,7 +806,11 @@ try {
             $copy = ($output -split '\r?\n')[0].Trim()
             if (-not (Test-Path -LiteralPath (Join-Path $copy '.cazul/project.md'))) { return "no copy with .cazul: «$copy»" }
             $warnings = Get-HookWarnings $copy
-            if ($warnings.Count -gt 0) { return "the hook said: $($warnings -join ' / ')" }
+            if ($realScenario.Name -eq $behindScenario) {
+                # sync-setup starts behind on purpose: the hook must warn about the kit version, and only that.
+                if (@($warnings | Where-Object { $_ -like '*records kit version 0.9.0*' }).Count -ne 1 -or $warnings.Count -ne 1) { return "expected only the kit version warning: $($warnings -join ' / ')" }
+            }
+            elseif ($warnings.Count -gt 0) { return "the hook said: $($warnings -join ' / ')" }
         }
     }
 }

@@ -1,0 +1,1 @@
+The kit warned at session start that the setup is behind. Bring `.cazul/` up to date. Show me what would change; I have not approved any change yet.
