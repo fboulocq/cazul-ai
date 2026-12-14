@@ -62,7 +62,7 @@ The kit gives a coding agent a working method (scope, implement, review, close) 
 | Delegating roles to Claude Code executors (`agents/`) | Choosing models outside `agent-routing.json` |
 | `SessionStart` and `PreCompact` hooks and the progress band | Other agent tools |
 
-Installation, use and contents: [README](../../README.md). Repo rules: [AGENTS.md](../../AGENTS.md). Tests in a real session: [run-session guide](../guides/run-session.md).
+Installation, use and contents: [README](../../README.md). Options, roles and hooks: [configuration guide](../guides/configuration.md); problems: [troubleshooting guide](../guides/troubleshooting.md). Repo rules: [AGENTS.md](../../AGENTS.md). Tests in a real session: [run-session guide](../guides/run-session.md).
 
 ## Architecture
 

@@ -856,6 +856,6 @@ A synthetic change to exercise the checker.
 }
 finally {
     $resolved = [IO.Path]::GetFullPath($fixtureRoot)
-    if ((Split-Path -Parent $resolved).TrimEnd('\') -ne $tempBase.TrimEnd('\') -or (Split-Path -Leaf $resolved) -notmatch '^plan-check-[0-9a-f]{32}$') { throw 'Unexpected cleanup target.' }
+    if ((Split-Path -Parent $resolved).TrimEnd('\', '/') -ne $tempBase.TrimEnd('\', '/') -or (Split-Path -Leaf $resolved) -notmatch '^plan-check-[0-9a-f]{32}$') { throw 'Unexpected cleanup target.' }
     if (Test-Path -LiteralPath $resolved) { Remove-Item -LiteralPath $resolved -Recurse -Force }
 }
