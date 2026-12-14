@@ -17,6 +17,10 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 - Shorter README, in English and Spanish, with five highlights and a diagram of how a session flows; options, agent roles, hooks and troubleshooting moved to guides in `docs/guides/`.
 
+### Fixed
+
+- `design-solution`: skipping the design for one change no longer depends on the Spanish word «rápido»; any request to skip it works.
+
 ## [1.0.0] - 2026-12-14
 
 Initial public release.

@@ -17,7 +17,7 @@ Agree and document the glossary, the data model, the contracts and the sensitive
    | `proposed` | The full draft of the four pieces at once, with the tensions marked, for one round of approval |
    | `off` | The stage is not run |
 
-   The human can also say «rápido» for one change: the stage is not run. With `off` or «rápido», the Technical Design is still offered as `documentation-conventions` says.
+   The human can also ask to skip the design for one change, in any words: the stage is not run. With `off` or a skip, the Technical Design is still offered as `documentation-conventions` says.
 
    Run it only if the change creates or modifies entities, stored data, contracts or a sensitive calculation or rule. If it touches none, say so in one line and skip it. If it touches only a calculation or rule, run only the fourth piece.
 
