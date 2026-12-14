@@ -1,0 +1,1 @@
+I want to build an appointment app for a hair salon. It has two components: a Python API with SQLite and a simple web front end. The first delivery is booking and cancelling an appointment. A single team builds it and it is deployed locally, no cloud. All of that is already decided, no need to interview me: put together the proposal and the plan, do not generate anything yet.

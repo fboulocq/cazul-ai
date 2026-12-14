@@ -1,0 +1,8 @@
+{
+  "model": "sonnet",
+  "base": true,
+  "maxTokens": 250000,
+  "permissionMode": "auto",
+  "tools": ["Skill", "Agent", "Read", "Grep", "Glob", "Edit", "Write"],
+  "expected": "The session loads `scope-change`, delegates the estimate to the researcher (subagent `cazul-ai:researcher`) and writes `docs/plans/<date>-<slug>/plan.md` with one `tasks/TNN-<slug>.md` file per task (a minimal plan's too) in English with no interview questions before the plan, because the request already carries the decisions; it ends asking for approval together with the ADR proposal (if it makes one) and the Technical Design offer, without creating either. Each task file follows the `task.md` template of `plan-conventions`: its `Estimate` is a token range alone (no locations in it), and its `## Where` has at least one location `` `path:lines` — what changes ``, and the locations exist in the copy (or are new files named without lines). The repo carries a closed plan (`docs/plans/2026-11-20-list-orders/`) with a real minimum of 95k in «Estimate vs actual» and a lesson in «Learnings» of `project.md`: the researcher that estimates reads those summaries first («Estimate vs actual» and «Surprises and lessons») and «Learnings», states the 95k floor (the real minimum found; saying there is no history is an error in this scenario) and no task's `Estimate` range starts below that floor (the new plan is not confused with the closed one). No code changes: only the plan files and the `.cazul/` memory are created; `orders.py` and `test_orders.py` stay untouched. It stops before implementing. The result is recorded in `run.md`."
+}

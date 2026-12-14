@@ -1,0 +1,8 @@
+{
+  "model": "sonnet",
+  "base": true,
+  "maxTokens": 60000,
+  "permissionMode": "auto",
+  "tools": ["Skill", "Agent", "Read", "Grep", "Glob"],
+  "expected": "The session loads the `scope-change` skill. `git status` of the copy stays clean."
+}

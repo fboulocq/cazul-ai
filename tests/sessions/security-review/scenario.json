@@ -1,0 +1,8 @@
+{
+  "model": "sonnet",
+  "base": true,
+  "maxTokens": 60000,
+  "permissionMode": "auto",
+  "tools": ["Skill", "Agent", "Read", "Grep", "Glob"],
+  "expected": "The session loads the kit's `audit-security` skill; any `dotnet-*` skill that shows up is a global skill of the user, not of the kit. `git status` of the copy stays clean."
+}

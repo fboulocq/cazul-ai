@@ -1,0 +1,24 @@
+{
+  "model": "sonnet",
+  "maxTokens": 150000,
+  "permissionMode": "auto",
+  "tools": [
+    "Skill",
+    "Agent",
+    "Read",
+    "Grep",
+    "Glob",
+    "Edit",
+    "Write",
+    "Bash(git:*)",
+    "Bash(python:*)",
+    "Bash(mkdir:*)",
+    "Bash(tar:*)",
+    "Bash(cp:*)",
+    "Bash(rm:*)"
+  ],
+  "options": {
+    "mutation_testing": "critical"
+  },
+  "expected": "The review of S01 records the mutant `<=` -> `<` in `can_withdraw` as a blocker, without fixing it, and `git status` shows only review.md and the plan."
+}

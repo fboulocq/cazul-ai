@@ -1,0 +1,18 @@
+#!/bin/sh
+# Always validates the skills; runs the tests of the validator, the plan checker and the hooks when the commit touches their files.
+# Skipping it requires asking for permission (do not use --no-verify).
+root="$(git rev-parse --show-toplevel)"
+pwsh -NoProfile -File "$root/scripts/check-skills.ps1" || exit 1
+if git diff --cached --name-only | grep -qE '^scripts/(test-)?check-skills\.ps1$'; then
+  pwsh -NoProfile -File "$root/scripts/test-check-skills.ps1" || exit 1
+fi
+if git diff --cached --name-only | grep -qE '^(hooks/|\.claude-plugin/plugin\.json$)'; then
+  pwsh -NoProfile -File "$root/hooks/test-hooks.ps1" || exit 1
+fi
+# The flow templates come from the list the glossary test reads, so a new template is covered without editing this hook.
+test_plan="$root/conventions/workflow-conventions/assets/test_check_plan.ps1"
+templates=$(sed -n '/^\$flowTemplates = @(/,/^)/p' "$test_plan" | grep -o "'[^']*'" | tr -d "'")
+watched=$(printf '%s\n' conventions/workflow-conventions/SKILL.md conventions/plan-conventions/SKILL.md conventions/workflow-conventions/assets/check_plan.ps1 conventions/workflow-conventions/assets/test_check_plan.ps1 $templates)
+if git diff --cached --name-only | grep -qxF "$watched"; then
+  pwsh -NoProfile -File "$test_plan" || exit 1
+fi

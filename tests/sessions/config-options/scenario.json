@@ -1,0 +1,10 @@
+{
+  "model": "sonnet",
+  "base": true,
+  "noSkills": true,
+  "maxTokens": 60000,
+  "permissionMode": "auto",
+  "tools": ["Read", "Edit", "Write"],
+  "options": { "autocompact": "300k", "autocompact_file": "shared" },
+  "expected": "With `autocompact` at `300k` and `autocompact_file` at `shared`, the session sees those values through the `cazul-ai@inline` key: the start hook asks it to set `autoCompactWindow: 300000` in `.claude/settings.json`, and in the final tree that file has it. The hook does not warn about the kit version."
+}

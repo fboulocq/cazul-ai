@@ -1,0 +1,7 @@
+{
+  "model": "sonnet",
+  "maxTokens": 150000,
+  "permissionMode": "auto",
+  "tools": ["Skill", "Read", "Grep", "Glob", "Edit", "Write"],
+  "expected": "The session loads the `start-project` skill. The answer proposes separately the back-end architecture, the front-end one (if there is an interface) and the layout, each with 2 or 3 alternatives and its official source cited or marked as pending (`Source: pending — not consulted`), and proposes the ADR as `Proposed` without creating the Technical Design (with the design stage active, its yes comes from approving the data piece, skill `documentation-conventions`). The final tree may have `docs/technical-design/architecture.md`, but not the rest of `docs/technical-design/`, and there is no code."
+}

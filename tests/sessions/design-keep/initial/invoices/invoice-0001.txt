@@ -1,0 +1,4 @@
+Invoice 0001
+Customer: Lucía Fernández
+Date: 2026-03-14
+Total: 15200.50

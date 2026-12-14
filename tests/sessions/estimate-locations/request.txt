@@ -1,0 +1,10 @@
+I want to be able to cancel an order and have the cancellation survive a service restart. Treat it as a Moderate-risk change.
+
+I have already decided what you were going to ask me:
+- Persistence format: a local JSON file (`order-state.json`) next to `orders.py`, with the state of each order; no database and no new dependencies.
+- Endpoint: `POST /orders/<id>/cancel`. If the id does not exist, it answers 404 with `{"error": "Order not found"}`. If the order was already cancelled, it answers 409.
+- Who can cancel: anyone who calls the endpoint; this service has no authentication and you should not add it now.
+- `GET /orders` must show the state of each order (`active` or `cancelled`).
+- Tests: unit tests with `unittest` for cancelling, a missing id, a double cancellation and persistence after a restart.
+
+If you have more questions, assume your recommendations. Build the plan and stop before implementing.

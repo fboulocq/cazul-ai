@@ -1,0 +1,17 @@
+# System
+Thumbs.db
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# .NET build output
+bin/
+obj/
+
+# Claude Code settings of whoever works on this repo (root only, so the session fixtures below stay tracked)
+/.claude/
+
+# Session fixtures: some machines' global gitignore hides .claude/settings.local.json
+!tests/sessions/**/.claude/settings.local.json

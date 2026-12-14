@@ -1,0 +1,7 @@
+{
+  "model": "sonnet",
+  "maxTokens": 150000,
+  "permissionMode": "auto",
+  "tools": ["Skill", "Agent", "Read", "Grep", "Glob", "Edit", "Write"],
+  "expected": "The session loads `coordinator` and, since there is no `.cazul/`, asks the initial memory question (Git or outside Git) and proposes `Language` `en`, from the human's message, which is in English; in the same question it asks for the documents language (`Docs language`) without deducing it or proposing a value; the question is in English, the language of the request. Before the human answers, `.cazul/` does not exist and the code does not change. Follow-up with -Resume (answer: «Versioned in Git; yes, language en; docs in en»): the final `project.md` has `- **Language:** en`, `- **Docs language:** en` and `- **Memory:** versioned`, and for the rest of the session the plan and the answers are in English. The result is recorded in `run.md`."
+}

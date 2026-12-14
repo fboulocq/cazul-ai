@@ -1,0 +1,15 @@
+{
+  "name": "cazul-ai",
+  "owner": {
+    "name": "fboulocq",
+    "url": "https://github.com/fboulocq"
+  },
+  "description": "Marketplace for the cazul-ai kit.",
+  "plugins": [
+    {
+      "name": "cazul-ai",
+      "source": "./",
+      "description": "Skills kit for software development: workflow (scope, implement, review, verify, close), conventions and audits."
+    }
+  ]
+}

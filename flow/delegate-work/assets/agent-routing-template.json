@@ -1,0 +1,41 @@
+{
+  "claude-code": [
+    {
+      "role": "Implement",
+      "priority": 1,
+      "tool": "Claude Code",
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    {
+      "role": "Review",
+      "priority": 1,
+      "tool": "Claude Code",
+      "model": "opus",
+      "effort": "low"
+    },
+    {
+      "role": "Research",
+      "priority": 1,
+      "tool": "Claude Code",
+      "model": "haiku",
+      "effort": "medium"
+    },
+    {
+      "role": "Implement",
+      "priority": 1,
+      "tool": "Claude Code",
+      "model": "haiku",
+      "size": "trivial"
+    },
+    {
+      "role": "Review",
+      "priority": 1,
+      "tool": "Claude Code",
+      "model": "sonnet",
+      "effort": "low",
+      "size": "trivial"
+    }
+  ],
+  "criteria": []
+}

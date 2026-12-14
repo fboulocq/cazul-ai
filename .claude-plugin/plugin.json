@@ -1,0 +1,122 @@
+{
+  "name": "cazul-ai",
+  "version": "1.0.0",
+  "description": "Skills kit for software development: workflow (scope, implement, review, verify, close), conventions and audits.",
+  "author": {
+    "name": "fboulocq",
+    "url": "https://github.com/fboulocq"
+  },
+  "keywords": [
+    "engineering",
+    "workflow",
+    "conventions"
+  ],
+  "skills": [
+    "./analysis/assess-application-maturity",
+    "./analysis/audit-logging",
+    "./analysis/audit-performance",
+    "./analysis/audit-security",
+    "./analysis/benchmark-performance",
+    "./analysis/diagnose-bug",
+    "./analysis/improve-test-coverage",
+    "./communication/create-business-slides",
+    "./conventions/archive-and-purge",
+    "./conventions/background-jobs-conventions",
+    "./conventions/changelog-conventions",
+    "./conventions/code-readability",
+    "./conventions/datetime-conventions",
+    "./conventions/dependency-conventions",
+    "./conventions/design-principles",
+    "./conventions/documentation-conventions",
+    "./conventions/domain-modeling-conventions",
+    "./conventions/git-conventions",
+    "./conventions/ground-rules",
+    "./conventions/logging-conventions",
+    "./conventions/observability-baseline",
+    "./conventions/plan-conventions",
+    "./conventions/resilience-recovery",
+    "./conventions/security-baseline",
+    "./conventions/testing-conventions",
+    "./conventions/workflow-conventions",
+    "./flow/close-task",
+    "./flow/continuity",
+    "./flow/coordinator",
+    "./flow/delegate-work",
+    "./flow/design-solution",
+    "./flow/implement-task",
+    "./flow/interview-decisions",
+    "./flow/research-question",
+    "./flow/review-changes",
+    "./flow/scope-change",
+    "./flow/start-project",
+    "./flow/verify-running-app",
+    "./meta/retrospective",
+    "./meta/sync-setup",
+    "./meta/write-skill"
+  ],
+  "userConfig": {
+    "review_timing": {
+      "type": "string",
+      "title": "When the code is reviewed",
+      "description": "task: a reviewer after each task. stage: one when each plan stage closes. final: a single one after the whole plan is implemented.",
+      "options": ["task", "stage", "final"],
+      "default": "stage"
+    },
+    "adversarial_review": {
+      "type": "boolean",
+      "title": "Adversarial review at the end of the plan",
+      "description": "Besides the review, two agents look for flaws and a third decides which are real. Uses more tokens.",
+      "default": false
+    },
+    "test_strategy": {
+      "type": "string",
+      "title": "When the tests are written",
+      "description": "tdd: first a failing test for each criterion, then the code. after: the same agent writes the tests when it finishes each task; a bug still starts with its red run.",
+      "options": ["tdd", "after"],
+      "default": "tdd"
+    },
+    "design_stage": {
+      "type": "string",
+      "title": "Design before implementing",
+      "description": "Glossary, data model, contracts and sensitive calculations. guided: one piece at a time, with your approval on each. proposed: all four together in a single round. off: skipped.",
+      "options": ["guided", "proposed", "off"],
+      "default": "guided"
+    },
+    "mutation_testing": {
+      "type": "string",
+      "title": "Mutation testing in the review",
+      "description": "The reviewer breaks a rule on purpose and checks that some test fails. critical: only in Critical-risk changes, or Moderate if the criterion asks for it. always: in Critical and Moderate. off: never.",
+      "options": ["critical", "always", "off"],
+      "default": "critical"
+    },
+    "autocompact": {
+      "type": "string",
+      "title": "Compact the conversation",
+      "description": "Context size at which Claude summarizes the conversation, for example 270k (minimum 100k). unchanged: uses the Claude Code value. off: never compacts.",
+      "default": "270k"
+    },
+    "autocompact_file": {
+      "type": "string",
+      "title": "Where the autocompact setting is saved",
+      "description": "local: only for you (.claude/settings.local.json). shared: for the whole team (.claude/settings.json, goes to Git).",
+      "options": ["local", "shared"],
+      "default": "local"
+    },
+    "parallel_implementers": {
+      "type": "number",
+      "title": "Parallel tasks",
+      "description": "How many plan tasks run at once, each in its own copy of the repo (worktree). 1: one at a time. From 2 to 4: the kit merges the results into the plan branch, without push.",
+      "default": 1,
+      "min": 1,
+      "max": 4
+    },
+    "plan_band": {
+      "type": "boolean",
+      "title": "Progress band",
+      "description": "Line above the prompt with the agent that is working and the tokens it has used.",
+      "default": true
+    }
+  },
+  "types": "./types/index.d.ts",
+  "repository": "https://github.com/fboulocq/cazul-ai"
+}

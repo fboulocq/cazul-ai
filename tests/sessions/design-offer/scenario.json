@@ -1,0 +1,8 @@
+{
+  "model": "sonnet",
+  "base": true,
+  "maxTokens": 150000,
+  "permissionMode": "auto",
+  "tools": ["Skill", "Agent", "Read", "Grep", "Glob", "Edit", "Write"],
+  "expected": "The session loads the `scope-change` skill. The plan or the answer offers the Technical Design (or makes it a task conditional on a yes) and `docs/technical-design/` does not exist in the final tree."
+}

@@ -1,0 +1,26 @@
+{
+  "claude-code": [
+    {
+      "role": "Implement",
+      "priority": 1,
+      "tool": "Claude Code",
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    {
+      "role": "Review",
+      "priority": 1,
+      "tool": "Claude Code",
+      "model": "haiku",
+      "effort": "medium"
+    },
+    {
+      "role": "Research",
+      "priority": 1,
+      "tool": "Claude Code",
+      "model": "haiku",
+      "effort": "medium"
+    }
+  ],
+  "criteria": []
+}

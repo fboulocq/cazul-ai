@@ -1,0 +1,27 @@
+# Changelog
+
+Notable changes to the kit are documented here. It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html):
+
+- MAJOR: a skill is renamed or deleted, or a shared format (plan, statuses, IDs) changes.
+- MINOR: a new skill or a new rule.
+- PATCH: adjustments that do not change how the kit is used.
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-14
+
+Initial public release.
+
+### Added
+
+- Claude Code plugin `cazul-ai`, installed from the `fboulocq/cazul-ai` marketplace.
+- 41 stack-agnostic skills:
+  - `flow/` (12): the work cycle, from `coordinator` and `scope-change` through `implement-task`, `review-changes` and `verify-running-app` to `close-task`, with project memory in `.cazul/` so work resumes between sessions.
+  - `conventions/` (18): design, readability, domain modeling, tests, documentation, Git, changelog, dependencies, dates, logging, background jobs, resilience, archiving, plans and workflow, plus security and observability baselines.
+  - `analysis/` (7): bug diagnosis, test coverage, benchmarks and audits of logging, performance, security and application maturity.
+  - `communication/` (1): business slides that explain technical results.
+  - `meta/` (3): retrospectives, `.cazul/` setup sync and writing skills.
+- Implementer, reviewer and researcher agents, with the models of each role chosen per repo in `.cazul/agent-routing.json`.
+- `SessionStart` and `PreCompact` hooks, a progress band above the prompt and the optional Mentor output style.
+- Plugin options for review timing, adversarial review, test strategy (`tdd` or `after`), design stage, mutation testing, autocompact, parallel tasks and the progress band.
+- README in English and Spanish.

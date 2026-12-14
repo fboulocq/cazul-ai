@@ -1,0 +1,1 @@
+Apply the configuration that the kit's session start notices ask you for (if there are any) and nothing else: do not change other files or build any plan.
