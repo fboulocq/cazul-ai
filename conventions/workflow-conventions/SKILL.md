@@ -140,7 +140,7 @@ The names of the plan structure are fixed in English; the content is in `Docs la
 
 The agent advances approved plans without the human present. This section owns the rule; the others name it.
 
-- **Switch:** userConfig `unattended` = `off | local | branch` (default `off`) and a `- **Unattended:**` line in `.cazul/state.md` that only the human sets. The mode is on only when both are on; with either off, work as usual.
+- **Switch:** userConfig `unattended` = `off | local | branch` (default `off`) and a `- **Unattended:**` line in `.cazul/state.md` that only the human sets. The mode is on only when both are on and equal (`local` and `local`, or `branch` and `branch`); if either is off, or they differ, it is off: work as usual.
   - `local`: commits locally only.
   - `branch`: may also push the plan branch and open a PR, never touching `main` (the exception is in skill `git-conventions`).
 - **Scope:** it advances only plans the human approved; it never approves a plan.
