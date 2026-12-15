@@ -17,7 +17,7 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · unattended T11 (F01, switches differ) · resume: reassign from chat
+- Implement · Claude Code · sonnet · unattended T12 (polish F02-F04) · resume: reassign from chat
 
 ## Where I left off
 

@@ -23,8 +23,11 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `51c7698`
+- **Tokens:** 44k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- The hook text already matched; not changed.
