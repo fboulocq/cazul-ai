@@ -17,7 +17,7 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · unattended T04 (plan format) · resume: reassign from chat
+- Implement · Claude Code · sonnet · unattended T05 (scope and interview) · resume: reassign from chat
 
 ## Where I left off
 

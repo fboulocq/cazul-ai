@@ -25,8 +25,11 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `9204772`
+- **Tokens:** 50k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- `plan.md:36-41` (Decisions examples) left untouched: the formats live in the template comment, so the glossary test needs no new term.

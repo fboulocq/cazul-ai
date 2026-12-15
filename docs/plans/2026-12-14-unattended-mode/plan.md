@@ -111,7 +111,7 @@ When the human leaves, the orchestrator stops at every question, even ones it co
   When an implementer finds a model or contract change, a new dependency, a data deletion or a branch switch with uncommitted changes → The system must stop that task and continue the independent ones → And `branch` mode may push the plan branch and open a PR, never touching `main`.
   Tested in the delegate-work, implement-task, git-conventions, verify-running-app and dependency-conventions skill text
 
-- [ ] [T04 — Plan format for unattended decisions](tasks/T04-plan-format.md)
+- [x] [T04 — Plan format for unattended decisions](tasks/T04-plan-format.md) · 50k / 76-92k
 - [ ] [T05 — Scope and interview for unattended](tasks/T05-scope-and-interview.md)
 - [ ] [T06 — Review and close with provisional work](tasks/T06-review-and-close.md)
 - [ ] [T07 — Executors stop by the rule](tasks/T07-executors-stop.md)
