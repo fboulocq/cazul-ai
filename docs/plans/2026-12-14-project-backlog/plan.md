@@ -84,7 +84,7 @@ Work left for later has no home that outlives a plan. It is scattered over the p
 
 ### S03 — The kit uses its own backlog
 
-- **Review:** pending
+- **Review:** round 1 · no blockers → [review](review.md#s03--round-1)
 
 - [ ] **AC08 — Kit adopts it**
   When the feature ships → The system must document it in the Technical Design, README and CHANGELOG → And the kit's own `docs/backlog.md` must hold its first item.

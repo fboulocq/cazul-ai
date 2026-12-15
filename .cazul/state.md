@@ -16,7 +16,7 @@
 
 ## In flight
 
-- Review · Claude Code · opus · final review of the backlog plan (3e9fab0..HEAD) · resume: reassign from chat · resume: reassign from chat
+- None.
 
 ## Where I left off
 
