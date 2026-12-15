@@ -19,7 +19,7 @@ If you orchestrate and an implementer is configured, delegate this skill to it (
    | Branch of the work | Reuse it |
    | `main`, `master` or `develop` | Create the branch by type (skill `git-conventions`): `git switch -c fix/order-total-rounding` |
    | Parallel task (`parallel_implementers` above 1) | The orchestrator prepares its worktree and branch (skill `git-conventions`, «Parallel tasks»); the executor works there and does not switch |
-   | Branch of another task or uncommitted changes | Ask before switching |
+   | Branch of another task or uncommitted changes | Ask before switching; delegated or unattended, stop and return it as pending |
    | Detached HEAD or no Git | Warn; do not initialize or pick a base on your own |
 
 3. **Implement** the minimum change that meets each criterion.
@@ -93,5 +93,6 @@ The `A01…` IDs and their states are in the skill `workflow-conventions`, «Adv
   - a sensitive rule or calculation, or an approved example, that is new or different.
 
   It does not stop for what a rule already covers, such as an index that `domain-modeling-conventions` requires.
+- **Also stops, reported to the orchestrator as pending:** a dependency the plan or the human did not approve (row above) and a data deletion. Unattended mode never answers these, nor the model change or the branch switch, for the human (skill `workflow-conventions`, «Unattended mode»).
 - Do not mark `[x]` without real evidence; do not invent results or SHAs.
 - If a new material risk appears, stop the affected part and show the evidence. With no plan, propose one (skill `scope-change`); with a plan, note it in `log.md` and ask for a decision (skill `interview-decisions`).
