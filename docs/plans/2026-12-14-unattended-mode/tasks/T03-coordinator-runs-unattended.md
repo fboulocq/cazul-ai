@@ -22,8 +22,12 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `4839c56`
+- **Tokens:** 46k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- The implementer did not load `write-skill` through the Skill tool; it read the repo files directly. The diff follows the kit criteria.
+- Orchestrator adjustments: «(skill `sync-setup`; step 2)» → «(skill `sync-setup` and step 2 above)».
