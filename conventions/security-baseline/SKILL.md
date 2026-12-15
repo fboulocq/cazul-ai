@@ -22,7 +22,7 @@ ASVS levels are cumulative: L1 is the minimum, L2 what most apps should reach. [
 1. **Set the exposure** of the app or of what you touch: public, accounts, internal (more than one is common).
 2. **Take the rows** whose `Applies` includes it, in every surface the work touches.
 3. **Turn each row into a criterion** with its negative test; an unproven control is not met (skill `testing-conventions`).
-4. **Record** what does not apply, with the reason, and what is left for later with the risk.
+4. **Record** what does not apply, with the reason, and what is left for later with the risk, in the backlog (skill `documentation-conventions`, «Backlog»). A missing control the exposure requires is a blocker, never a backlog item.
 
 `Applies`: `All` every app · `Accounts` has login or personal data · `Public` internet-facing · `If used` only when the feature exists. Each test is a negative one: it tries the attack or the omission and expects refusal.
 

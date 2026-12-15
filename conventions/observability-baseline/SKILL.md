@@ -13,7 +13,7 @@ The floor, not the ceiling: what lets a person find out that the app is down or 
 2. **Take the rows** whose `Applies` fits: `All` every app · `Public` internet-facing · `If used` only when the feature exists (a scheduled job, an external dependency).
 3. **Name the owner** of the alerts: a person and a channel. Without them, OBS-03, OBS-05, OBS-06 and OBS-07 only write into the void.
 4. **Turn each row into a criterion** with its test (skill `security-baseline`, step 3). Where a test cannot show it (the real channel, the real monitor), leave it for the running app (skill `verify-running-app`).
-5. **Record** what does not apply, with the reason, and what is left for later with the risk.
+5. **Record** what does not apply, with the reason, and what is left for later with the risk, in the backlog (skill `documentation-conventions`, «Backlog»). A missing control the exposure requires is a blocker, never a backlog item.
 
 Every threshold («how long without a success», «how many failures») is set by the owner or the SLA and written in the plan. Do not invent one.
 
