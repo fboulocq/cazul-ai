@@ -16,7 +16,7 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · T08 kit adopts backlog · resume: reassign from chat
+- Review · Claude Code · opus · final review of the backlog plan (3e9fab0..HEAD) · resume: reassign from chat · resume: reassign from chat
 
 ## Where I left off
 

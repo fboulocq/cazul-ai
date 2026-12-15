@@ -29,7 +29,10 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `a3f3d13`
+- **Tokens:** 59k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
