@@ -1,14 +1,22 @@
 {
   "name": "cazul-ai",
   "version": "1.1.0",
-  "description": "Skills kit for software development: workflow (scope, implement, review, verify, close), conventions and audits.",
+  "description": "cazul-ai (Costa Azul AI): a Claude Code plugin that makes the agent agree on the scope and acceptance criteria with you, delegate the work, get it checked by a separate agent review, and close each criterion with evidence. It keeps project memory between sessions.",
   "author": {
     "name": "fboulocq",
     "url": "https://github.com/fboulocq"
   },
+  "homepage": "https://github.com/fboulocq/cazul-ai#readme",
   "keywords": [
-    "engineering",
+    "claude-code",
+    "plugin",
+    "skills",
+    "ai-agents",
     "workflow",
+    "code-review",
+    "acceptance-criteria",
+    "delegation",
+    "project-memory",
     "conventions"
   ],
   "skills": [
