@@ -66,5 +66,5 @@ While scoping or designing (skills `scope-change`, `design-solution`, `start-pro
 
 ## Constraints
 
-- Do not install, update or remove a dependency without the human's yes.
+- Do not install, update or remove a dependency without the human's yes; unattended mode never approves one, it stops (skill `workflow-conventions`, «Unattended mode»).
 - Do not register the agent's tools (MCP, CLIs).
