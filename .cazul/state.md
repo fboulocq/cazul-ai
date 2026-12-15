@@ -17,16 +17,15 @@
 
 ## In flight
 
-- Review · Claude Code · opus · unattended final review round 2 · resume: a8f100484f5208cec
+- None.
 
 ## Where I left off
 
-- Backlog plan closed and committed. Unattended mode: research saved in `docs/plans/2026-12-14-unattended-mode/research/unattended-mode.md`; interview rounds 1-2 answered; plan draft `docs/plans/2026-12-14-unattended-mode/plan.md` with T01-T10, estimated 1112-1354k, approved 2026-12-14, implementing. Nothing pushed.
+- Unattended mode plan closed: T01-T12, final review round 2 with no blockers, [summary](../docs/plans/2026-12-14-unattended-mode/summary.md). Nothing pushed.
 
 ## Next step
 
-- Scope unattended mode (scope-change). Agreed direction:
-  - Unattended: plugin userConfig `unattended` = `off | local | branch`, line in `state.md`, orchestrator advances everything in active plans, records decisions with `🤖` marker in plan `Decisions`; stops at push to main, merge, tag, publish, deploy, new dependencies, shared resources, weakening security, accepting deferred risk.
+- Suggested: `/retrospective plans 1` on the unattended plan.
 - Later: [backlog](../docs/backlog.md) BL-01 and BL-02.
 - Push the branch and open a PR: needs the human's permission.
 

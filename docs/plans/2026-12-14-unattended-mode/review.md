@@ -2,6 +2,19 @@
 
 - **Plan:** [plan.md](plan.md)
 
+## S03 — round 2
+
+- **What happened:** `6986cd5..c543da1` · Claude Code · opus · low · resumed · no blockers
+- **Impact:** F01-F04 closed; human decision on F01: off when the switches differ
+- **Tokens:** 10k (resumed)
+
+| ID | Type | Location | Fact and source | Consequence | Closes when | State |
+|---|---|---|---|---|---|---|
+| F01 | Blocker | `conventions/workflow-conventions/SKILL.md:143` | On only when both on and equal; git-conventions, coordinator, continuity name it | — | — | Closed in `51c7698` |
+| F02 | Suggestion | `hooks/session-start.sh:69-83` | Warns only when `state.md` has the line | — | — | Closed in `2f01442` |
+| F03 | Suggestion | `flow/continuity/assets/state-template.md:7` | Comment: omit the line when the human has not set it | — | — | Closed in `2f01442` |
+| F04 | Suggestion | `CHANGELOG.md:16`, `docs/guides/configuration.md:27`, `processes.md:28` | Point to the full stop list | — | — | Closed in `2f01442` |
+
 ## S03 — round 1
 
 - **What happened:** `34957e8..6986cd5` · Claude Code · opus · low · final · 1 blocker

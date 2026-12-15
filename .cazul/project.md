@@ -91,3 +91,4 @@ Architecture: Claude Code plugin made of skills — source: `README.md`, `docs/t
 - Factor: a task that changes `check_plan.ps1` and adds test scenarios costs ~130-150k against 80-110k estimated (source: kit maintainer) → estimate it from ~130k; pure skill-text tasks land at 76-92k.
 - Factor: a task that adds or changes ≤ 3 lines in one skill estimates 30-50k (source: kit maintainer).
 - Factor: a task that adds reference sentences (naming a rule, no new rule) to 1-3 skills costs 47-59k, whatever the number of skills (source: [backlog plan summary](../docs/plans/2026-12-14-project-backlog/summary.md)) → estimate it at 50-65k.
+- Factor: a hook change with its `test-hooks.ps1` scenarios costs about 70k; estimate it at 70-90k (source: [unattended plan summary](../docs/plans/2026-12-14-unattended-mode/summary.md)).

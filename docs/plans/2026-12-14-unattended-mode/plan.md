@@ -2,11 +2,11 @@
 
 ## Status
 
-- **Status:** In progress
+- **Status:** Closed
 - **Type · Risk · Mode:** FEATURE · Moderate · One pass
-- **Created · Approved · Closed · Updated:** 2026-12-14 · 2026-12-14 — chat · — · 2026-12-14
+- **Created · Approved · Closed · Updated:** 2026-12-14 · 2026-12-14 — chat · 2026-12-14 · 2026-12-14
 - **Origin:** direct request
-- **Summary:** —
+- **Summary:** [summary.md](summary.md)
 
 ## Problem
 
@@ -76,17 +76,17 @@ When the human leaves, the orchestrator stops at every question, even ones it co
 
 - **Review:** at the end
 
-- [ ] **AC01 — Rule in one owner**
+- [x] **AC01 — Rule in one owner**
   When an agent needs to know what unattended mode may decide → The system must give, in `workflow-conventions` «Unattended mode»: the three levels, the stop list, what it does at a stop and what is checked when switching it on → And the glossary must hold its terms.
-  Tested in `scripts/check-skills.ps1`, `test_check_plan.ps1` and the review of the skill text
+  Tested in `scripts/check-skills.ps1`, `test_check_plan.ps1` and the review of the skill text · Evidence: `conventions/workflow-conventions/SKILL.md:139-171` · commit 3e26926
 
-- [ ] **AC02 — The switch**
+- [x] **AC02 — The switch**
   When the human sets `unattended` and the `state.md` line → The system must treat the mode as on only if both are on (default `off`) → And `continuity` must keep the line in its template.
-  Tested in `.claude-plugin/plugin.json` (`claude plugin validate .`) and the continuity skill text
+  Tested in `.claude-plugin/plugin.json` (`claude plugin validate .`) and the continuity skill text · Evidence: `.claude-plugin/plugin.json:118-124`, `flow/continuity/SKILL.md:21`, switch defined at `workflow-conventions:143` · commit 51c7698
 
-- [ ] **AC03 — The orchestrator runs it**
+- [x] **AC03 — The orchestrator runs it**
   When unattended is on → The system must check the permission rules, keep-awake and `Needs from human` when the coordinator switches it on → And advance every task of approved plans, deciding or stopping per the rule, without approving a plan.
-  Tested in the coordinator skill text
+  Tested in the coordinator skill text · Evidence: `flow/coordinator/SKILL.md:40-41,60` · commit 4839c56
 
 - [x] [T01 — Unattended rule in workflow-conventions](tasks/T01-unattended-rule.md) · 51k / 76-92k
 - [x] [T02 — Switch: userConfig and state line](tasks/T02-switch-userconfig-and-state.md) · 50k / 76-92k
@@ -96,21 +96,21 @@ When the human leaves, the orchestrator stops at every question, even ones it co
 
 - **Review:** at the end
 
-- [ ] **AC04 — Plan records its decisions**
+- [x] **AC04 — Plan records its decisions**
   When the orchestrator decides unattended → The system must write in the plan a `🤖` line for an adjustment, or a provisional `⏳` line with its commit for a change to the promise → And these must be the only changes allowed in a frozen `Decisions`.
-  Tested in the plan and log template text; `test_check_plan.ps1` passes
+  Tested in the plan and log template text; `test_check_plan.ps1` passes · Evidence: `conventions/plan-conventions/assets/plan.md:5-6`, `assets/log.md:4` · commit 9204772
 
-- [ ] **AC05 — Plans made to run alone**
+- [x] **AC05 — Plans made to run alone**
   When a change is scoped with unattended on → The system must recommend One pass in `scope-change` → And `interview-decisions` must answer a question with its recommendation and `🤖` only inside an approved plan, never a stage round or a deferred risk.
-  Tested in the scope-change and interview-decisions skill text
+  Tested in the scope-change and interview-decisions skill text · Evidence: `flow/scope-change/SKILL.md:27`, `flow/interview-decisions/SKILL.md:16,30` · commit b3346a5
 
-- [ ] **AC06 — Review and close respect provisional work**
+- [x] **AC06 — Review and close respect provisional work**
   When a stage has a provisional `⏳` → The system must hold its review and close until the human's ✅ or refusal (a refusal reverts the commit) → And the polish task must go provisional, Suggestions must stay in `review.md`, and close-task must never add a deferred risk to the backlog without a human yes.
-  Tested in the review-changes and close-task skill text
+  Tested in the review-changes and close-task skill text · Evidence: `flow/review-changes/SKILL.md:100-101`, `flow/close-task/SKILL.md:18,33` · commit 8bf36ea
 
-- [ ] **AC07 — Executors and publishing stop where they must**
+- [x] **AC07 — Executors and publishing stop where they must**
   When an implementer finds a model or contract change, a new dependency, a data deletion or a branch switch with uncommitted changes → The system must stop that task and continue the independent ones → And `branch` mode may push the plan branch and open a PR, never touching `main`.
-  Tested in the delegate-work, implement-task, git-conventions, verify-running-app and dependency-conventions skill text
+  Tested in the delegate-work, implement-task, git-conventions, verify-running-app and dependency-conventions skill text · Evidence: `flow/delegate-work/SKILL.md:53,56`, `flow/implement-task/SKILL.md:22,96`, `conventions/git-conventions/SKILL.md:45` (`3054cef`) · commit c1622d8
 
 - [x] [T04 — Plan format for unattended decisions](tasks/T04-plan-format.md) · 50k / 76-92k
 - [x] [T05 — Scope and interview for unattended](tasks/T05-scope-and-interview.md) · 51k / 76-92k
@@ -118,17 +118,17 @@ When the human leaves, the orchestrator stops at every question, even ones it co
 - [x] [T07 — Executors stop by the rule](tasks/T07-executors-stop.md) · 55k / 76-92k
 - [x] [T08 — Branch mode and other stops](tasks/T08-branch-mode-and-stops.md) · 49k / 65-80k
 
-### S03 — The kit shows and documents it
+### S03 — The kit shows and documents it ✓
 
-- **Review:** pending
+- **Review:** round 2 · no blockers → [review](review.md#s03--round-2)
 
-- [ ] **AC08 — Hook warns on mismatch**
+- [x] **AC08 — Hook warns on mismatch**
   If the userConfig `unattended` and the `state.md` line differ → The system must print, from the SessionStart hook, one warning line naming both values → And print nothing when they match or both are off.
-  Tested in `hooks/test-hooks.ps1`
+  Tested in `hooks/test-hooks.ps1` · Evidence: `hooks/test-hooks.ps1` unattended scenarios (10) · commit 2f01442
 
-- [ ] **AC09 — Docs**
+- [x] **AC09 — Docs**
   When the feature ships → The system must describe it in the configuration guide, README pair, CHANGELOG and Technical Design.
-  Tested in `scripts/check-skills.ps1` and reading the docs
+  Tested in `scripts/check-skills.ps1` and reading the docs · Evidence: configuration guide, `README.md:180`, `README.es.md:180`, `CHANGELOG.md:16`, `processes.md:28` (`d239cce`) · commit 2f01442
 
 - [x] [T09 — Hook mismatch warning](tasks/T09-hook-mismatch-warning.md) · 70k / 130-150k
 - [x] [T10 — Docs for unattended mode](tasks/T10-docs.md) · 62k / 55-70k
