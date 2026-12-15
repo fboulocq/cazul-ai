@@ -1,6 +1,6 @@
 # Configure cazul-ai
 
-How to tune the kit once it is installed: the plugin options, the settings the kit asks Claude to write, who does each role and what runs in your sessions. Installing and uninstalling are in the [README](../../README.md#install).
+How to tune the kit once it is installed: the plugin options, the settings the kit asks Claude to write, who does each role and what runs in your sessions. Installing is in the [README](../../README.md#install); removing the kit, in the [uninstall guide](uninstall.md).
 
 ## Index
 

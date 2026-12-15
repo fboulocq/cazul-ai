@@ -8,6 +8,19 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-15
+
+### Added
+
+- Uninstall guide (`docs/guides/uninstall.md`), linked from the README.
+- Social preview card (`docs/assets/social-preview.png`) and drawn wordmark header (`docs/assets/wordmark.png`), rendered from HTML by `scripts/render-images.ps1`.
+
+### Changed
+
+- README, in English and Spanish: new header and opening, and a real criterion from the kit's own plan quoted with its evidence.
+- README images: the coast image and the five highlight icons were removed; the wordmark replaces them.
+- Plugin and marketplace metadata: description now matches the README opening, `homepage` added, and keywords are searchable.
+
 ## [1.1.0] - 2026-12-14
 
 ### Added

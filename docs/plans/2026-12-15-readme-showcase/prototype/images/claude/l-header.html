@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Direction L: README header, 1280x220. J's horizon layout with the drawn wordmark (option 1, Chevron, of
+     l-marks.html: every letter an SVG path, no font). On the right, the loop the kit runs, without J's 01-04 numbers.
+     A 2 px navy border keeps the paper from merging into GitHub's white light theme. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai header, direction L</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 220px; background: transparent; overflow: hidden; }
+  * { box-sizing: border-box; }
+  .card { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; background: #FBF8F2; border: 2px solid #0E2F57;
+          font-family: "Segoe UI", system-ui, sans-serif; color: #0E2F57; }
+  .sea { position: absolute; left: 0; right: 0; top: 164px; bottom: 0; background: #1F64B4; border-top: 3px solid #0E2F57; }
+
+  .word { position: absolute; left: 60px; top: 24px; width: 494px; height: 118px; color: #0E2F57; }
+
+  .loop { position: absolute; right: 62px; top: 54px; display: flex; align-items: center; gap: 16px;
+          font-size: 30px; font-weight: 600; letter-spacing: -0.2px; }
+  .loop .arrow { color: #2B7BD6; font-weight: 400; }
+  .promise { position: absolute; right: 62px; top: 106px; font-size: 20px; color: #4A5D73; }
+  .tag { position: absolute; left: 60px; right: 62px; top: 175px; display: flex; justify-content: space-between;
+         font-size: 19px; color: #FFFFFF; }
+  .tag span { color: #D6E6F7; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="sea"></div>
+  <!-- Wordmark, option 1 (Chevron): x-height 100, stroke 24, one cut slope (dx:dy = 1:2); two-storey «a» (B of l-a-options.html). -->
+  <svg class="word" viewBox="-2 -50 636 152" role="img" aria-label="cazul-ai">
+    <g fill="currentColor">
+      <path d="M25 0H84L72 24H39.8L26.8 50L39.8 76H72L84 100H25L0 50Z"/>
+      <path transform="translate(98 0)" fill-rule="evenodd" d="M14 0H84V100H16L0 68L16 36H60V24H2Z M30.8 60L26.8 68L30.8 76H60V60Z"/>
+      <path transform="translate(198 0)" d="M2 0H84V24L36 76H86V100H2V76L50 24H2Z"/>
+      <path transform="translate(300 0)" d="M0 0H24V54.3L34.9 76H60V0H84V100H20L0 60Z"/>
+      <path transform="translate(402 0)" d="M0 -36L24 -48V100H0Z"/>
+      <path transform="translate(506 0)" fill-rule="evenodd" d="M14 0H84V100H16L0 68L16 36H60V24H2Z M30.8 60L26.8 68L30.8 76H60V60Z"/>
+      <path transform="translate(608 0)" d="M0 0H24V100H0Z"/>
+    </g>
+    <g fill="#2B7BD6">
+      <path transform="translate(440 0)" d="M6 38H54L42 62H6L0 50Z"/>
+      <path transform="translate(608 0)" d="M0 -34L24 -46V-28L0 -16Z"/>
+    </g>
+  </svg>
+  <div class="loop">
+    <span>agree</span><span class="arrow">→</span>
+    <span>delegate</span><span class="arrow">→</span>
+    <span>review</span><span class="arrow">→</span>
+    <span>evidence</span>
+  </div>
+  <div class="promise">Every criterion closed with evidence and its commit.</div>
+  <div class="tag"><span>A Claude Code plugin</span>Costa Azul AI</div>
+</div>
+</body>
+</html>

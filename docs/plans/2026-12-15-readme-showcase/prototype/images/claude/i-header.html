@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Direction I, "The plan file": README header, 1280x220. Brand on the left; on the right, a slice of the real
+     plan.md (S01 of docs/plans/2026-12-14-project-backlog at v1.1.0) with its three closed criteria and commits.
+     Mark options, chosen with ?mark=: wave (picked: a checkbox whose bottom edge is a wave), sun (a horizon arc with
+     a check), type (no symbol, typographic). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai header, direction I</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 220px; background: transparent; overflow: hidden; }
+  * { box-sizing: border-box; }
+  .card { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; background: #FBF8F2;
+          font-family: "Segoe UI", system-ui, sans-serif; color: #0E2F57; }
+  .mono { font-family: "Cascadia Mono", Consolas, monospace; }
+
+  .brand { position: absolute; left: 64px; top: 26px; display: flex; align-items: center; gap: 26px; }
+  .mark { width: 124px; height: 124px; display: none; }
+  .word { font-size: 84px; font-weight: 600; letter-spacing: -2.5px; line-height: 1; }
+  .word .ai { color: inherit; }
+  .promise { margin-top: 14px; font-size: 25px; font-weight: 600; letter-spacing: -0.2px; }
+  .sub { margin-top: 4px; font-size: 18px; color: #4A5D73; }
+
+  body[data-mark="wave"] .mark-wave, body[data-mark="sun"] .mark-sun { display: block; }
+  body[data-mark="type"] .brand { left: 72px; }
+  body[data-mark="type"] .word .ai { color: #1F64B4; }
+  body[data-mark="type"] .word { border-bottom: 6px solid #1F64B4; padding-bottom: 10px; }
+
+  .sheet { position: absolute; right: 56px; top: 28px; width: 486px; height: 164px; background: #FFFFFF;
+           border: 1.5px solid #0E2F57; border-radius: 10px; overflow: hidden;
+           box-shadow: 0 6px 14px rgba(10, 35, 66, 0.12); }
+  .path { height: 32px; padding: 0 16px; background: #EFE8DA; border-bottom: 1px solid #D9CFBB;
+          font-size: 13.5px; line-height: 32px; color: #4A5D73; }
+  .stage { padding: 10px 16px 4px; font-size: 16px; font-weight: 700; }
+  .row { display: flex; align-items: center; height: 28px; padding: 0 16px; font-size: 15.5px; }
+  .box { width: 19px; height: 19px; flex: none; margin-right: 10px; }
+  .row .t { flex: 1; white-space: nowrap; }
+  .row .t b { font-weight: 700; }
+  .sha { color: #1F64B4; font-weight: 700; font-size: 15px; }
+</style>
+</head>
+<body data-mark="wave">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- wave: a checkbox whose bottom edge is a wave; the check leaves the box -->
+    <symbol id="m-wave" viewBox="0 0 100 100">
+      <path d="M16 76 V26 a10 10 0 0 1 10 -10 H62" fill="none" stroke="#0E2F57" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M76 52 V76" fill="none" stroke="#0E2F57" stroke-width="7" stroke-linecap="round"/>
+      <path d="M16 80 q7.5 -8 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#2B7BD6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 46 L47 61 L90 12" fill="none" stroke="#1F64B4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- sun: a horizon arc, filled sea blue, with a check; the horizon line runs under it -->
+    <symbol id="m-sun" viewBox="0 0 100 100">
+      <path d="M14 70 A36 36 0 0 1 86 70 Z" fill="#1F64B4"/>
+      <path d="M33 55 L45 66 L67 40" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 74 H96" stroke="#0E2F57" stroke-width="6" stroke-linecap="round"/>
+      <path d="M26 86 H74" stroke="#2B7BD6" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <!-- small plan checkbox, the same in every row -->
+    <symbol id="box" viewBox="0 0 20 20">
+      <rect x="0" y="0" width="20" height="20" rx="4" fill="#1F64B4"/>
+      <path d="M5 10.5 L8.6 14 L15 6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="card">
+  <div class="brand">
+    <svg class="mark mark-wave" viewBox="0 0 100 100"><use href="#m-wave"/></svg>
+    <svg class="mark mark-sun" viewBox="0 0 100 100"><use href="#m-sun"/></svg>
+    <div>
+      <div class="word">cazul<span class="ai">-ai</span></div>
+      <div class="promise">Every criterion closed with evidence.</div>
+      <div class="sub">A Claude Code plugin · Costa Azul AI</div>
+    </div>
+  </div>
+
+  <div class="sheet mono">
+    <div class="path">docs/plans/2026-12-14-project-backlog/plan.md</div>
+    <div class="stage">S01 — Every project can have a backlog</div>
+    <div class="row"><svg class="box"><use href="#box"/></svg><span class="t"><b>AC01</b> — Rule and template</span><span class="sha">4e4cfeb</span></div>
+    <div class="row"><svg class="box"><use href="#box"/></svg><span class="t"><b>AC02</b> — New project asked once</span><span class="sha">29f97fe</span></div>
+    <div class="row"><svg class="box"><use href="#box"/></svg><span class="t"><b>AC03</b> — Existing project asked once</span><span class="sha">34976f2</span></div>
+  </div>
+</div>
+<script>
+  const mark = new URLSearchParams(location.search).get('mark');
+  if (mark) document.body.dataset.mark = mark;
+</script>
+</body>
+</html>

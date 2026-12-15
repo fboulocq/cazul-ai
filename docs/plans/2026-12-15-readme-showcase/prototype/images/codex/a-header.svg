@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="208" viewBox="0 0 1280 208" role="img" aria-labelledby="title description">
+  <title id="title">cazul-ai</title>
+  <desc id="description">A seafoam check mark in terminal brackets beside the cazul-ai wordmark. Claude Code plugin.</desc>
+  <style>
+    text { font-family: 'Cascadia Mono', Consolas, monospace; }
+  </style>
+
+  <rect width="1280" height="208" fill="#0B1625"/>
+  <path d="M0 1h1280M0 207h1280" stroke="#263C52" stroke-width="2"/>
+  <g transform="translate(88 57)">
+    <rect width="118" height="94" rx="18" fill="#13283A" stroke="#2C4A5F" stroke-width="2"/>
+    <path d="M39 26H27v42h12m40-42h12v42H79" fill="none" stroke="#8DA9C4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m44 46 10 10 20-21" fill="none" stroke="#72E8CB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="236" y="134" fill="#F1F7FF" font-size="89" font-weight="700" letter-spacing="-4">cazul-ai</text>
+  <path d="M851 70v68" stroke="#344A62" stroke-width="2"/>
+  <text x="1188" y="113" text-anchor="end" fill="#B6C9DE" font-size="28">Claude Code plugin</text>
+</svg>

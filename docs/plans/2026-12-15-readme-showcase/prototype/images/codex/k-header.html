@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai README header</title>
+<style>
+  :root {
+    --paper: #FBF8F2;
+    --navy: #0E2F57;
+    --sea: #1F64B4;
+    --blue: #2B7BD6;
+    --ui: "Segoe UI", system-ui, sans-serif;
+    --mono: "Cascadia Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 232px; }
+  body {
+    background: var(--paper);
+    color: var(--navy);
+    font-family: var(--ui);
+    box-shadow: inset 0 0 0 2px var(--sea);
+  }
+  h1, h2, p { margin: 0; }
+
+  main {
+    width: 1100px;
+    height: 100%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 514px 1fr;
+    column-gap: 36px;
+    align-items: center;
+  }
+  .lockup { display: flex; align-items: center; gap: 22px; }
+  .mark {
+    position: relative;
+    flex: none;
+    width: 82px;
+    aspect-ratio: 1;
+  }
+  .mark::before, .mark::after { content: ""; position: absolute; inset: 0; }
+  .mark::before {
+    background: var(--navy);
+    clip-path: polygon(27% 6%, 91% 6%, 77% 28%, 39% 28%, 23% 50%, 39% 72%, 77% 72%, 91% 94%, 27% 94%, 0 50%);
+  }
+  .mark::after {
+    background: var(--blue);
+    clip-path: polygon(47% 40%, 100% 40%, 87% 60%, 47% 60%, 39% 50%);
+  }
+  h1 { font-size: 90px; font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+  .identity { margin-top: 14px; font-size: 31px; font-weight: 600; line-height: 38px; }
+
+  .criterion {
+    border-left: 4px solid var(--sea);
+    padding-left: 32px;
+    font-family: var(--mono);
+  }
+  h2 { font-size: 42px; font-weight: 600; line-height: 48px; }
+  .commit { margin-top: 10px; color: var(--sea); font-size: 30px; line-height: 36px; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <div class="lockup">
+      <span class="mark" aria-hidden="true"></span>
+      <h1>cazul-ai</h1>
+    </div>
+    <p class="identity">Claude Code plugin · Costa Azul AI</p>
+  </div>
+  <section class="criterion" aria-label="Criterion from the project backlog plan">
+    <!-- Project backlog plan.md, lines 52 and 54. -->
+    <h2>AC03 — Existing<br>project asked once</h2>
+    <p class="commit">commit 34976f2</p>
+  </section>
+</main>
+</body>
+</html>

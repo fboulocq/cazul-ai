@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">cazul-ai — a closed acceptance criterion</title>
+  <desc id="description">An example from the Claude Code plugin’s own project backlog plan. Acceptance criterion AC03, Existing project asked once, is closed. Its evidence is in run.md and its implementation commit is 34976f2.</desc>
+  <style>
+    text { font-family: 'Cascadia Mono', Consolas, monospace; }
+    .label { fill: #B6C9DE; font-size: 19px; letter-spacing: 1.5px; }
+    .value { fill: #F1F7FF; font-size: 34px; font-weight: 700; }
+  </style>
+
+  <rect width="1280" height="640" fill="#0B1625"/>
+  <path d="M102 154h1076" stroke="#263C52" stroke-width="2"/>
+
+  <g transform="translate(103 79)">
+    <rect width="64" height="52" rx="10" fill="#13283A" stroke="#2C4A5F" stroke-width="2"/>
+    <path d="M21 14h-6v24h6m22-24h6v24h-6" fill="none" stroke="#8DA9C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m24 25 5 6 11-12" fill="none" stroke="#72E8CB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="186" y="124" fill="#F1F7FF" font-size="56" font-weight="700" letter-spacing="-2">cazul-ai</text>
+  <text x="1177" y="113" text-anchor="end" fill="#B6C9DE" font-size="25">Claude Code plugin</text>
+
+  <rect x="102" y="200" width="1076" height="354" rx="20" fill="#080F1A"/>
+  <rect x="103" y="191" width="1074" height="354" rx="20" fill="#132338" stroke="#2D455F" stroke-width="2"/>
+  <rect x="138" y="221" width="76" height="38" rx="7" fill="#1C403F"/>
+  <text x="176" y="247" text-anchor="middle" fill="#72E8CB" font-size="22" font-weight="700">AC03</text>
+  <text x="232" y="247" class="label">ACCEPTANCE CRITERION</text>
+  <circle cx="902" cy="240" r="4" fill="#72E8CB"/>
+  <text x="1141" y="247" text-anchor="end" fill="#72E8CB" font-size="18" letter-spacing="1">CLOSED WITH EVIDENCE</text>
+
+  <text x="135" y="338" fill="#72E8CB" font-size="50" font-weight="700">[x]</text>
+  <text x="246" y="338" fill="#F1F7FF" font-size="50" font-weight="700" letter-spacing="-1.25">Existing project asked once</text>
+
+  <path d="M138 390h1004M637 413v91" fill="none" stroke="#344A62" stroke-width="2"/>
+  <text x="138" y="438" class="label">RUN EVIDENCE</text>
+  <text x="138" y="483" class="value">run.md</text>
+  <text x="675" y="438" class="label">IMPLEMENTATION COMMIT</text>
+  <text x="675" y="483" class="value">34976f2</text>
+</svg>

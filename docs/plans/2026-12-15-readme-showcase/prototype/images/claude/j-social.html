@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Direction J, "Plan and loop": social card, 1280x640, content inside the 1100x520 safe area (x 90-1190, y 60-580).
+     Brand on the sky; under the horizon, a split: on the left the real plan (S01 of docs/plans/2026-12-14-project-backlog
+     at v1.1.0, closed criteria, tasks with real / estimated tokens, the plan's count), on the right the loop that
+     produced it, each step with what it did in that plan. Mark: the horizon check. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai social card, direction J</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; background: #FBF8F2; }
+  * { box-sizing: border-box; }
+  body { position: relative; font-family: "Segoe UI", system-ui, sans-serif; color: #0E2F57; }
+  .mono, code { font-family: "Cascadia Mono", Consolas, monospace; }
+  p { margin: 0; }
+
+  .sea { position: absolute; left: 0; right: 0; top: 168px; bottom: 0; background: #1F64B4; border-top: 3px solid #0E2F57; }
+
+  .brand { position: absolute; left: 84px; top: 54px; display: flex; align-items: center; gap: 16px; }
+  .mark { width: 84px; height: 84px; }
+  .word { font-size: 60px; font-weight: 600; letter-spacing: -2px; line-height: 1; }
+  .promise { position: absolute; right: 90px; top: 66px; text-align: right; font-size: 30px; font-weight: 600; letter-spacing: -0.4px; }
+  .promise span { display: block; margin-top: 6px; font-size: 19px; font-weight: 400; color: #4A5D73; letter-spacing: 0; }
+
+  .plan { position: absolute; left: 90px; top: 196px; width: 560px; height: 384px; background: #FFFFFF;
+          border: 2px solid #0E2F57; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 24px rgba(10, 35, 66, 0.30); }
+  .path { height: 34px; padding: 0 20px; background: #EFE8DA; border-bottom: 1.5px solid #D9CFBB;
+          font-size: 14px; line-height: 34px; color: #4A5D73; }
+  .pbody { padding: 12px 22px 0; }
+  h1 { margin: 0; font-size: 25px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.15; }
+  .status { margin-top: 7px; font-size: 15px; color: #4A5D73; }
+  .status b { color: #FFFFFF; background: #1F64B4; padding: 1px 9px; border-radius: 999px; margin-right: 6px; font-weight: 600; }
+  h3 { margin: 12px 0 4px; padding-bottom: 5px; font-size: 17px; font-weight: 700; border-bottom: 1px solid #E3DCCD; }
+  .row { display: grid; grid-template-columns: 24px 1fr auto; column-gap: 9px; align-items: center; height: 32px; font-size: 18px; }
+  .row svg { width: 20px; height: 20px; }
+  .row b { font-weight: 700; }
+  .row .sha { color: #1F64B4; font-weight: 700; font-size: 15.5px; }
+  .tasks { margin-top: 8px; padding-top: 9px; border-top: 1px dashed #D9CFBB; display: flex; justify-content: space-between; font-size: 15px; }
+  .tasks span b { color: #0E2F57; }
+  .tasks span { color: #4A5D73; }
+  .count { margin-top: 11px; padding: 6px 11px; border-left: 4px solid #1F64B4; background: #E8EFF7; font-size: 15px; }
+
+  .loop { position: absolute; left: 706px; top: 198px; width: 484px; color: #FFFFFF; }
+  .step { position: relative; padding-left: 64px; height: 96px; }
+  .step .n { position: absolute; left: 0; top: 2px; width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid #FFFFFF;
+             font: 700 18px/39px "Cascadia Mono", Consolas, monospace; text-align: center; background: #1F64B4; }
+  .step.last .n { background: #FFFFFF; color: #1F64B4; }
+  .step h2 { margin: 0; font-size: 29px; font-weight: 600; line-height: 1.1; letter-spacing: -0.3px; }
+  .step p { margin-top: 4px; font-size: 17px; line-height: 1.32; color: #D6E6F7; }
+  .step p code { color: #FFFFFF; font-size: 15.5px; }
+  .step p.here { margin-top: 3px; font-size: 15px; color: #FFFFFF; }
+  .rail { position: absolute; left: 21px; top: 30px; width: 3px; height: 270px; background: #7FB0E6; }
+  .decision { margin-top: 10px; display: flex; gap: 9px; align-items: center; font-size: 15.5px; }
+  .decision svg { width: 18px; height: 18px; flex: none; }
+  .decision span { color: #4A5D73; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="m-horizon" viewBox="0 0 100 100">
+      <path d="M5 60 H32" stroke="#2B7BD6" stroke-width="9" stroke-linecap="round"/>
+      <path d="M32 60 L48 77 L94 20" fill="none" stroke="#0E2F57" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="box" viewBox="0 0 20 20">
+      <rect x="0" y="0" width="20" height="20" rx="4" fill="#1F64B4"/>
+      <path d="M5 10.5 L8.6 14 L15 6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- the plan's ✅, drawn in the palette instead of the green emoji -->
+    <symbol id="ok" viewBox="0 0 20 20">
+      <rect x="0" y="0" width="20" height="20" rx="5" fill="#2B7BD6"/>
+      <path d="M5 10.5 L8.6 14 L15 6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sea"></div>
+
+<div class="brand">
+  <svg class="mark" viewBox="0 0 100 100"><use href="#m-horizon"/></svg>
+  <span class="word">cazul-ai</span>
+</div>
+<p class="promise">Every criterion closed with evidence.<span>A Claude Code plugin · Costa Azul AI</span></p>
+
+<div class="plan">
+  <div class="path mono">docs/plans/2026-12-14-project-backlog/plan.md</div>
+  <div class="pbody">
+    <h1>Project backlog for work left for later</h1>
+    <p class="status"><b>Closed</b>FEATURE · Moderate · One pass</p>
+    <h3>S01 — Every project can have a backlog</h3>
+    <div class="row"><svg><use href="#box"/></svg><span><b class="mono">AC01</b> — Rule and template</span><span class="sha mono">4e4cfeb</span></div>
+    <div class="row"><svg><use href="#box"/></svg><span><b class="mono">AC02</b> — New project asked once</span><span class="sha mono">29f97fe</span></div>
+    <div class="row"><svg><use href="#box"/></svg><span><b class="mono">AC03</b> — Existing project asked once</span><span class="sha mono">34976f2</span></div>
+    <div class="tasks mono"><span>T01 <b>57k</b> / 76-92k</span><span>T02 <b>57k</b> / 76-92k</span><span>T03 <b>49k</b> / 50-70k</span></div>
+    <div class="decision"><svg><use href="#ok"/></svg><b>One review at the end of the plan</b><span>— orchestrator</span></div>
+    <p class="count mono">Count: <b>582k</b> · Size total: 968-1236k</p>
+  </div>
+</div>
+
+<div class="loop">
+  <div class="rail"></div>
+  <div class="step"><span class="n">01</span><h2>Agree</h2><p>Criteria and decisions, with you.</p><p class="here mono">Interview: 1 round, 5 decisions approved</p></div>
+  <div class="step"><span class="n">02</span><h2>Delegate</h2><p>Each task goes to an implementer agent.</p><p class="here mono">9 implementer assignments</p></div>
+  <div class="step"><span class="n">03</span><h2>Review</h2><p>A separate agent, required at moderate and critical risk.</p><p class="here mono">round 1 · no blockers</p></div>
+  <div class="step last"><span class="n">04</span><h2>Evidence</h2><p>A test, a run in the app or, for docs-only changes, a review of the text, with its commit.</p></div>
+</div>
+</body>
+</html>

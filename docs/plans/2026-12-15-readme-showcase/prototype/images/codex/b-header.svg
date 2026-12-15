@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="224" viewBox="0 0 1280 224" role="img" aria-labelledby="title description">
+  <title id="title">cazul-ai — Costa Azul AI</title>
+  <desc id="description">An editorial wordmark with a round seafoam seal. A rising wave turns into a check mark.</desc>
+  <style>
+    text { font-family: 'Segoe UI', sans-serif; }
+  </style>
+
+  <rect width="1280" height="224" fill="#F5F0E6"/>
+  <path d="M96 30h1088M96 194h1088" fill="none" stroke="#9CAEA4" stroke-width="2"/>
+  <g transform="translate(101 53) scale(.7375)">
+    <circle cx="80" cy="80" r="77" fill="#DFEAE1" stroke="#183343" stroke-width="2"/>
+    <circle cx="80" cy="80" r="67" fill="none" stroke="#9CAEA4" stroke-width="1.5"/>
+    <path d="M31 87h11c8 0 13-5 18-12 6-8 14-8 21 0l13 15 32-37" fill="none" stroke="#156459" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M34 105h20c9 0 14-4 22-4 9 0 14 4 24 4h26m-78 12h64" fill="none" stroke="#527B70" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="102" cy="48" r="5" fill="#A7542D"/>
+  </g>
+  <text x="249" y="145" fill="#183343" font-size="96" font-weight="700" letter-spacing="-4.5">cazul-ai</text>
+  <text x="1181" y="108" text-anchor="end" fill="#183343" font-size="30" font-weight="600">Costa Azul AI</text>
+  <text x="1181" y="142" text-anchor="end" fill="#476059" font-size="23">Claude Code plugin</text>
+</svg>

@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Direction D, "Horizon lens": social card, 1280x640, content inside the 1100x520 safe area (x 90-1190, y 60-580).
+     Editorial: sky (paper) holds the promise, the horizon splits the card, the sea holds the three steps. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai social card, direction D</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; background: #FBF8F2; }
+  svg { display: block; font-family: "Segoe UI", system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="sky"><rect x="0" y="0" width="1280" height="420"/></clipPath>
+    <clipPath id="sea"><rect x="0" y="420" width="1280" height="220"/></clipPath>
+  </defs>
+  <!-- sky and sea -->
+  <rect width="1280" height="420" fill="#FBF8F2"/>
+  <rect y="420" width="1280" height="220" fill="#1F64B4"/>
+  <line x1="0" y1="420" x2="1280" y2="420" stroke="#0E2F57" stroke-width="3"/>
+
+  <!-- brand -->
+  <text x="90" y="108" fill="#0E2F57" font-size="22" font-weight="600" letter-spacing="5">CAZUL-AI · COSTA AZUL AI</text>
+  <text x="90" y="138" fill="#4A5D73" font-size="22">A Claude Code plugin</text>
+
+  <!-- promise -->
+  <text fill="#0E2F57" font-size="64" font-weight="300" letter-spacing="-1">
+    <tspan x="86" y="236">Every criterion</tspan>
+    <tspan x="86" y="312" font-weight="600">closed with evidence.</tspan>
+  </text>
+  <text x="90" y="372" fill="#4A5D73" font-size="24">A test, a run or a commit, checked by a separate agent.</text>
+
+  <!-- lens centred on the horizon: half sky, half sea; stroke and check change colour at the waterline -->
+  <circle cx="1050" cy="420" r="130" fill="#2B7BD6" clip-path="url(#sea)"/>
+  <circle id="ring" cx="1050" cy="420" r="130" fill="none" stroke-width="10"/>
+  <use href="#ring" stroke="#0E2F57" clip-path="url(#sky)"/>
+  <use href="#ring" stroke="#FFFFFF" clip-path="url(#sea)"/>
+  <path id="tick" d="M986 404 L1034 456 L1122 330" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#tick" stroke="#0E2F57" clip-path="url(#sky)"/>
+  <use href="#tick" stroke="#FFFFFF" clip-path="url(#sea)"/>
+
+  <!-- steps in the sea -->
+  <g font-size="24" fill="#FFFFFF">
+    <text x="90" y="490" fill="#BBD5F2" font-size="18" font-weight="600" letter-spacing="3">01</text>
+    <text x="90" y="526" font-weight="600">Agree the criteria</text>
+    <text x="90" y="558" fill="#D6E6F7" font-size="20">with you, before code</text>
+
+    <text x="340" y="490" fill="#BBD5F2" font-size="18" font-weight="600" letter-spacing="3">02</text>
+    <text x="340" y="526" font-weight="600">Separate review</text>
+    <text x="340" y="558" fill="#D6E6F7" font-size="20">another agent checks it</text>
+
+    <text x="590" y="490" fill="#BBD5F2" font-size="18" font-weight="600" letter-spacing="3">03</text>
+    <text x="590" y="526" font-weight="600">Close with evidence</text>
+    <text x="590" y="558" fill="#D6E6F7" font-size="20">test, run, commit</text>
+  </g>
+</svg>
+</body>
+</html>

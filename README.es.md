@@ -1,139 +1,85 @@
-<a id="arriba"></a>
+# cazul-ai (Costa Azul AI)
 
-<div align="center">
+cazul-ai es un plugin de Claude Code que hace que el agente acote con vos el alcance y los criterios de aceptación, delegue el trabajo, lo haga revisar por un agente distinto y cierre cada criterio con evidencia. Guarda memoria del proyecto entre sesiones.
 
-<img width="100%" src="docs/assets/banner.png" alt="cazul-ai wordmark with two blue waves" />
+Para quienes desarrollan y quieren trabajo de agente auditable sobre un repo; no para scripts de una sola vez ni para quien busca el resultado más rápido.
 
-<p><strong>Que tu agente trabaje con método: acota con vos, delega, hace revisar y cierra con evidencia.</strong></p>
+[Instalar](#instalar) · [Ver un plan real](#un-criterio-real) · [Qué toca](#qué-toca) · [English](README.md)
 
-<p>
-<img src="https://img.shields.io/badge/versi%C3%B3n-1.1.0-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Versión 1.1.0">
-<img src="https://img.shields.io/badge/para-Claude%20Code-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Para Claude Code">
-<img src="https://img.shields.io/badge/licencia-MIT-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Licencia MIT">
-</p>
+![cazul-ai: agree → delegate → review → evidence. A Claude Code plugin · Costa Azul AI](docs/assets/wordmark.png)
 
-<p>
-<a href="#instalar"><strong>Instalar</strong></a> &bull;
-<a href="#qué-escribirle-al-agente"><strong>Qué escribirle</strong></a> &bull;
-<a href="#desinstalar"><strong>Desinstalar</strong></a> &bull;
-<a href="CHANGELOG.md"><strong>Cambios</strong></a> &bull;
-<a href="README.md"><strong>English</strong></a>
-</p>
+## Un criterio real
 
-</div>
+Del plan propio del kit para el backlog del proyecto (`plan.md`, AC03). Es una cita, no una maqueta; las citas del plan quedan en inglés, el idioma de los planes del kit:
 
-Tu agente escribe código, pero entiende a medias, empieza cada sesión de cero y dice «listo» sin pruebas. cazul-ai es un plugin de Claude Code que le da un método, memoria entre sesiones y evidencia. Es agnóstico de stack: las skills de un stack puntual (por ejemplo .NET) viven fuera del kit, en tus skills de usuario o en las del proyecto.
+> - [x] **AC03 — Existing project asked once**
+>   If an existing `project.md` has no `Backlog` line → The system must offer it in `sync-setup`, with the file's confirmation, once.
+>   Tested in `tests/sessions/sync-setup` (real session, with the human's yes for the quota) · Evidence: [run.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-project-backlog/run.md#session-2026-12-14) · commit `34976f2`
 
-El nombre quiere decir «Costa Azul AI»: viene de Costa Azul, un pueblo de la costa de la provincia de Buenos Aires, Argentina, donde vive el autor.
+La corrida a la que apunta (`run.md`):
 
-Las skills están en inglés. El agente te habla en el idioma de la línea `Language` de `.cazul/project.md` y escribe lo que leen las personas en el repo (planes, reviews, documentación) en el de la línea `Docs language`. Te pregunta el idioma de los documentos, no lo deduce; si falta esa línea, vale `Language`.
+- **Comando:** `pwsh -NoProfile -File scripts/run-session.ps1 -Scenario sync-setup`
+- **Observado:** cargó solo `sync-setup`, pidió `Docs language` y `Backlog` juntos, ofreció la regla `allow` de los tests y `git status --short` quedó vacío después de la corrida.
+- **Costo:** 41 s, 36.425 tokens (más 277.382 leídos de la caché).
 
-> **Estado:** versión 1.1.0, solo para Claude Code.
+Las tres tareas de esa etapa, `real / estimado` en tokens (en inglés, como en el plan):
 
-## Lo que lo hace distinto
-
-<table>
-<tr>
-<td align="center" valign="top" width="20%">
-<img src="docs/assets/hl-1-plan-evidence.png" width="120" alt="Una lista con ítems tildados al lado de un mapa desplegado con un recorrido" /><br />
-<strong>Plan con evidencia</strong><br />
-Cada criterio cierra con su test o corrida en la app y el commit.
-</td>
-<td align="center" valign="top" width="20%">
-<img src="docs/assets/hl-2-separate-review.png" width="120" alt="Una persona le pasa un documento a otra, que lo revisa con una lupa" /><br />
-<strong>Review aparte</strong><br />
-Revisa un agente distinto del que implementó.
-</td>
-<td align="center" valign="top" width="20%">
-<img src="docs/assets/hl-3-memory.png" width="120" alt="Un faro parado sobre un libro abierto con un señalador" /><br />
-<strong>Memoria entre sesiones</strong><br />
-<code>.cazul/</code> guarda comandos, decisiones y avance para «seguí».
-</td>
-<td align="center" valign="top" width="20%">
-<img src="docs/assets/hl-4-token-estimates.png" width="120" alt="Un medidor al lado de dos barras que comparan lo estimado con lo real" /><br />
-<strong>Estimado contra real</strong><br />
-Cada tarea se estima en tokens y se compara con lo que costó de verdad.
-</td>
-<td align="center" valign="top" width="20%">
-<img src="docs/assets/hl-5-roles.png" width="120" alt="Una caja coordinadora conectada con tres cajas de roles debajo" /><br />
-<strong>Roles y modelos</strong><br />
-Implementar, revisar e investigar van al modelo que elegís para cada rol.
-</td>
-</tr>
-</table>
-
-## Índice
-
-- [Lo que lo hace distinto](#lo-que-lo-hace-distinto)
-- [Por qué existe](#por-qué-existe)
-- [Cómo es una sesión](#cómo-es-una-sesión)
-- [Qué escribirle al agente](#qué-escribirle-al-agente)
-- [Instalar](#instalar)
-- [Configuración](#configuración)
-- [Desinstalar](#desinstalar)
-- [Si algo sale mal](#si-algo-sale-mal)
-- [Contenido](#contenido)
-- [Contribuir](#contribuir)
-
-## Por qué existe
-
-Un agente sin método falla siempre de las mismas formas:
-
-| Problema | Qué hace el kit |
-|---|---|
-| Implementa lo que entendió, no lo que querías | Acota el cambio con vos antes de tocar código y deja el alcance por escrito |
-| Cada sesión empieza de cero | Guarda comandos, decisiones y avance en `.cazul/` para retomar con «seguí» |
-| Se revisa su propio trabajo | Implementa un agente y revisa otro agente, nuevo |
-| Dice «listo» sin pruebas | Cada criterio cierra con evidencia: un test o una corrida en la app |
-| Ensucia la estructura de a un archivo | Cada archivo nuevo va donde dice el mapa del proyecto |
-
-## Cómo es una sesión
-
-<img width="100%" src="docs/assets/coast.png" alt="Abstract coastline with a path through four steps: scope, implement, review, close" />
-
-Abrís Claude Code y le decís «ponete al día». Lee la memoria del proyecto y te cuenta dónde quedaron. Le pedís un cambio: primero te pregunta lo que no está claro, de a pocas preguntas y con su recomendación, y clasifica el riesgo. Si es bajo, lo acuerdan en el chat; si no, arma un plan que vos aprobás. Después delega la implementación, hace que otro agente la revise y te avisa cuando hay algo para decidir.
-
-Las cajas redondeadas son donde decidís vos; el resto lo hace el agente. Por defecto, el review corre por etapa ([se configura](docs/guides/configuration.md#options); la guía está en inglés).
-
-```mermaid
-flowchart TD
-    A([Pedís un cambio]) --> C["coordinator<br/>lee la memoria en .cazul/"]
-    C --> SC["scope-change<br/>investiga y pregunta"]
-    SC --> Q(["Respondés las preguntas"])
-    Q --> R{Riesgo}
-    R -->|Bajo: sin plan| L(["Acordás el alcance en el chat"])
-    R -->|Moderado o Crítico| P["Plan: criterios, etapas y tareas"]
-    P --> PA(["Aprobás el plan"])
-    L --> ITL["implement-task<br/>+ autocontrol del diff y los tests"]
-    ITL -->|review de otro agente opcional| PU
-    PA --> IT["implement-task<br/>de a una tarea, delegada"]
-    IT -->|siguiente tarea| IT
-    IT -->|etapa terminada| RC["review-changes<br/>otro agente"]
-    RC -->|blockers| IT
-    RC -->|blockers tras 3 rondas| HD(["Decidís vos"])
-    RC -->|sin blockers| CT["close-task<br/>comprueba la evidencia"]
-    CT -->|siguiente etapa| IT
-    CT -->|plan terminado| PU(["Autorizás push o PR"])
+```text
+- [x] T01 — Backlog rule and template                 · 57k / 76-92k
+- [x] T02 — Coordinator asks and reads the backlog    · 57k / 76-92k
+- [x] T03 — sync-setup offers the backlog             · 49k / 50-70k
 ```
 
-Delegar y hacer revisar con otro agente cuesta más que hacerlo todo en una sola sesión.
+Referencias: `AC03` es un criterio, `T01` una tarea; `[x]` significa hecho con evidencia. Fuentes, fijadas al release: [plan.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-project-backlog/plan.md), [run.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-project-backlog/run.md) (ambos en inglés). SHAs por rol: implementación `34976f2`, corrida sobre `a1ce75b`. Los commits de las tareas están en la rama del PR; el release los aplastó ([PR #2](https://github.com/fboulocq/cazul-ai/pull/2)).
 
-Cuánto cuesta cada paso lo decide el riesgo:
+Y lo que lee «seguí», un `.cazul/state.md` real en [v1.1.0](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/.cazul/state.md) (acortado, en inglés):
 
-| Riesgo | Plan | Review |
-|---|---|---|
-| Bajo | No: el alcance queda en el chat | Autocontrol del diff y los tests; otro agente, opcional |
-| Moderado | Sí | Otro agente, enfocado |
-| Crítico | Sí | Otro agente, con comprobaciones reforzadas |
+```markdown
+## Where I left off
 
-Todas las skills y el flujo completo, dibujado: [Skills del kit](docs/skills.md).
+- Unattended mode plan closed: T01-T12, final review round 2 with no blockers, summary. Nothing pushed.
 
-Señales de que funciona:
+## Next step
 
-- Antes de tocar código, el agente pregunta lo que no está claro.
-- Cada plan dice qué se va a probar y cómo, y cierra con evidencia.
-- En una sesión nueva, «ponete al día» sabe dónde quedaste.
-- Los diffs traen solo lo que pediste, con los archivos donde dice el mapa del proyecto.
+- Suggested: `/retrospective plans 1` on the unattended plan.
+- Push the branch and open a PR: needs the human's permission.
+
+## Blockers and pending decisions
+
+- None.
+```
+
+> ### Un plan real, 1.1.0 (2026-12-14)
+>
+> Modo desatendido, [plan](https://github.com/fboulocq/cazul-ai/tree/v1.1.0/docs/plans/2026-12-14-unattended-mode) (en inglés). Una foto, no una promesa.
+>
+> - **Qué atajó el review.** El blocker F01 de la revisión final ([review.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-unattended-mode/review.md)): cuando la opción del plugin decía `branch` y `state.md` decía `local`, el modo igual contaba como activo, así que un agente que leyera solo la opción podía pushear y abrir un PR que la persona no había permitido. La regla pasó a «apagado cuando difieren», corregida en `51c7698`.
+> - **Costo.** Tareas: 647k tokens reales contra 892-1.089k estimados ([summary.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-unattended-mode/summary.md)).
+> - **Qué excluyen las cifras:** los tokens del propio orquestador.
+> - **Qué no se hizo:** no se hizo ninguna corrida desatendida real.
+> - **Cómo leerlo:** el método cuesta más que una sola sesión y compra auditabilidad, no velocidad. Cada tarea delegada que apunta skills a una regla costó 44-55k.
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+    A(["Pedís un cambio"]) --> B(["Acordás el alcance"])
+    B --> C["Plan con criterios"]
+    C --> D["Se construye, tarea por tarea"]
+    D --> E["Revisa otro agente"]
+    E --> F(["Se cierra con evidencia"])
+```
+
+Las cajas redondeadas son donde decidís vos: acordás el alcance, aprobás el plan (riesgo moderado y crítico) y permitís cualquier push o PR. Todas las skills y el flujo completo: [Skills del kit](docs/skills.md) (en inglés).
+
+| Palabra | Qué significa |
+|---|---|
+| Criterio | Una promesa comprobable del cambio (`AC01`); un plan tiene varios |
+| Etapa | Un tramo del plan (`S01`) que se construye, revisa y cierra junto |
+| Evidencia | Un test, una corrida en la app o, en cambios solo de documentación, la revisión del texto, con su commit |
+| Roles | Orquestador (con quien hablás), implementador, revisor, investigador; cada uno puede usar un modelo distinto |
+| Riesgo | Bajo, moderado o crítico; decide el plan y el review |
+| Memoria (`.cazul/`) | Comandos, decisiones y avance que el agente lee al empezar una sesión |
 
 ## Qué escribirle al agente
 
@@ -146,6 +92,49 @@ Señales de que funciona:
 | `seguí` | Retoma desde `.cazul/state.md`, también en otra sesión |
 | `cerrá` | Comprueba la evidencia y cierra el plan |
 
+## Qué toca
+
+```text
+En el repo, versionado (a tu elección; este kit versiona todo)
+├── .cazul/
+│   ├── state.md, project.md, agent-routing.json
+├── docs/plans/YYYY-MM-DD-*/        planes, reviews, corridas
+└── docs/audits/, technical-design/, glossary.md, dependencies.md, backlog.md   (si se usan)
+
+En el repo, local (sin commitear)
+├── .git/info/exclude               una línea: .cazul/, o agent-routing.json si la memoria está versionada
+├── .claude/settings.local.json     claves del autocompact, reglas de permisos aceptadas,
+│                                   plugins apagados por repo, outputStyle si elegís Mentor
+└── .gitignore                      la línea de settings.local.json, si Claude la agregó
+
+Personal, en la máquina
+└── el plugin y el marketplace (alcance usuario por defecto)
+```
+
+- **Hooks.** El hook `SessionStart` imprime una guía en cada sesión a nivel usuario, también en repos sin `.cazul/` ([`hooks/session-start.sh:24`](hooks/session-start.sh)). No escribe nada por sí mismo: cuando una configuración necesita un cambio, le pide a Claude que lo haga (`hooks/session-start.sh`, sección del autocompact).
+- **Red.** Sin llamadas de red ni telemetría: el hook es un script de shell local ([`hooks/session-start.sh`](hooks/session-start.sh)).
+- **Permisos.** Las reglas de permisos se escriben solo después de que decís que sí.
+- **Una prueba en un repo.** Instalalo y después apagalo en los demás o limitá el alcance: `claude plugin disable cazul-ai@cazul-ai --scope local` en los repos donde no lo querés. Para sacarlo, mirá [Desinstalar](#desinstalar).
+
+## Seguridad
+
+El modo desatendido deja que el agente siga con planes aprobados mientras no estás. Viene apagado por defecto.
+
+- Tienen que coincidir dos interruptores: la opción del plugin `unattended` y la línea `Unattended` de `.cazul/state.md`. Esa línea solo la pone la persona; el agente nunca la escribe. Si difieren, el modo queda apagado y el hook avisa (`hooks/session-start.sh:69-83`).
+- `local` commitea en local. `branch` también puede pushear la rama del plan y abrir un PR, nunca a `main`, ni merge ni tag.
+- Se frena ante cambios de modelo, datos, contratos o seguridad y ante dependencias nuevas ([guía de configuración](docs/guides/configuration.md), en inglés).
+- No se hizo ninguna corrida desatendida real.
+
+## Costo
+
+Riesgo bajo significa sin plan: el alcance queda en el chat (el camino más barato; no se midió). Moderado y crítico pasan por plan más un review aparte, y cuestan más que una sola sesión: mirá el recuadro «Un plan real, 1.1.0» más arriba.
+
+| Riesgo | Plan | Review |
+|---|---|---|
+| Bajo | No: el alcance queda en el chat | Autocontrol del diff y los tests; otro agente, opcional |
+| Moderado | Sí | Otro agente, enfocado |
+| Crítico | Sí | Otro agente, con comprobaciones reforzadas |
+
 ## Instalar
 
 Requisitos:
@@ -153,27 +142,14 @@ Requisitos:
 - [Claude Code](https://code.claude.com/docs/en/overview).
 - En Windows, Git Bash (Git for Windows): los hooks corren con `sh` ([fuente](https://code.claude.com/docs/en/hooks#failed-hooks-on-windows-without-git-bash)).
 
-Desde la terminal, agregá el marketplace e instalá el plugin:
-
 ```bash
 claude plugin marketplace add fboulocq/cazul-ai
 claude plugin install cazul-ai@cazul-ai
 ```
 
-O en un solo paso, dentro de una sesión de Claude Code (v2.1.275 o posterior):
+O dentro de una sesión de Claude Code (v2.1.275 o posterior): `/plugin install cazul-ai --marketplace fboulocq/cazul-ai`.
 
-```text
-/plugin install cazul-ai --marketplace fboulocq/cazul-ai
-```
-
-Queda instalado a nivel usuario: en cada sesión, el hook `SessionStart` le indica al agente cargar la skill `coordinator`. Las skills se invocan como `/cazul-ai:<skill>`. El kit no agrega llamadas de red ni telemetría.
-
-| Para | Cómo |
-|---|---|
-| Apagarlo en un proyecto | `claude plugin disable cazul-ai@cazul-ai --scope local` (solo vos) o `--scope project` (el equipo), o Espacio sobre el plugin en `/plugin`. Local gana sobre project, y project sobre user ([fuente](https://code.claude.com/docs/en/discover-plugins#choose-an-install-scope)) |
-| Tomar una versión nueva | `claude plugin update cazul-ai@cazul-ai`, o `/plugin` → Marketplaces → `cazul-ai` → Update marketplace; para este marketplace la actualización automática viene apagada ([fuente](https://code.claude.com/docs/en/discover-plugins#keep-plugins-updated)) |
-| Poner al día el `.cazul/` de un repo | Cuando el hook avise que cambió la versión del kit, la skill `sync-setup`; también te propone dejar activos solo los plugins que usa el repo (su paso «Plugins») |
-| Sacar la atribución de Git | Configurá a mano `attribution` en `~/.claude/settings.json`; el detalle, en la skill `git-conventions` |
+Queda instalado a nivel usuario; las skills se invocan como `/cazul-ai:<skill>`. Para apagarlo en un proyecto: `claude plugin disable cazul-ai@cazul-ai --scope local` (solo vos) o `--scope project` (el equipo). Para actualizar: `claude plugin update cazul-ai@cazul-ai`; cuando el hook avise que cambió la versión del kit, la skill `sync-setup` pone al día el `.cazul/` de un repo.
 
 ## Configuración
 
@@ -181,31 +157,12 @@ Las opciones del plugin (cuándo corre el review, cómo se escriben los tests, l
 
 ## Desinstalar
 
-1. Desinstalá el plugin: `/plugin` → Installed → `cazul-ai` → Uninstall, o desde la terminal:
+```bash
+claude plugin uninstall cazul-ai@cazul-ai
+claude plugin marketplace remove cazul-ai
+```
 
-   ```bash
-   claude plugin uninstall cazul-ai@cazul-ai
-   ```
-
-   Si lo instalaste en otro alcance, sumá `--scope project` o `--scope local`.
-2. Quitá el marketplace:
-
-   ```bash
-   claude plugin marketplace remove cazul-ai
-   ```
-
-3. En cada repo donde usaste el kit, sacá lo que dejó, si ya no lo querés:
-
-   | Qué | Dónde | Cómo sacarlo |
-   |---|---|---|
-   | Memoria del proyecto | `.cazul/` | Borrá la carpeta; si estaba versionada, commiteá el borrado |
-   | Su línea en el exclude de Git | `.git/info/exclude` | Borrá la línea `.cazul/` (memoria fuera de Git) o la línea `.cazul/agent-routing.json` (memoria versionada) |
-   | Configuración del autocompact | `.claude/settings.local.json` o `.claude/settings.json` | Borrá `autoCompactWindow` y `autoCompactEnabled` |
-   | Reglas de permisos | El mismo archivo | Borrá las reglas de `permissions.allow` que el kit propuso y aceptaste: la de los tests (por ejemplo `Bash(npm test*)`) y las de una herramienta MCP o un comando que necesitó el trabajo |
-   | Plugins apagados por repo | `.claude/settings.local.json` | Borrá las entradas `"<plugin>@<marketplace>": false` de `enabledPlugins` que puso el paso «Plugins» de `sync-setup` |
-   | Git ignore de la configuración local | `.gitignore` | Borrá la línea `.claude/settings.local.json`, si Claude la agregó: la pueden pedir el hook de inicio (autocompact), el permiso de los tests o el paso «Plugins» de `sync-setup` |
-   | Estilo Mentor | `.claude/settings.local.json` | Borrá `outputStyle` si elegiste Mentor, o elegí otro estilo con `/output-style` |
-   | Documentación del proyecto | `docs/plans/YYYY-MM-DD-*/` y, si se usaron, `docs/audits/`, `docs/technical-design/`, `docs/glossary.md`, `docs/dependencies.md`, `docs/backlog.md` | Son la documentación de tu proyecto, escrita con vos: conservala o borrala |
+Sumá `--scope project` o `--scope local` si lo instalaste en otro alcance. Qué deja el kit en cada repo y cómo sacarlo: [guía de desinstalación](docs/guides/uninstall.md) (en inglés).
 
 ## Si algo sale mal
 
@@ -213,20 +170,18 @@ Una skill que no se activa, el kit que no aparece en un repo o algo que se repit
 
 ## Contenido
 
-Las skills viven en cinco áreas: `flow/` (el ciclo de trabajo), `conventions/` (reglas agnósticas de stack), `analysis/` (diagnóstico y auditorías), `communication/` (entregables para negocio) y `meta/` (mejorar el kit). Al lado, `agents/` (agentes de rol), `hooks/` y `output-styles/`. Todas las skills: [Skills del kit](docs/skills.md). Cómo funciona por dentro: [Diseño Técnico](docs/technical-design/index.md).
+Las skills viven en cinco áreas: `flow/` (el ciclo de trabajo), `conventions/` (reglas agnósticas de stack), `analysis/` (diagnóstico y auditorías), `communication/` (entregables para negocio) y `meta/` (mejorar el kit). Al lado, `agents/`, `hooks/` y `output-styles/`. Todas las skills: [Skills del kit](docs/skills.md). Cómo funciona por dentro: [Diseño Técnico](docs/technical-design/index.md). El kit es agnóstico de stack; las skills de un stack puntual (por ejemplo .NET) viven en tus skills de usuario o en las del proyecto.
 
 ## Contribuir
 
-Cómo proponer un cambio y correr las comprobaciones: [CONTRIBUTING.md](CONTRIBUTING.md). Agradecimientos: [ACKNOWLEDGMENTS.es.md](ACKNOWLEDGMENTS.es.md). Licencia: [MIT](LICENSE).
+Cómo proponer un cambio y correr las comprobaciones: [CONTRIBUTING.md](CONTRIBUTING.md). Agradecimientos: [ACKNOWLEDGMENTS.es.md](ACKNOWLEDGMENTS.es.md). Licencia: [MIT](LICENSE). Cambios: [CHANGELOG.md](CHANGELOG.md).
 
-<div align="right"><a href="#arriba">Volver arriba</a></div>
+## Sobre el nombre y el idioma
 
----
+«Costa Azul AI»: el nombre viene de Costa Azul, un pueblo de la costa de la provincia de Buenos Aires, Argentina, donde vive el autor.
 
-<div align="center">
+Las skills están en inglés. El agente te habla en el idioma de la línea `Language` de `.cazul/project.md` y escribe lo que leen las personas en el repo (planes, reviews, documentación) en el de la línea `Docs language`. Te pregunta el idioma de los documentos en lugar de deducirlo; si falta esa línea, vale `Language`.
 
-Hecho por [@fboulocq](https://github.com/fboulocq) · [github.com/fboulocq/cazul-ai](https://github.com/fboulocq/cazul-ai)
+Versión 1.1.1, solo para Claude Code. Hecho por [@fboulocq](https://github.com/fboulocq).
 
-</div>
-
-Última actualización: 2026-12-14.
+Última actualización: 2026-12-15.

@@ -1,6 +1,6 @@
 # Troubleshooting cazul-ai
 
-What to do when the kit does not behave as expected in a session. Installing, turning it off and uninstalling are in the [README](../../README.md#install); options and hooks, in the [configuration guide](configuration.md).
+What to do when the kit does not behave as expected in a session. Installing and turning it off are in the [README](../../README.md#install) and uninstalling in the [uninstall guide](uninstall.md); options and hooks, in the [configuration guide](configuration.md).
 
 | Symptom | What to do |
 |---|---|

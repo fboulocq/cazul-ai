@@ -1,13 +1,13 @@
 # State
 
-- **Updated:** 2026-12-14
-- **Branch:** `fix/release-leftovers` (local, not pushed; accumulating changes before one PR)
-- **Last commit:** see `git log -1` (backlog plan closed)
-- **Plan:** [project backlog](../docs/plans/2026-12-14-project-backlog/plan.md) (Closed 2026-12-14, [summary](../docs/plans/2026-12-14-project-backlog/summary.md))
+- **Updated:** 2026-12-15
+- **Branch:** docs/readme-showcase
+- **Last commit:** `5ebac29` (1.1.0 merged)
+- **Plan:** [README showcase](../docs/plans/2026-12-15-readme-showcase/plan.md) (Approved 2026-12-15, S01: T01-T04)
 
 ## Goal
 
-- Fix minor release leftovers (PATCH, no plan), then design unattended mode and the backlog on the same branch.
+- Make the README show real artifacts instead of generic images, and make the repo easier to find.
 
 ## Progress
 
@@ -21,13 +21,14 @@
 
 ## Where I left off
 
-- Unattended mode plan closed: T01-T12, final review round 2 with no blockers, [summary](../docs/plans/2026-12-14-unattended-mode/summary.md). Nothing pushed.
+- 1.1.0 merged and released. README showcase plan approved; GitHub description and topics updated with `gh` (human's yes). T01 done (`764841a`); T02 done (`62531a0`, direction L after 4 design rounds); T03 done (`f1af737`); T04 done (`17e5a41`); review round 1 no blockers, F01-F03 fixed (`87f4cdc`); plan closed with summary. Nothing pushed.
 
 ## Next step
 
-- Suggested: `/retrospective plans 1` on the unattended plan.
-- Later: [backlog](../docs/backlog.md) BL-01 and BL-02.
-- Push the branch and open a PR: needs the human's permission.
+- Push `docs/readme-showcase` and open the PR (needs the human's yes).
+- After merge: the human uploads `docs/assets/social-preview.png` in GitHub Settings (BL-06).
+- Suggested: `/retrospective plans 1`.
+- Later: [backlog](../docs/backlog.md) BL-01 to BL-05.
 
 ## Blockers and pending decisions
 
