@@ -310,7 +310,7 @@ try {
     $lines = Invoke-Hook $sessionStart (Get-CompactionInput $sizeState 'compact') $noAutocompact
     Assert-Equal "$coordinatorLine`n$noLanguageLine`n$(Get-StateSizeLine 7000)`n$stateIntro`n$executorLine" ($lines -join "`n") 'in compact the size line goes before the state.md sections'
 
-    # Unattended: one warning when the plugin option and the state.md line differ; nothing when they match.
+    # Unattended: one warning when the state.md line exists and differs from the plugin option; nothing when they match or the line (or file) is missing.
     function Get-UnattendedLine {
         param([string] $Option, [string] $StateLine)
         return "cazul-ai: unattended mode differs: the plugin option is ``$Option`` and the ``Unattended`` line of ``.cazul/state.md`` is ``$StateLine``. The mode is on only when both are on and equal; only the human sets the ``state.md`` line, so do not edit it."
@@ -322,7 +322,9 @@ try {
         @{ Name = 'no state.md';     State = $null; Option = $null; Expected = "$coordinatorLine`n$noLanguageLine" }
         @{ Name = 'mismatch';        State = "- **Unattended:** off`n"; Option = 'local'; Expected = "$coordinatorLine`n$noLanguageLine`n$(Get-UnattendedLine 'local' 'off')" }
         @{ Name = 'mismatch with CRLF'; State = "- **Unattended:** branch`r`n"; Option = 'local'; Expected = "$coordinatorLine`n$noLanguageLine`n$(Get-UnattendedLine 'local' 'branch')" }
-        @{ Name = 'missing line';    State = "# State`n`n- **Updated:** 2026-12-14`n"; Option = 'branch'; Expected = "$coordinatorLine`n$noLanguageLine`n$(Get-UnattendedLine 'branch' 'off')" }
+        @{ Name = 'missing line';    State = "# State`n`n- **Updated:** 2026-12-14`n"; Option = 'branch'; Expected = "$coordinatorLine`n$noLanguageLine" }
+        @{ Name = 'no state.md, option on'; State = $null; Option = 'branch'; Expected = "$coordinatorLine`n$noLanguageLine" }
+        @{ Name = 'empty value, option on'; State = "- **Unattended:**`n"; Option = 'branch'; Expected = "$coordinatorLine`n$noLanguageLine`n$(Get-UnattendedLine 'branch' 'off')" }
         @{ Name = 'line on, option unset'; State = "- **Unattended:** branch`n"; Option = $null; Expected = "$coordinatorLine`n$noLanguageLine`n$(Get-UnattendedLine 'off' 'branch')" }
     )
     foreach ($scenario in $unattendedScenarios) {
