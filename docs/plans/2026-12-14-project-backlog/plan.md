@@ -41,13 +41,13 @@ Work left for later has no home that outlives a plan. It is scattered over the p
 
 - **Review:** at the end
 
-- [ ] **AC01 — Rule and template**
+- [x] **AC01 — Rule and template**
   When an agent must record work for later → The system must give, in `documentation-conventions`, the file, the `Next ID` line, the item line format, what enters and what never does → And a template in its `assets/`.
-  Tested in `scripts/check-skills.ps1` and the review of the skill text
+  Tested in `scripts/check-skills.ps1` and the review of the skill text · Evidence: `scripts/check-skills.ps1` OK; final review [review](review.md#s03--round-1) · commit `4e4cfeb`
 
-- [ ] **AC02 — New project asked once**
+- [x] **AC02 — New project asked once**
   When the coordinator creates `.cazul/` → The system must ask for the backlog in the same question as the memory → And record `- **Backlog:**` in `project.md`, never asking again.
-  Tested in the coordinator skill text and `tests/sessions/language-*` expected
+  Tested in the coordinator skill text and `tests/sessions/language-*` expected · Evidence: coordinator text; `tests/sessions/language-*` expected; `scripts/test-run-session.ps1` OK · commit `29f97fe`
 
 - [ ] **AC03 — Existing project asked once**
   If an existing `project.md` has no `Backlog` line → The system must offer it in `sync-setup`, with the file's confirmation, once.
@@ -61,21 +61,21 @@ Work left for later has no home that outlives a plan. It is scattered over the p
 
 - **Review:** at the end
 
-- [ ] **AC04 — close-task writes it**
+- [x] **AC04 — close-task writes it**
   When a plan closes with work worth doing later → The system must add one item per piece with the next ID, link it from the summary, delete the items the plan resolved → And list them in the close report, or in the chat when the project has no backlog.
-  Tested in the close-task skill text and the summary template
+  Tested in the close-task skill text and the summary template · Evidence: close-task text and summary template; final review · commit `63372ad`
 
-- [ ] **AC05 — Baselines name it**
+- [x] **AC05 — Baselines name it**
   When a baseline control is left for later → The system must record it in the backlog with its risk.
-  Tested in the security-baseline and observability-baseline skill text
+  Tested in the security-baseline and observability-baseline skill text · Evidence: baseline texts; final review · commit `fd92823`
 
-- [ ] **AC06 — Review, retrospective and plan name it**
+- [x] **AC06 — Review, retrospective and plan name it**
   When a polish task is declined, a retrospective compares pending work, or a plan writes `Out of scope` → The system must point to the backlog for work worth doing later.
-  Tested in the review-changes, retrospective and plan template text; `test_check_plan.ps1` passes
+  Tested in the review-changes, retrospective and plan template text; `test_check_plan.ps1` passes · Evidence: skill texts; `test_check_plan.ps1` OK (375) · commit `b567807`
 
-- [ ] **AC07 — Scope reads it, state never holds it**
+- [x] **AC07 — Scope reads it, state never holds it**
   When a change is scoped → The system must check the backlog for overlapping items → And never copy backlog items into `state.md`.
-  Tested in the scope-change and continuity skill text
+  Tested in the scope-change and continuity skill text · Evidence: skill texts; final review · commit `2289cf1`
 
 - [x] [T04 — close-task writes the backlog](tasks/T04-close-task-writes-backlog.md) · 50k / 76-92k
 - [x] [T05 — Baselines name the backlog](tasks/T05-baselines-name-backlog.md) · 50k / 60-80k
@@ -86,9 +86,9 @@ Work left for later has no home that outlives a plan. It is scattered over the p
 
 - **Review:** round 1 · no blockers → [review](review.md#s03--round-1)
 
-- [ ] **AC08 — Kit adopts it**
+- [x] **AC08 — Kit adopts it**
   When the feature ships → The system must document it in the Technical Design, README and CHANGELOG → And the kit's own `docs/backlog.md` must hold its first item.
-  Tested in `scripts/check-skills.ps1`, `conventions/workflow-conventions/assets/test_check_plan.ps1` and reading the docs
+  Tested in `scripts/check-skills.ps1`, `conventions/workflow-conventions/assets/test_check_plan.ps1` and reading the docs · Evidence: `check-skills.ps1` and `test_check_plan.ps1` OK; `docs/backlog.md` holds BL-01 · commit `a3f3d13`
 
 - [x] [T08 — The kit adopts its backlog](tasks/T08-kit-adopts-backlog.md) · 59k / 90-120k
 - [x] [T09 — Polish: review suggestions F01-F03](tasks/T09-polish-review-suggestions.md) · 48k / 40-60k
