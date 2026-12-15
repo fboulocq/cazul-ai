@@ -20,6 +20,8 @@ Rewrite it with the [template](assets/state-template.md) (do not append; the his
 
 In «Blockers and pending decisions», copy the `Needs from human` (skill `plan-conventions`, «Plan and log») of each stage left, one line per item with the stage it blocks (`🔴 <what> → blocks S08`); remove the line when the human provides it. The hook prints this section with a short cap: no history, one line each.
 
+Backlog items (skill `documentation-conventions`, «Backlog») never go into `state.md`; at most, link the file when it matters to the next step.
+
 ## Size
 
 The orchestrator reads `state.md` at every session start and after each compaction, so keep it under 6 KB: only what is needed to resume. History goes to Git, plan summaries and `CHANGELOG.md`, not here. When the hook warns that it passed the cap, rewrite it with the template, moving long history out.

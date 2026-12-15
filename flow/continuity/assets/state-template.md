@@ -32,6 +32,6 @@
 
 ## Blockers and pending decisions
 
-<!-- Read by the SessionStart hook, which cuts the section at ~700 characters: one short line per item, no history. With a plan, pending decisions are in its Decisions section (⏳); here only blockers and the stage field `Needs from human` of the stages left, `🔴 <what> → blocks S<NN>`. Delete the line when the human gives it. -->
+<!-- Read by the SessionStart hook, which cuts the section at ~700 characters: one short line per item, no history. With a plan, pending decisions are in its Decisions section (⏳); here only blockers and the stage field `Needs from human` of the stages left, `🔴 <what> → blocks S<NN>`. Delete the line when the human gives it. Backlog items never go here; link `docs/backlog.md` only if relevant. -->
 - Waiting for access to the staging database (requested from infrastructure).
 - 🔴 Production domain for the download links → blocks S03
