@@ -17,7 +17,7 @@
 
 ## In flight
 
-- None.
+- Implement · Claude Code · sonnet · unattended T11 (F01, switches differ) · resume: reassign from chat
 
 ## Where I left off
 
@@ -32,4 +32,4 @@
 
 ## Blockers and pending decisions
 
-- 🔴 Unattended plan, final review F01: the human picks what applies when the two switches differ (off, or the lower value wins). Then a correction task for F01 and polish for F02-F04.
+- None.

@@ -47,6 +47,7 @@ When the human leaves, the orchestrator stops at every question, even ones it co
   
   Because the human finds everything possible done, and a short list of what waits for them — human, 2026-12-14 · [round 1](interview.md#round-1)
 - ✅ It runs only when both the userConfig and the `state.md` line are on; the hook warns on a mismatch. `branch` pushes the plan branch and opens a PR, with an explicit exception in `git-conventions`, never on `main`. This repo stays `local` — because userConfig is per install, and a work repo must not inherit it — human, 2026-12-14 · [round 1](interview.md#round-1)
+- ✅ When the two switches differ (e.g. `local` and `branch`), the mode is off — because it is the safest reading and matches the hook — human, 2026-12-14 · [review F01](review.md#s03--round-1)
 - ✅ Three levels for a change at night:
   - **Adjustment inside the promise:** `🤖`, and it keeps going.
   - **Change to the promise** (a criterion, a scope piece, the polish task): provisional. It records `⏳` with the reason and implements it in its own commit; the dependent tasks keep going. The stage review and close wait for the human: ✅ keeps it, a refusal reverts the commit and redoes the dependent tasks.
@@ -131,6 +132,8 @@ When the human leaves, the orchestrator stops at every question, even ones it co
 
 - [x] [T09 — Hook mismatch warning](tasks/T09-hook-mismatch-warning.md) · 70k / 130-150k
 - [x] [T10 — Docs for unattended mode](tasks/T10-docs.md) · 62k / 55-70k
+- [ ] [T11 — Off when the switches differ](tasks/T11-switches-differ.md)
+- [ ] [T12 — Polish from the final review](tasks/T12-polish.md)
 
 ## Size
 
