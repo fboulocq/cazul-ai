@@ -17,7 +17,7 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · unattended T10 (docs) · resume: reassign from chat
+- Review · Claude Code · opus · unattended final review · resume: reassign from chat
 
 ## Where I left off
 

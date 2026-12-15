@@ -128,7 +128,7 @@ When the human leaves, the orchestrator stops at every question, even ones it co
   Tested in `scripts/check-skills.ps1` and reading the docs
 
 - [x] [T09 — Hook mismatch warning](tasks/T09-hook-mismatch-warning.md) · 70k / 130-150k
-- [ ] [T10 — Docs for unattended mode](tasks/T10-docs.md)
+- [x] [T10 — Docs for unattended mode](tasks/T10-docs.md) · 62k / 55-70k
 
 ## Size
 

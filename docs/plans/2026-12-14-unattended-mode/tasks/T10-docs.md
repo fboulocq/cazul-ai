@@ -26,8 +26,11 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `d239cce`
+- **Tokens:** 62k
+- **Locations:** 0 outside, 2 wrong
 
 ## Notes
 
-—
+- `configuration.md:27` and `CHANGELOG.md:15` were off by one; `index.md` needed no change.
