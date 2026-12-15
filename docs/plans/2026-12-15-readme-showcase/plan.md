@@ -2,7 +2,7 @@
 
 ## Status
 
-- **Status:** Approved
+- **Status:** In progress
 - **Type · Risk · Mode:** DOCS · Moderate · One pass
 - **Created · Approved · Closed · Updated:** 2026-12-15 · 2026-12-15 — chat · — · 2026-12-15
 - **Origin:** direct request
@@ -47,9 +47,9 @@ The README reads generic: a wordmark banner, a decorative coast image and five s
 
 - **Review:** pending
 
-- [ ] **AC01 — Uninstall guide**
+- [x] **AC01 — Uninstall guide**
   When someone wants to remove the kit → The system must give, in `docs/guides/uninstall.md`, the commands and the table of what the kit leaves in each repo and how to remove it → And the guides link it.
-  Tested in a link check of the guide and both guides, and `scripts/check-skills.ps1` · Evidence: Pending
+  Tested in a link check of the guide and both guides, and `scripts/check-skills.ps1` · Evidence: links checked by reading; table identical to the README one (diff); `check-skills.ps1` OK · commit `764841a`
 
 - [ ] **AC02 — Reproducible images**
   When the images must be rebuilt → The system must render `docs/assets/wordmark.png` and the 1280×640 `docs/assets/social-preview.png` (under 1 MB) from checked-in sources with one documented command.
@@ -63,7 +63,7 @@ The README reads generic: a wordmark banner, a decorative coast image and five s
   When the plugin is listed or searched → The system must carry the README's opening wording in `plugin.json` (with `homepage`) and `marketplace.json` → And `CHANGELOG.md` has the `[Unreleased]` entry and `docs/backlog.md` holds the demo session, Pages site and stale README example items.
   Tested in `claude plugin validate --strict .` and reading the diff · Evidence: Pending
 
-- [ ] [T01 — Uninstall guide](tasks/T01-uninstall-guide.md)
+- [x] [T01 — Uninstall guide](tasks/T01-uninstall-guide.md) · 49k / 50-65k
 - [ ] [T02 — Images](tasks/T02-images.md)
 - [ ] [T03 — README pair](tasks/T03-readme-pair.md)
 - [ ] [T04 — Manifests and records](tasks/T04-manifests-and-records.md)

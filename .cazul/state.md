@@ -17,12 +17,11 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · T01 uninstall guide · resume: reassign from chat
 - Implement · Codex · T02 images · resume: reassign from chat
 
 ## Where I left off
 
-- 1.1.0 merged and released. README showcase plan approved; GitHub description and topics updated with `gh` (human's yes). T01 and T02 running.
+- 1.1.0 merged and released. README showcase plan approved; GitHub description and topics updated with `gh` (human's yes). T01 done (`764841a`); T02 running.
 
 ## Next step
 
