@@ -20,8 +20,11 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `fd92823`
+- **Tokens:** 50k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- Orchestrator adjustments: the added «A control that applies is never left for later» contradicted «Backlog» (baseline controls left for later do enter); reworded to «A missing control the exposure requires is a blocker, never a backlog item».
