@@ -205,7 +205,7 @@ Plugin options (when the review runs, how tests are written, design stage, mutat
    | Plugins turned off per repo | `.claude/settings.local.json` | Delete the `"<plugin>@<marketplace>": false` entries under `enabledPlugins` that the `sync-setup` «Plugins» step set |
    | Git ignore for the local settings | `.gitignore` | Delete the `.claude/settings.local.json` line, if Claude added it: the start hook (autocompact), the test permission or the `sync-setup` «Plugins» step can ask for it |
    | Mentor style | `.claude/settings.local.json` | Delete `outputStyle` if you picked Mentor, or pick another style with `/output-style` |
-   | Project documentation | `docs/plans/YYYY-MM-DD-*/` and, when used, `docs/audits/`, `docs/technical-design/`, `docs/glossary.md`, `docs/dependencies.md` | They are your project's documentation, written with you: keep them or delete them |
+   | Project documentation | `docs/plans/YYYY-MM-DD-*/` and, when used, `docs/audits/`, `docs/technical-design/`, `docs/glossary.md`, `docs/dependencies.md`, `docs/backlog.md` | They are your project's documentation, written with you: keep them or delete them |
 
 ## Troubleshooting
 

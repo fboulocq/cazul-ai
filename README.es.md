@@ -205,7 +205,7 @@ Las opciones del plugin (cuándo corre el review, cómo se escriben los tests, l
    | Plugins apagados por repo | `.claude/settings.local.json` | Borrá las entradas `"<plugin>@<marketplace>": false` de `enabledPlugins` que puso el paso «Plugins» de `sync-setup` |
    | Git ignore de la configuración local | `.gitignore` | Borrá la línea `.claude/settings.local.json`, si Claude la agregó: la pueden pedir el hook de inicio (autocompact), el permiso de los tests o el paso «Plugins» de `sync-setup` |
    | Estilo Mentor | `.claude/settings.local.json` | Borrá `outputStyle` si elegiste Mentor, o elegí otro estilo con `/output-style` |
-   | Documentación del proyecto | `docs/plans/YYYY-MM-DD-*/` y, si se usaron, `docs/audits/`, `docs/technical-design/`, `docs/glossary.md`, `docs/dependencies.md` | Son la documentación de tu proyecto, escrita con vos: conservala o borrala |
+   | Documentación del proyecto | `docs/plans/YYYY-MM-DD-*/` y, si se usaron, `docs/audits/`, `docs/technical-design/`, `docs/glossary.md`, `docs/dependencies.md`, `docs/backlog.md` | Son la documentación de tu proyecto, escrita con vos: conservala o borrala |
 
 ## Si algo sale mal
 

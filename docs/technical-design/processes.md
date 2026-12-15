@@ -71,7 +71,8 @@ For each process: what triggers it, its steps and what happens if it fails. The 
   2. It compares the tested and reviewed SHA with `HEAD` to know whether the evidence is still current.
   3. It updates documentation, `CHANGELOG.md` (`Unreleased`) and, if the change touches a process or an entity, the project's Technical Design.
   4. When closing the whole plan, it writes `summary.md` reading the whole plan folder; what concerns the tasks it takes from their files (`Implemented`, notes, `Lesson:` and `Estimate` against `Tokens`). With the summary checked, it suggests the human run `/retrospective plans 1`.
-  5. It marks the plan, runs the checker, makes the local commit and leaves `state.md` as closed.
+  5. It keeps the project backlog current: it adds the work the plan left for later (linked from the summary's «Left for other work») and deletes the items the plan resolved; with `no backlog` in `project.md`, it lists the pending items in the chat instead.
+  6. It marks the plan, runs the checker, makes the local commit and leaves `state.md` as closed.
 - **If it fails:** if a criterion, a review or a decision is missing, it leaves the matching `Status`, notes what is missing and warns. If code changed since the tested SHA, it goes back to `implement-task` and `review-changes`. Closing does not publish: push, PR and release need separate permission.
 
 ## Verify in the running app ([verify-running-app](../../flow/verify-running-app/SKILL.md))

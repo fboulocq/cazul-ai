@@ -6,6 +6,7 @@ How to work on this project. Check here before looking for commands or documenta
 - **Memory:** versioned
 - **Language:** es-AR
 - **Docs language:** en
+- **Backlog:** docs/backlog.md
 
 <!-- Kit: version of the kit's `.claude-plugin/plugin.json` this file was created or reconciled with. Memory: one option only. Language: language of the conversation with the human. Docs language: language of what is written for people in the repo (skill `ground-rules`, «Language»); if missing, Language applies. Both a standard tag (`es-AR`, `en`, `pt-BR`); `es-AR` implies voseo. One line each, in that format, so a script can read them. -->
 

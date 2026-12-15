@@ -12,6 +12,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 - Checks on every pull request and push to `main` (GitHub Actions job `checks`): kit validator, plan checker, hook and run-session tests, plugin validation and the progress band tests.
 - `CODEOWNERS`: every change asks for the maintainer's review.
+- Project backlog (`docs/backlog.md`): work left for later (out of scope, declined suggestions, accepted risks) is kept in one file with stable IDs instead of getting lost in closed plans; the kit asks once whether to create it, `close-task` adds and clears its items, and `scope-change` reads it.
 
 ### Changed
 
