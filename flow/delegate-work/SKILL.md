@@ -64,6 +64,7 @@ description: Delegate a role (implement, review or research) to the executor in 
         - `Executor`: tool · model, with `resumed` at the end if it was resumed; `orchestrator · <model>` when the orchestrator made a trivial change itself; a delegated one reports normally.
         - `Commit`.
         - `Tokens`: as the tool returns them (for example `subagent_tokens`; never the executor's own count). For a resumed executor, the returned figure minus the one at its previous delivery (so it compares with the `Estimate`), marked `resumed`. Trivial change made by the orchestrator: `—`.
+        - `Time` (optional): the executor's run time as the tool reports it (`duration_ms`, formatted in the task template), never the orchestrator's wall clock; same resumed and trivial-change rules as `Tokens`.
         - `Locations`: how many it touched outside `Where` and how many were wrong, as it reported and you checked.
         - An old-format plan keeps its `Implemented` line.
      6. If the actual cost exceeds the upper end of the `Estimate` range by more than 30 %, or a discovery task runs out of its budget, write at once a `Lesson:` line in the task's `## Notes` (task template, skill `plan-conventions`), naming with `→ TNN` the pending tasks it applies to, and re-estimate those tasks right then (skill `plan-conventions`, «Plan and log»); if it is useful beyond the plan, also in «Learnings» of `.cazul/project.md`.

@@ -44,7 +44,7 @@ Skills are read by agents and also by the humans who maintain them: they must be
 ## Language
 
 - Everything in the repo is in English, clear and direct: skills, `assets/`, agents, hooks, output style, `.cazul/`, `docs/`, `README.md`, `CHANGELOG.md` and the community files.
-- In Spanish (Argentina, with voseo): only `README.es.md` and `ACKNOWLEDGMENTS.es.md`. When their English counterpart changes, update them in the same commit.
+- In Spanish (Argentina, with voseo): only `README.es.md`, `ACKNOWLEDGMENTS.es.md` and the site's Spanish page `site/es/`. When their English counterpart changes, update them in the same commit.
 - The kit's own rule for the languages of a project that uses it (`Language` and `Docs language` in `.cazul/project.md`) is in skill `ground-rules` («Language»).
 - Commits in English (skill `git-conventions`).
 - Skill and folder names in English, kebab-case.

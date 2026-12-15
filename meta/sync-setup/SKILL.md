@@ -34,9 +34,10 @@ description: Bring `.cazul/` up to date with the kit templates. Use when the hoo
       - Merge `"enabledPlugins": {"<plugin>@<marketplace>": false}` for each unused plugin into `.claude/settings.local.json`, keeping its other keys; create it if missing and check it is git-ignored (the repo's or the global ignore).
       - For unused user-scope MCP servers, tell the human to turn them off in `/mcp` (stored per project by the app).
       - Remind `/reload-plugins`; MCP changes apply in the next session.
+      - In the same question, propose denying `AskUserQuestion` here, on by default (the human can decline): questions then come in prose with options, recommendation first and its consequence (skill `interview-decisions`), and a bare tool name in `permissions.deny` removes the tool from the context ([permissions](https://code.claude.com/docs/en/permissions)). With the yes, merge `"permissions": {"deny": ["AskUserQuestion"]}` into the same file, keeping its other keys and existing deny entries (same git-ignore check). Already denied: report it up to date and do not ask.
    4. **Add as needed.** When a skill needs a plugin or MCP that is disabled here, stop, propose enabling it (remove its `false`) and act on the yes.
    - Skills synced from claude.ai, Claude Code built-ins and personal skills in `~/.claude/skills` cannot be turned off per project.
-6. **Report** each check of step 2 and the plugins step as up to date, applied, pending or not applicable, with the reason; the test `allow` rule always appears.
+6. **Report** each check of step 2 and the plugins step (the `AskUserQuestion` deny included) as up to date, applied, pending or not applicable, with the reason; the test `allow` rule always appears.
 
 ## Constraints
 

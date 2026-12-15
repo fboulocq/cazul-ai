@@ -44,6 +44,7 @@ The session you open orchestrates; implementing, reviewing and researching are d
 - `coordinator` creates it from the [agent-routing template](../../flow/delegate-work/assets/agent-routing-template.json) when it is missing; it never overwrites an existing one.
 - The template has `sonnet` implement, `opus` review and `haiku` research, plus `"size": "trivial"` rows: `haiku` implements and `sonnet` reviews trivial changes.
 - The reviewer is never the agent that implemented the work.
+- Subagents do not get tools they never use (artifacts, scheduling, worktrees, plan mode, asking the human, claude.ai connectors), which cuts their startup context; project MCP tools and skills stay available.
 
 ## Hooks, style and progress band
 
@@ -51,7 +52,7 @@ The session you open orchestrates; implementing, reviewing and researching are d
 |---|---|
 | `SessionStart` hook | Points to `coordinator`, reminds the orchestrating session to delegate code and tests, warns if the kit version recorded in `.cazul/project.md` differs from the installed one, warns if `state.md` passes 6 KB or `project.md` 10 KB, states the project languages and the brevity rule, and checks the autocompact setting |
 | `SessionStart` hook on compact or resume | Prints the key sections of `.cazul/state.md` (capped) and asks to read it; a delegated executor rereads its task |
-| `PreCompact` hook | Says what the summary must keep, including what `state.md` does not have yet |
+| `PreCompact` hook | Says what the summary must keep, including what `state.md` does not have yet (the human's standing constraints and approvals, uncommitted changes, background work still running); with no plan, the request in progress |
 | Progress band | A line above the prompt with the subagent that is working and its tokens; with no subagent running and a plan open, the plan's stage, criteria and tokens. Turned off with the «Progress band» option |
 | `Mentor` output style | Optional. Concise answers and, after a non-obvious decision, a «★ Why this way» block of up to 2 bullets. Pick it with `/output-style` |
 

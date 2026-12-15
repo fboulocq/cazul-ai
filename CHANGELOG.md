@@ -8,6 +8,26 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
+### Added
+
+- `sync-setup` «Plugins» step also offers denying `AskUserQuestion` in `.claude/settings.local.json` (on by default, the human can decline), so questions come in prose with options and a recommendation.
+- Plans record each task's executor run time (harness `duration_ms`) in an optional `Time` field of `Implemented`; `summary.md` shows it per task and summed per stage and in total, and `check_plan.ps1` validates its format.
+- Project site on GitHub Pages (`site/`, English and Spanish), deployed from `main` by `.github/workflows/pages.yml`; the plugin's `homepage` points to it.
+
+### Changed
+
+- The `PreCompact` hook also asks the compaction summary to keep the request in progress when there is no plan, the human's dated constraints and approvals from the chat, uncommitted changes and background work still running.
+- Subagents (`implementer`, `reviewer`, `researcher`) no longer get tools they never use (artifacts, scheduling, worktrees, plan mode, asking the human, claude.ai connectors; `LSP` too for reviewer and researcher), cutting their first-turn context by about 14k tokens; project MCP tools and `Skill` stay.
+- `close-task` suggests continuing in a new session after closing, since `state.md` is current and a long session rereads its whole context on every call.
+
+### Fixed
+
+- The progress band drops a subagent row when its agent ends without reporting (killed, failed or a refused report), instead of keeping it forever.
+- The progress band no longer stays on a plan whose status is Closed or Discarded, even when `.cazul/state.md` still links its `plan.md`.
+- `continuity` keeps `.cazul/state.md` from going stale: a closed plan is linked by its `summary.md`, `state.md` is also rewritten after publishing, and Resume rewrites it from Git when they disagree.
+
 ## [1.1.1] - 2026-12-15
 
 ### Added

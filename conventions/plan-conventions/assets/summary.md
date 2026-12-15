@@ -66,11 +66,11 @@ New or changed entities, fields, contracts and terms, each linking to where it n
 - **Review:** <rounds per stage and total blockers>
 - **Tests:** <tests, tests in the app or in real sessions, and their cost if measured>
 - **Orchestrator:** <tool · model · effort>, or the tools if it changed
-- **Count:** <tokens summed over the tasks and reviews, if the plan has them>
+- **Count:** <tokens summed over the tasks and reviews, if the plan has them; executor run time summed per stage and in total, only from the tasks' `Time`, saying how many tasks lacked it>
 - **Estimate vs actual:** only if the plan has tasks (`T01…`); without tasks, omit it.
 
-  | Task | Estimate | Actual | Deviation | Locations |
-  |---|---|---|---|---|
-  | <T01 and what it did> | <original range of `Estimate` (the first value before any `→`), e.g. `70-90k`> | <`Tokens` of `Implemented`> | <± and % against the nearest end of the original range; 0 if inside> | <`Locations` of `Implemented` (N outside, M wrong); `-` if the task had none> |
+  | Task | Estimate | Actual | Time | Deviation | Locations |
+  |---|---|---|---|---|---|
+  | <T01 and what it did> | <original range of `Estimate` (the first value before any `→`), e.g. `70-90k`> | <`Tokens` of `Implemented`> | <`Time` of `Implemented`; `-` if missing> | <± and % against the nearest end of the original range; 0 if inside> | <`Locations` of `Implemented` (N outside, M wrong); `-` if the task had none> |
 
   <One-line conclusion: which tasks were re-estimated or ended near the per-task cap (skill `plan-conventions`), whether the estimation factor should be adjusted (a kind consistently off becomes a `Factor:` line in «Learnings», `project.md`), and whether the researcher's locations are worth it (outside and wrong against the tasks that had them); the cap is changed only by the human.>

@@ -1,0 +1,74 @@
+name: Pages
+
+# Publishes only `site/` (never `docs/plans/` or `.cazul/`). Pull requests check the site; `main` deploys it.
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check the site
+        shell: bash
+        run: |
+          set -eu
+          test -f site/index.html
+          test -f site/es/index.html
+          # Only static files: no Markdown, plans or memory in the artifact.
+          if find site -name '*.md' | grep -q .; then echo 'site/ must not contain Markdown'; exit 1; fi
+          # Local references (href/src without a scheme or anchor) must exist.
+          status=0
+          for page in site/index.html site/es/index.html; do
+            dir=$(dirname "$page")
+            for ref in $(grep -o '\(href\|src\)="[^"]*"' "$page" | sed 's/^[a-z]*="\(.*\)"$/\1/' | grep -v '^\(https\?:\|#\|mailto:\)'); do
+              target="$dir/${ref%%#*}"
+              case "$target" in */) target="${target}index.html" ;; esac
+              [ -e "$target" ] || { echo "$page: missing $ref"; status=1; }
+            done
+          done
+          exit $status
+
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Upload the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
