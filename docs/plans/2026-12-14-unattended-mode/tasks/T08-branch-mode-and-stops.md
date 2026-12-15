@@ -22,8 +22,11 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `3054cef`
+- **Tokens:** 49k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- `git-conventions:55` (Constraints) needed no change.

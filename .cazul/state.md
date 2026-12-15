@@ -17,7 +17,7 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · unattended T08 (branch mode and stops) · resume: reassign from chat
+- Implement · Claude Code · sonnet · unattended T09 (hook mismatch warning) · resume: reassign from chat
 
 ## Where I left off
 
