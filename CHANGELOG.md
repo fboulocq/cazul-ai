@@ -13,6 +13,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 - Checks on every pull request and push to `main` (GitHub Actions job `checks`): kit validator, plan checker, hook and run-session tests, plugin validation and the progress band tests.
 - `CODEOWNERS`: every change asks for the maintainer's review.
 - Project backlog (`docs/backlog.md`): work left for later (out of scope, declined suggestions, accepted risks) is kept in one file with stable IDs instead of getting lost in closed plans; the kit asks once whether to create it, `close-task` adds and clears its items, and `scope-change` reads it.
+- Unattended mode: the agent advances approved plans while you are away, never approving a plan itself. Two switches must agree: the plugin option `unattended` (`off`, `local`, `branch`; default `off`) and an `Unattended:` line in `.cazul/state.md` that only you set. It records adjustments inside the plan and provisional changes (a criterion, a scope piece) for you to confirm, and stops that step at model, data, contract or security changes, new dependencies, `main`, merge, tag, publish and deploy, while independent tasks go on. With `branch` it may also push the plan branch and open its PR, never `main`. Before you leave, `coordinator` checks permissions, keep-awake and the pending decisions, and at session start the hook warns if the option and the `state.md` line differ.
 
 ### Changed
 

@@ -177,7 +177,7 @@ Queda instalado a nivel usuario: en cada sesión, el hook `SessionStart` le indi
 
 ## Configuración
 
-Las opciones del plugin (cuándo corre el review, cómo se escriben los tests, la etapa de diseño, mutation testing, autocompact, tareas en paralelo, barra de avance), el permiso para los tests, qué modelo hace cada rol y qué hacen los hooks: [guía de configuración](docs/guides/configuration.md) (en inglés).
+Las opciones del plugin (cuándo corre el review, cómo se escriben los tests, la etapa de diseño, mutation testing, autocompact, tareas en paralelo, modo desatendido, barra de avance), el permiso para los tests, qué modelo hace cada rol y qué hacen los hooks: [guía de configuración](docs/guides/configuration.md) (en inglés).
 
 ## Desinstalar
 

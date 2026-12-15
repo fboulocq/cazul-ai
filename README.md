@@ -177,7 +177,7 @@ It is installed at user scope: in every session, the `SessionStart` hook points 
 
 ## Configuration
 
-Plugin options (when the review runs, how tests are written, design stage, mutation testing, autocompact, parallel tasks, progress band), the test permission, which model does each role and what the hooks do: [configuration guide](docs/guides/configuration.md).
+Plugin options (when the review runs, how tests are written, design stage, mutation testing, autocompact, parallel tasks, unattended mode, progress band), the test permission, which model does each role and what the hooks do: [configuration guide](docs/guides/configuration.md).
 
 ## Uninstall
 
