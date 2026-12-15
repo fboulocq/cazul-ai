@@ -15,6 +15,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ### Changed
 
+- The `PreCompact` hook also asks the compaction summary to keep the request in progress when there is no plan, the human's dated constraints and approvals from the chat, uncommitted changes and background work still running.
 - Subagents (`implementer`, `reviewer`, `researcher`) no longer get tools they never use (artifacts, scheduling, worktrees, plan mode, asking the human, claude.ai connectors; `LSP` too for reviewer and researcher), cutting their first-turn context by about 14k tokens; project MCP tools and `Skill` stay.
 - `close-task` suggests continuing in a new session after closing, since `state.md` is current and a long session rereads its whole context on every call.
 

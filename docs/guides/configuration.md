@@ -52,7 +52,7 @@ The session you open orchestrates; implementing, reviewing and researching are d
 |---|---|
 | `SessionStart` hook | Points to `coordinator`, reminds the orchestrating session to delegate code and tests, warns if the kit version recorded in `.cazul/project.md` differs from the installed one, warns if `state.md` passes 6 KB or `project.md` 10 KB, states the project languages and the brevity rule, and checks the autocompact setting |
 | `SessionStart` hook on compact or resume | Prints the key sections of `.cazul/state.md` (capped) and asks to read it; a delegated executor rereads its task |
-| `PreCompact` hook | Says what the summary must keep, including what `state.md` does not have yet |
+| `PreCompact` hook | Says what the summary must keep, including what `state.md` does not have yet (the human's standing constraints and approvals, uncommitted changes, background work still running); with no plan, the request in progress |
 | Progress band | A line above the prompt with the subagent that is working and its tokens; with no subagent running and a plan open, the plan's stage, criteria and tokens. Turned off with the «Progress band» option |
 | `Mentor` output style | Optional. Concise answers and, after a non-obvious decision, a «★ Why this way» block of up to 2 bullets. Pick it with `/output-style` |
 
