@@ -133,7 +133,7 @@ When the human leaves, the orchestrator stops at every question, even ones it co
 - [x] [T09 — Hook mismatch warning](tasks/T09-hook-mismatch-warning.md) · 70k / 130-150k
 - [x] [T10 — Docs for unattended mode](tasks/T10-docs.md) · 62k / 55-70k
 - [x] [T11 — Off when the switches differ](tasks/T11-switches-differ.md) · 44k / 50-65k
-- [ ] [T12 — Polish from the final review](tasks/T12-polish.md)
+- [x] [T12 — Polish from the final review](tasks/T12-polish.md) · 66k / 60-80k
 
 ## Size
 

@@ -17,7 +17,7 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · unattended T12 (polish F02-F04) · resume: reassign from chat
+- Review · Claude Code · opus · unattended final review round 2 · resume: a8f100484f5208cec
 
 ## Where I left off
 

@@ -23,8 +23,11 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `2f01442`
+- **Tokens:** 66k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- No red run: hook and tests changed together. The executor used `sed -i` once on `test-hooks.ps1`; `.gitattributes` normalizes line endings on commit.
