@@ -21,8 +21,11 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `c1622d8`
+- **Tokens:** 55k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- Orchestrator adjustments: «a new dependency (skill `dependency-conventions`)» → «a dependency the plan or the human did not approve (row above)», to match the dependency row at :40.
