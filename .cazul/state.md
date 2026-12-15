@@ -17,16 +17,18 @@
 
 ## In flight
 
-- Review · Claude Code · opus · S01 final review · resume: reassign from chat
+- None.
 
 ## Where I left off
 
-- 1.1.0 merged and released. README showcase plan approved; GitHub description and topics updated with `gh` (human's yes). T01 done (`764841a`); T02 done (`62531a0`, direction L after 4 design rounds); T03 done (`f1af737`); T04 done (`17e5a41`); final review running.
+- 1.1.0 merged and released. README showcase plan approved; GitHub description and topics updated with `gh` (human's yes). T01 done (`764841a`); T02 done (`62531a0`, direction L after 4 design rounds); T03 done (`f1af737`); T04 done (`17e5a41`); review round 1 no blockers, F01-F03 fixed (`87f4cdc`); plan closed with summary. Nothing pushed.
 
 ## Next step
 
-- Suggested: `/retrospective plans 1` on the unattended plan.
-- Later: [backlog](../docs/backlog.md) BL-01 and BL-02.
+- Push `docs/readme-showcase` and open the PR (needs the human's yes).
+- After merge: the human uploads `docs/assets/social-preview.png` in GitHub Settings (BL-06).
+- Suggested: `/retrospective plans 1`.
+- Later: [backlog](../docs/backlog.md) BL-01 to BL-05.
 
 ## Blockers and pending decisions
 

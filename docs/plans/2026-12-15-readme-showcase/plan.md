@@ -2,11 +2,11 @@
 
 ## Status
 
-- **Status:** In progress
+- **Status:** Closed
 - **Type · Risk · Mode:** DOCS · Moderate · One pass
-- **Created · Approved · Closed · Updated:** 2026-12-15 · 2026-12-15 — chat · — · 2026-12-15
+- **Created · Approved · Closed · Updated:** 2026-12-15 · 2026-12-15 — chat · 2026-12-15 · 2026-12-15
 - **Origin:** direct request
-- **Summary:** —
+- **Summary:** [summary.md](summary.md)
 
 ## Problem
 
@@ -46,7 +46,7 @@ The README reads generic: a wordmark banner, a decorative coast image and five s
 
 ### S01 — A README with real evidence and a findable repo
 
-- **Review:** pending
+- **Review:** round 1 · no blockers → [review](review.md#s01--round-1)
 
 - [x] **AC01 — Uninstall guide**
   When someone wants to remove the kit → The system must give, in `docs/guides/uninstall.md`, the commands and the table of what the kit leaves in each repo and how to remove it → And the guides link it.
