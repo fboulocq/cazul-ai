@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- The wordmark's «c» and its blue hyphen, as in «cazul-ai». -->
+  <rect width="128" height="128" rx="26" fill="#0E2F57"/>
+  <g transform="translate(11.5 28) scale(0.72)">
+    <path fill="#FBF8F2" d="M25 0H84L72 24H39.8L26.8 50L39.8 76H72L84 100H25L0 50Z"/>
+    <path fill="#2B7BD6" transform="translate(92 0)" d="M6 38H54L42 62H6L0 50Z"/>
+  </g>
+</svg>
