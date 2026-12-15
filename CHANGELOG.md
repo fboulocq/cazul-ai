@@ -8,6 +8,10 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Added
+
+- `sync-setup` «Plugins» step also offers denying `AskUserQuestion` in `.claude/settings.local.json` (on by default, the human can decline), so questions come in prose with options and a recommendation.
+
 ### Fixed
 
 - The progress band no longer stays on a plan whose status is Closed or Discarded, even when `.cazul/state.md` still links its `plan.md`.
