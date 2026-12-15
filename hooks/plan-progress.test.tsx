@@ -359,3 +359,51 @@ test('two usages 500 tokens apart make one write',async ($, on) => {
 
   expect(writes - afterSpawn).toBe(1)
 })
+
+const agentInfo = (id: string, taskStatus: string) => ({ id, taskStatus }) as never
+
+const spawnRun = async ($: any, on: any, list: () => unknown[] | Error) => {
+  const clock = mock.clock(on, { now: 1000 })
+  on('agent.spawn', () => ({ agentId: 'a1', model: 'sonnet' }) as never)
+  on('agent.list', () => {
+    const l = list()
+    if (l instanceof Error) throw l
+
+    return { value: l } as never
+  })
+  await $.agent.spawn({ prompt: 'x', description: 'x', subagentType: 'r' } as never)
+
+  return clock
+}
+
+const hasRow = async ($: any): Promise<boolean> => {
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop' } as never)
+  const found = await ui.find({ type: 'Text', text: /subagent/ })
+  await ui.unmount()
+
+  return Boolean(found)
+}
+
+test('the band drops a run whose agent completed without a report', async ($, on) => {
+  const clock = await spawnRun($, on, () => [agentInfo('a1', 'completed')])
+
+  await clock.advance(60000)
+
+  expect(await hasRow($)).toBe(false)
+})
+
+test('the band keeps a run while its agent is running', async ($, on) => {
+  const clock = await spawnRun($, on, () => [agentInfo('a1', 'running')])
+
+  await clock.advance(60000)
+
+  expect(await hasRow($)).toBe(true)
+})
+
+test('the band drops a run whose agent is gone from the list', async ($, on) => {
+  const clock = await spawnRun($, on, () => [])
+
+  await clock.advance(60000)
+
+  expect(await hasRow($)).toBe(false)
+})

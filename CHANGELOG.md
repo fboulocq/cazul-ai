@@ -21,6 +21,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ### Fixed
 
+- The progress band drops a subagent row when its agent ends without reporting (killed, failed or a refused report), instead of keeping it forever.
 - The progress band no longer stays on a plan whose status is Closed or Discarded, even when `.cazul/state.md` still links its `plan.md`.
 - `continuity` keeps `.cazul/state.md` from going stale: a closed plan is linked by its `summary.md`, `state.md` is also rewritten after publishing, and Resume rewrites it from Git when they disagree.
 

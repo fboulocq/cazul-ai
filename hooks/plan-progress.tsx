@@ -293,6 +293,30 @@ const stopTicker = (): void => {
   ticker = null
 }
 
+const ENDED = ['completed', 'failed', 'killed']
+
+// A run ends without `agent.report` when the agent is killed, fails or its report
+// is refused: drop the runs whose agent left the engine's list or ended.
+const reconcileRuns = async ($: EngineInterface): Promise<void> => {
+  try {
+    const list = await read($, runs)
+    if (list.length === 0) return
+    const infos = await $.agent.list()
+    const live = new Set(
+      infos.filter(a => !ENDED.includes(a.taskStatus)).map(a => a.id),
+    )
+    const gone = new Set(
+      list.filter(r => !live.has(r.agentId)).map(r => r.agentId),
+    )
+    if (gone.size === 0) return
+    for (const id of gone) tracked.delete(id)
+    await update($, runs, l => l.filter(r => !gone.has(r.agentId)))
+    if (list.length === gone.size) stopTicker()
+  } catch {
+    // Without the list the runs stay as they are.
+  }
+}
+
 const PLAN_EDIT = /(^|[\\/])docs[\\/]plans[\\/]|(^|[\\/])\.cazul[\\/]state\.md$/
 const GIT_MOVE = /git\s+(commit|checkout|switch|merge)\b/
 const EDIT_TOOLS = ['Edit', 'Write', 'MultiEdit', 'NotebookEdit']
@@ -325,7 +349,10 @@ export const register: Register = (on, rawOptions) => {
   })
 
   on('turn.complete', async ($, e, next) => {
-    if (!(e as { agentId?: string }).agentId) schedule($)
+    if (!(e as { agentId?: string }).agentId) {
+      schedule($)
+      await reconcileRuns($)
+    }
 
     return next(e)
   })
@@ -356,6 +383,7 @@ export const register: Register = (on, rawOptions) => {
       if (!ticker) {
         ticker = $.clock.every(60000, () => {
           void update($, minute, n => n + 1)
+          void reconcileRuns($)
         })
       }
     }
