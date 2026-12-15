@@ -17,11 +17,11 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · T04 manifests and records · resume: reassign from chat
+- Review · Claude Code · opus · S01 final review · resume: reassign from chat
 
 ## Where I left off
 
-- 1.1.0 merged and released. README showcase plan approved; GitHub description and topics updated with `gh` (human's yes). T01 done (`764841a`); T02 done (`62531a0`, direction L after 4 design rounds); T03 done (`f1af737`); T04 running.
+- 1.1.0 merged and released. README showcase plan approved; GitHub description and topics updated with `gh` (human's yes). T01 done (`764841a`); T02 done (`62531a0`, direction L after 4 design rounds); T03 done (`f1af737`); T04 done (`17e5a41`); final review running.
 
 ## Next step
 

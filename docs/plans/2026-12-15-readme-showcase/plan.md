@@ -60,14 +60,14 @@ The README reads generic: a wordmark banner, a decorative coast image and five s
   When a visitor opens the repo → The system must show, in `README.md` and `README.es.md`, the plain-text opening and a real criterion with its run in the first screen, then the «real plan» box, «What it touches», «Safety» and «Cost», with links pinned to `v1.1.0` → And every relative link and anchor resolves, inbound `#install` links still work and no file references the removed images.
   Tested in a link and anchor check of both READMEs, `scripts/check-skills.ps1` and the review of the text · Evidence: throwaway link and anchor check of both READMEs and `docs/guides/*.md`: 0 problems; `v1.1.0` targets exist (`gh api`); `git grep` for `coast.png` and `hl-[1-5]` empty; both READMEs LF; `check-skills.ps1` OK · commit `f1af737`
 
-- [ ] **AC04 — Searchable manifests and records**
+- [x] **AC04 — Searchable manifests and records**
   When the plugin is listed or searched → The system must carry the README's opening wording in `plugin.json` (with `homepage`) and `marketplace.json` → And `CHANGELOG.md` has the `[Unreleased]` entry and `docs/backlog.md` holds the demo session, Pages site and stale README example items.
-  Tested in `claude plugin validate --strict .` and reading the diff · Evidence: Pending
+  Tested in `claude plugin validate --strict .` and reading the diff · Evidence: `claude plugin validate --strict .` and `claude plugin validate .` passed; `check-skills.ps1` OK; CHANGELOG diff only under `[Unreleased]`; backlog BL-03 to BL-06 · commit `17e5a41`
 
 - [x] [T01 — Uninstall guide](tasks/T01-uninstall-guide.md) · 49k / 50-65k
 - [x] [T02 — Images](tasks/T02-images.md) · 540k / 85-120k
 - [x] [T03 — README pair](tasks/T03-readme-pair.md) · 76k / 90-130k
-- [ ] [T04 — Manifests and records](tasks/T04-manifests-and-records.md)
+- [x] [T04 — Manifests and records](tasks/T04-manifests-and-records.md) · 57k / 60-80k
 
 ## Size
 
