@@ -2,7 +2,7 @@
 
 - **Updated:** 2026-12-15
 - **Branch:** fix/band-closed-plan
-- **Last commit:** `5e4b539` (main at `a49f9d1`, 1.1.1)
+- **Last commit:** `b1923e6` (main at `a49f9d1`, 1.1.1)
 - **Plan:** [README showcase](../docs/plans/2026-12-15-readme-showcase/summary.md) (Closed 2026-12-15)
 
 ## Goal
@@ -18,6 +18,7 @@
 - [x] Branch `fix/band-closed-plan`, in `[Unreleased]`, no PR (human's call): band hides Closed/Discarded plans (`3544f25`); sync-setup offers denying `AskUserQuestion` (`1ae8437`); uninstall guide row (`12fd1f8`); `continuity` keeps state fresh: close links `summary.md`, update after publishing, resume rewrites from Git (`c0d8bd8`); agents' extended `disallowedTools`, LSP kept for the implementer (`2c2c39d`; re-measured: implementer 29.7k, researcher 26.0k, MCP and skills still used)
 - [x] MCP/Skill battery (implementer sonnet, researcher haiku, single runs): `mcp__*` in a `tools:` allowlist does not grant MCP tools (ToolSearch finds them but cannot load them; falls back to WebFetch); exact `mcp__plugin_<p>_<s>` does. Without `Skill` the subagent loads a skill only when given its path, never on its own. Extended `disallowedTools` (hybrid: + Artifact*, Cron*, worktrees, LSP, Monitor, SendMessage, AskUserQuestion, plan mode, `mcp__claude_ai_*`…): implementer 29.7k, researcher 26.0k first turn, MCP still works
 - [x] Backlog trimmed (human, 2026-12-15): BL-03 and BL-04 dropped, BL-06 done by the human; BL-05 readme example rebuilt from the current README (`5e4b539`); BL-02 real `language-*` sessions run: all three ask memory, `Docs language` and backlog, create no `.cazul/`, answer in the request's language
+- [x] BL-01: optional `Implemented` `Time` (harness `duration_ms`), summed per stage and in total in `summary.md`, validated by `check_plan.ps1` (`b1923e6`; 385 checker scenarios OK)
 
 ## In flight
 
@@ -30,7 +31,7 @@
 ## Next step
 
 - Nothing pending in this line of work. No PR yet: changes stay in `[Unreleased]` (human, 2026-12-15). No hook additions (human, 2026-12-15). Re-run the subagent probe on each Claude Code version to catch new tools.
-- After that: [backlog](../docs/backlog.md) BL-01 (task run time in `summary.md`); main-session context (messages dominate: ~156k of 224k in a long session).
+- Backlog empty. Candidate: have `close-task`/`continuity` suggest a fresh session or `/clear` after a closed unit (messages dominate main-session context: ~156k of 224k; each call rereads it). Needs the human's yes.
 
 ## Blockers and pending decisions
 
