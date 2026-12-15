@@ -8,6 +8,8 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-15
+
 ### Added
 
 - Uninstall guide (`docs/guides/uninstall.md`), linked from the README.

@@ -182,6 +182,6 @@ Cómo proponer un cambio y correr las comprobaciones: [CONTRIBUTING.md](CONTRIBU
 
 Las skills están en inglés. El agente te habla en el idioma de la línea `Language` de `.cazul/project.md` y escribe lo que leen las personas en el repo (planes, reviews, documentación) en el de la línea `Docs language`. Te pregunta el idioma de los documentos en lugar de deducirlo; si falta esa línea, vale `Language`.
 
-Versión 1.1.0, solo para Claude Code. Hecho por [@fboulocq](https://github.com/fboulocq).
+Versión 1.1.1, solo para Claude Code. Hecho por [@fboulocq](https://github.com/fboulocq).
 
 Última actualización: 2026-12-15.

@@ -182,6 +182,6 @@ How to propose a change and run the checks: [CONTRIBUTING.md](CONTRIBUTING.md). 
 
 The skills are in English. The agent talks to you in the language of the `Language` line of `.cazul/project.md` and writes what people read in the repo (plans, reviews, docs) in the language of the `Docs language` line. It asks you for the docs language instead of guessing it; without that line, `Language` applies.
 
-Version 1.1.0, Claude Code only. Made by [@fboulocq](https://github.com/fboulocq).
+Version 1.1.1, Claude Code only. Made by [@fboulocq](https://github.com/fboulocq).
 
 Last updated: 2026-12-15.
