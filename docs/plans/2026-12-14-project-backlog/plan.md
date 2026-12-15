@@ -84,14 +84,14 @@ Work left for later has no home that outlives a plan. It is scattered over the p
 
 ### S03 — The kit uses its own backlog
 
-- **Review:** pending
+- **Review:** round 1 · no blockers → [review](review.md#s03--round-1)
 
 - [ ] **AC08 — Kit adopts it**
   When the feature ships → The system must document it in the Technical Design, README and CHANGELOG → And the kit's own `docs/backlog.md` must hold its first item.
   Tested in `scripts/check-skills.ps1`, `conventions/workflow-conventions/assets/test_check_plan.ps1` and reading the docs
 
 - [x] [T08 — The kit adopts its backlog](tasks/T08-kit-adopts-backlog.md) · 59k / 90-120k
-- [ ] [T09 — Polish: review suggestions F01-F03](tasks/T09-polish-review-suggestions.md)
+- [x] [T09 — Polish: review suggestions F01-F03](tasks/T09-polish-review-suggestions.md) · 48k / 40-60k
 
 ## Size
 
