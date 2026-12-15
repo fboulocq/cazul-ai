@@ -97,7 +97,8 @@ A review answers a single question: **is there anything, provable with facts, th
 - From round 2, a new finding enters only if it is a blocker and the correction caused it. Anything else is noted for other work: `close-task` records it in the backlog (skill `documentation-conventions`, «Backlog»).
 - With no blockers, it ends. A review with no findings is a valid result.
 - **Suggestions** do not get a correction round per task. Collect them and propose one polish task at the end of the stage (or of the plan, with `final`), resolved together by a new implementer (skill `implement-task`). It is an ordinary task, added to that stage (to the last one, if it is the plan's); with no criterion to serve, in the new plan format its `Plan` line ends in `polish` instead of `ACNN`. The human may ask for something else. If they decline it, the Suggestions stay in `review.md` and `close-task` records them in the backlog (skill `documentation-conventions`, «Backlog»).
-- Round 3 with blockers: ask for a human decision (skill `interview-decisions`); do not continue.
+- **Unattended** (skill `workflow-conventions`, «Unattended mode»): do not wait for the human. Add the polish task as a provisional change (`⏳`); Suggestions left out of it stay in `review.md` as they are: they are not declined, so they do not go to the backlog. A stage with a provisional `⏳` is reviewed only after the human answers it.
+- Round 3 with blockers: ask for a human decision (skill `interview-decisions`); do not continue. This also stops unattended, as does a blocker that needs a human choice (step 3.4).
 
 ## Tools
 
