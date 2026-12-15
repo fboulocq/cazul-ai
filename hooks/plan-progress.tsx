@@ -181,6 +181,11 @@ export function parseStateLink(
   return m ? { folder: m[1] ?? '', isClosed: m[2] === 'summary' } : null
 }
 
+/** The plan.md header says the plan is Closed or Discarded (legacy Spanish: Cerrada, Descartada). */
+export function isClosedPlanMd(md: string): boolean {
+  return /^- \*\*(?:Status|Estado):\*\*[ \t]*(?:Closed|Discarded|Cerrada|Descartada)\b/m.test(md)
+}
+
 // ---------------------------------------------------------------- formatting
 
 const k = (n: number): string => `${Math.round(n / 1000)}k`
@@ -246,7 +251,7 @@ const loadPlan = async ($: EngineInterface): Promise<PlanView | null> => {
   if (md === null) {
     return buildPlan(link.folder, '', {}, link.isClosed)
   }
-  if (link.isClosed) {
+  if (link.isClosed || isClosedPlanMd(md)) {
     const closed = buildPlan(link.folder, md, {}, true)
     return { ...closed, stages: [], actual: 0, estimate: null }
   }

@@ -1,6 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-import { buildPlan, parseStateLink } from './plan-progress'
+import { buildPlan, isClosedPlanMd, parseStateLink } from './plan-progress'
 
 const PLAN = `# Skills genéricas
 
@@ -202,6 +202,20 @@ test('state.md links tell an active plan from a closed one', () => {
   expect(parseStateLink('- **Plan:** none')).toBeNull()
 })
 
+test('a plan.md header with status Closed or Discarded is a closed plan, in both languages', () => {
+  expect(isClosedPlanMd('# P\n\n## Status\n\n- **Status:** Closed\n')).toBe(true)
+  expect(isClosedPlanMd('# P\n\n## Status\n\n- **Status:** Discarded\n')).toBe(true)
+  expect(isClosedPlanMd('# P\n\n## Estado\n\n- **Estado:** Cerrada\n')).toBe(true)
+  expect(isClosedPlanMd('# P\n\n## Estado\n\n- **Estado:** Descartada\r\n')).toBe(true)
+})
+
+test('a plan.md header with any other status stays open', () => {
+  expect(isClosedPlanMd('# P\n\n- **Status:** In progress\n')).toBe(false)
+  expect(isClosedPlanMd('# P\n\n- **Status:** Approved\n')).toBe(false)
+  expect(isClosedPlanMd('# P\n\n- **Estado:** En curso\n')).toBe(false)
+  expect(isClosedPlanMd('# P\n\nno status line, Closed in the text\n')).toBe(false)
+})
+
 const BAND = {
   plugin: 'cazul-ai',
   component: 'AbovePrompt',
@@ -264,7 +278,37 @@ test('with a plan and no runs the band shows its stage and criteria in English',
   await ui.unmount()
 })
 
-test('two usages 500 tokens apart make one write', async ($, on) => {
+test('the band hides a plan linked from state.md whose plan.md status is Closed', async ($, on) => {
+  const clock = mock.clock(on, { now: 1000 })
+  const files: Record<string, string> = {
+    'state.md': '- **Plan:** [a](../docs/plans/2026-12-09-new/plan.md)\n',
+    'plan.md': `# Plan\n\n## Status\n\n- **Status:** Closed\n\n${NEW_PLAN}`,
+  }
+  on('session.root', () => ({ value: '/repo' }) as never)
+  on('fs.read', (_, e) => {
+    const path = String((e as { path: string }).path).replace(/\\/g, '/')
+    const name = path.slice(path.lastIndexOf('/') + 1)
+
+    return { value: files[name] ?? null } as never
+  })
+  on('ui.render', ($, e) => {
+    const { Text } = $.ui.resolve(e)
+
+    return <Text>engine</Text>
+  })
+  on('agent.spawn', () => ({ agentId: 'a1', model: 'sonnet' }) as never)
+  on('agent.report', (_, e) => e as never)
+  await $.agent.spawn({ prompt: 'x', description: 'x', subagentType: 'r' } as never)
+  await $.agent.report({ agentId: 'a1', text: 'done' } as never)
+  await clock.advance(1000)
+
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop' } as never)
+
+  expect(await ui.find({ type: 'Text', text: /S02/ })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('two usages 500 tokens apart make one write',async ($, on) => {
   const clock = mock.clock(on, { now: 1000 })
   let writes = 0
   on('state.set', (_, e, next) => {

@@ -8,6 +8,10 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Fixed
+
+- The progress band no longer stays on a plan whose status is Closed or Discarded, even when `.cazul/state.md` still links its `plan.md`.
+
 ## [1.1.1] - 2026-12-15
 
 ### Added
