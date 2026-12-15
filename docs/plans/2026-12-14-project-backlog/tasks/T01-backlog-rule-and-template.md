@@ -27,8 +27,12 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `4e4cfeb`
+- **Tokens:** 57k
+- **Locations:** 0 outside, 0 wrong (section at :125 and row at :26, inside the expected areas)
 
 ## Notes
 
-—
+- Orchestrator adjustments: template `Next ID` set to `BL-02`, since the template shows a sample `BL-01` item.
+- The research ref `documentation-conventions/SKILL.md:59` was wrong; the refusal wording mirrors «Technical Design» (:113) and `project-template.md:59`.

@@ -16,7 +16,7 @@
 
 ## In flight
 
-- None.
+- Implement · Claude Code · sonnet · T02 coordinator asks and reads backlog · resume: reassign from chat
 
 ## Where I left off
 

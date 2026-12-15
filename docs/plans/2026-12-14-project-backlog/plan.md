@@ -2,7 +2,7 @@
 
 ## Status
 
-- **Status:** Approved
+- **Status:** In progress
 - **Type · Risk · Mode:** FEATURE · Moderate · One pass
 - **Created · Approved · Closed · Updated:** 2026-12-14 · 2026-12-14 — chat · — · 2026-12-14
 - **Origin:** direct request
@@ -53,7 +53,7 @@ Work left for later has no home that outlives a plan. It is scattered over the p
   If an existing `project.md` has no `Backlog` line → The system must offer it in `sync-setup`, with the file's confirmation, once.
   Tested in `tests/sessions/sync-setup` (real session, with the human's yes for the quota)
 
-- [ ] [T01 — Backlog rule and template](tasks/T01-backlog-rule-and-template.md)
+- [x] [T01 — Backlog rule and template](tasks/T01-backlog-rule-and-template.md) · 57k / 76-92k
 - [ ] [T02 — Coordinator asks and reads the backlog](tasks/T02-coordinator-asks-and-reads.md)
 - [ ] [T03 — sync-setup offers the backlog](tasks/T03-sync-setup-offers-backlog.md)
 
