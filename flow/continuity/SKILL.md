@@ -14,6 +14,7 @@ Rewrite it with the [template](assets/state-template.md) (do not append; the his
 - When starting a task or unit of the plan.
 - Midway, after each commit or progress that changes the next step.
 - On a blocker or its resolution.
+- After publishing: push, PR opened, merge known.
 - Before pausing or ending the session.
 
 `state.md` carries the progress in broad strokes (section "Progress", fixed format in the template), not the fine steps of the unit in progress. Section «In flight» (fixed format, in the template) says who holds which assignment and how to resume it, researchers included; the orchestrator updates it when delegating and on each delivery (skill `delegate-work`, step 7). If there is a plan, `state.md` links it; the plan has no continuity section. If `.cazul/` does not exist and the human did not want it, leave the state in the chat summary.
@@ -31,14 +32,14 @@ The orchestrator reads `state.md` at every session start and after each compacti
 ## Resume
 
 1. Read `state.md` and, if there is one, the plan.
-2. Compare with `git log`, `git status` and the current branch.
+2. Compare with `git log`, `git status` and the current branch. If `state.md` disagrees (branch merged or gone, branch or last commit differ, next step already done), rewrite it from what Git shows before continuing.
 3. Prioritize work in progress and corrections before the next pending item. If the plan is staged and the stage in progress has not had its round (skill `interview-decisions`, «Stage round»), that is the work in progress.
 4. Before starting the next stage, do its `Needs from human` check (skill `plan-conventions`, «Plan and log») against «Blockers and pending decisions».
 5. If the authorization is still valid, continue without asking for it again.
 
 ## Close
 
-The close is decided by the skill `close-task`. Here, only leave `state.md` as closed: result and next step, if any remains.
+The close is decided by the skill `close-task`. Here, only leave `state.md` as closed: result and next step, if any remains. The `Plan` line links the plan's `summary.md` with its closed status, not `plan.md`.
 
 ## Constraints
 

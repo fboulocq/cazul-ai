@@ -15,6 +15,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 ### Fixed
 
 - The progress band no longer stays on a plan whose status is Closed or Discarded, even when `.cazul/state.md` still links its `plan.md`.
+- `continuity` keeps `.cazul/state.md` from going stale: a closed plan is linked by its `summary.md`, `state.md` is also rewritten after publishing, and Resume rewrites it from Git when they disagree.
 
 ## [1.1.1] - 2026-12-15
 
