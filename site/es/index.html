@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cazul-ai | Skills de ingeniería para Claude Code</title>
+  <meta name="description" content="Un plugin de Claude Code que acota con vos el alcance y los criterios de aceptación, delega el trabajo y cierra cada criterio con evidencia.">
+  <link rel="canonical" href="https://fboulocq.github.io/cazul-ai/es/">
+  <link rel="alternate" hreflang="en" href="https://fboulocq.github.io/cazul-ai/">
+  <link rel="alternate" hreflang="es-AR" href="https://fboulocq.github.io/cazul-ai/es/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="cazul-ai">
+  <meta property="og:title" content="cazul-ai | Skills de ingeniería para Claude Code">
+  <meta property="og:description" content="Un plugin de Claude Code que acota con vos el alcance y los criterios de aceptación, delega el trabajo y cierra cada criterio con evidencia.">
+  <meta property="og:url" content="https://fboulocq.github.io/cazul-ai/es/">
+  <meta property="og:image" content="https://fboulocq.github.io/cazul-ai/assets/social-preview.png">
+  <meta property="og:image:alt" content="El flujo de cazul-ai y un criterio cerrado del plan del backlog del kit (en inglés).">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="cazul-ai | Skills de ingeniería para Claude Code">
+  <meta name="twitter:description" content="Un plugin de Claude Code que acota con vos el alcance y los criterios de aceptación, delega el trabajo y cierra cada criterio con evidencia.">
+  <meta name="twitter:image" content="https://fboulocq.github.io/cazul-ai/assets/social-preview.png">
+  <meta name="twitter:image:alt" content="El flujo de cazul-ai y un criterio cerrado del plan del backlog del kit (en inglés).">
+  <link rel="stylesheet" href="../style.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <div class="brand">
+      <svg class="wordmark" viewBox="-2 -50 636 152" role="img" aria-label="cazul-ai" focusable="false">
+        <g fill="currentColor">
+          <path d="M25 0H84L72 24H39.8L26.8 50L39.8 76H72L84 100H25L0 50Z"/>
+          <path transform="translate(98 0)" fill-rule="evenodd" d="M14 0H84V100H16L0 68L16 36H60V24H2Z M30.8 60L26.8 68L30.8 76H60V60Z"/>
+          <path transform="translate(198 0)" d="M2 0H84V24L36 76H86V100H2V76L50 24H2Z"/>
+          <path transform="translate(300 0)" d="M0 0H24V54.3L34.9 76H60V0H84V100H20L0 60Z"/>
+          <path transform="translate(402 0)" d="M0 -36L24 -48V100H0Z"/>
+          <path transform="translate(506 0)" fill-rule="evenodd" d="M14 0H84V100H16L0 68L16 36H60V24H2Z M30.8 60L26.8 68L30.8 76H60V60Z"/>
+          <path transform="translate(608 0)" d="M0 0H24V100H0Z"/>
+        </g>
+        <g class="wordmark-accent">
+          <path transform="translate(440 0)" d="M6 38H54L42 62H6L0 50Z"/>
+          <path transform="translate(608 0)" d="M0 -34L24 -46V-28L0 -16Z"/>
+        </g>
+      </svg>
+      <span class="publisher">Costa Azul AI</span>
+    </div>
+    <nav class="languages" aria-label="Idioma">
+      <a href="../" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a href="./" hreflang="es-AR" aria-current="page" aria-label="Español">ES</a>
+      <button class="theme-toggle" type="button" aria-label="Tema oscuro" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="product">Un plugin de Claude Code</p>
+        <h1 id="hero-heading">El agente dice «listo». <span>¿Dónde está la evidencia?</span></h1>
+        <p class="pitch">¿Te pasó que el agente entendió un pedido a medias o arrancó de cero en otra sesión? Con cazul-ai, acordás el trabajo, retomás donde quedaste y cerrás cada criterio con evidencia.</p>
+        <div class="actions">
+          <a class="button" href="#instalar">Instalar <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" hreflang="en" href="https://github.com/fboulocq/cazul-ai">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <figure class="terminal">
+        <figcaption class="terminal-bar">
+          <span>Retomá una sesión</span>
+          <a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/v1.1.0/.cazul/state.md"><code>.cazul/state.md</code> <small>(en inglés)</small></a>
+        </figcaption>
+        <div class="terminal-body">
+          <p class="prompt"><span aria-hidden="true">›</span> <code>seguí</code></p>
+          <pre lang="en"><code><strong>## Where I left off</strong>
+- Unattended mode plan closed: T01-T12, final review round 2 with no blockers, summary. Nothing pushed.
+
+<strong>## Next step</strong>
+- Suggested: /retrospective plans 1 on the unattended plan.</code></pre>
+        </div>
+        <div class="terminal-evidence">
+          <a href="#criterio">Del plan del backlog</a>
+          <p><strong>AC03 cerrado</strong> <span>Implementación <code>34976f2</code></span></p>
+        </div>
+      </figure>
+    </section>
+
+    <ul class="facts wrap" role="list" aria-label="Datos del kit">
+      <li>Claude Code</li>
+      <li>Agnóstico de stack</li>
+      <li><a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/main/LICENSE">Licencia MIT <small>(en inglés)</small></a></li>
+      <li><a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/main/CHANGELOG.md">Cambios <small>(en inglés)</small></a></li>
+    </ul>
+
+    <section class="problems" aria-labelledby="problems-heading">
+      <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="wave-back" d="M0 23C169 57 334 0 573 12S1010 58 1200 13V56H0Z"/>
+        <path class="wave-front" d="M0 35C192 66 305 11 567 23S1001 65 1200 24V56H0Z"/>
+      </svg>
+      <div class="wrap section">
+        <h2 id="problems-heading">Qué se pierde en una sesión</h2>
+        <div class="comparison">
+          <article class="compare-card">
+            <h3>Sin cazul-ai</h3>
+            <dl>
+              <div><dt>Alcance</dt><dd>El agente puede entender el pedido a medias.</dd></div>
+              <div><dt>Memoria</dt><dd>En otra sesión se puede perder el contexto anterior.</dd></div>
+              <div><dt>Evidencia</dt><dd>Un «listo» puede dejarte buscando pruebas.</dd></div>
+            </dl>
+          </article>
+          <article class="compare-card">
+            <h3>Con cazul-ai</h3>
+            <dl>
+              <div><dt>Alcance</dt><dd>Acordás el alcance y los criterios de aceptación antes de que el agente delegue el trabajo.</dd></div>
+              <div><dt>Memoria</dt><dd>El agente lee la memoria del proyecto y retoma donde quedaste.</dd></div>
+              <div><dt>Evidencia</dt><dd>Un test, una corrida en la app o, en cambios solo de documentación, una revisión del texto respalda cada criterio cerrado, con su commit.</dd></div>
+            </dl>
+          </article>
+        </div>
+        <figure class="memory">
+          <figcaption>Retomá donde quedaste</figcaption>
+          <ol class="memory-track" role="list">
+            <li><strong>Sesión 1</strong><span>Se guardan el avance y el próximo paso</span></li>
+            <li><code>.cazul/state.md</code></li>
+            <li><strong>Sesión 2</strong><span>Decís <code>seguí</code> para retomar</span></li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <section class="workflow wrap section" aria-labelledby="workflow-heading">
+      <h2 id="workflow-heading">Cómo funciona</h2>
+      <ol class="steps" role="list">
+        <li>
+          <span class="step-number" aria-hidden="true">01</span>
+          <h3>Acordás</h3>
+          <p>Pedís un cambio y acordás el alcance. Aprobás el plan si el riesgo es moderado o crítico.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">02</span>
+          <h3>Se delega</h3>
+          <p>El agente delega la implementación tarea por tarea.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">03</span>
+          <h3>Se revisa</h3>
+          <p>A partir de riesgo moderado, otro agente revisa el trabajo.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">04</span>
+          <h3>Se cierra con evidencia</h3>
+          <p>El agente comprueba la evidencia y cierra cada criterio.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="risk wrap" aria-labelledby="risk-heading">
+      <h2 id="risk-heading">¿Cuánto proceso necesita un cambio?</h2>
+      <ul class="risk-cards" role="list">
+        <li><h3>Riesgo bajo</h3><p>El alcance queda en el chat. El agente revisa el diff y los tests, con revisión opcional de otro agente.</p></li>
+        <li><h3>Riesgo moderado</h3><p>Un plan y una revisión enfocada de otro agente.</p></li>
+        <li><h3>Riesgo crítico</h3><p>Un plan y una revisión de otro agente con comprobaciones reforzadas.</p></li>
+      </ul>
+    </section>
+
+    <section class="evidence" id="criterio" aria-labelledby="criterion-heading">
+      <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="wave-back" d="M0 23C169 57 334 0 573 12S1010 58 1200 13V56H0Z"/>
+        <path class="wave-front" d="M0 35C192 66 305 11 567 23S1001 65 1200 24V56H0Z"/>
+      </svg>
+      <div class="wrap section">
+        <div class="section-copy">
+          <h2 id="criterion-heading">Un criterio real</h2>
+          <p>Del plan propio del kit para el backlog del proyecto.</p>
+        </div>
+        <article class="record" aria-labelledby="record-heading">
+          <div class="record-top"><span class="status">AC03 cerrado</span><code>v1.1.0</code></div>
+          <div class="record-body">
+            <h3 id="record-heading" lang="en">Existing project asked once</h3>
+            <ol class="steps walkthrough" role="list">
+              <li>
+                <span class="step-number" aria-hidden="true">01</span>
+                <h4>Acordás el alcance</h4>
+                <p>Si un <code>project.md</code> existente no tiene la línea <code>Backlog</code>, <code>sync-setup</code> tiene que ofrecerla una vez, con la confirmación del archivo.</p>
+              </li>
+              <li>
+                <span class="step-number" aria-hidden="true">02</span>
+                <h4>Se delega T03</h4>
+                <p>La tarea agrega el ofrecimiento del backlog a <code>sync-setup</code>.</p>
+              </li>
+              <li>
+                <span class="step-number" aria-hidden="true">03</span>
+                <h4>Revisa otro agente</h4>
+                <p>Para riesgo moderado, el kit le asigna una revisión enfocada a otro agente.</p>
+              </li>
+              <li>
+                <span class="step-number" aria-hidden="true">04</span>
+                <h4>Se cierra con evidencia</h4>
+                <p>La corrida pidió <code>Docs language</code> y <code>Backlog</code> juntos y dejó el árbol de trabajo limpio.</p>
+                <dl class="commits">
+                  <div><dt>Implementación</dt><dd><code>34976f2</code></dd></div>
+                  <div><dt>SHA de la corrida</dt><dd><code>a1ce75b</code></dd></div>
+                </dl>
+              </li>
+            </ol>
+            <div class="record-links">
+              <a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-project-backlog/plan.md">Mirá el plan <small>(en inglés)</small></a>
+              <a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-project-backlog/run.md#session-2026-12-14">Mirá la corrida <small>(en inglés)</small></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="installation wrap section split" id="instalar" aria-labelledby="install-heading">
+      <div class="section-copy">
+        <h2 id="install-heading">Instalá el plugin en Claude Code</h2>
+        <p>Necesitás Claude Code y, en Windows, Git Bash.</p>
+        <a href="https://github.com/fboulocq/cazul-ai/blob/main/README.es.md#instalar">Leé las instrucciones completas de instalación</a>
+      </div>
+      <pre class="terminal commands"><code>claude plugin marketplace add fboulocq/cazul-ai
+claude plugin install cazul-ai@cazul-ai</code></pre>
+    </section>
+
+    <section class="resources wrap" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">Documentación</h2>
+      <ul class="resource-list" role="list">
+        <li><a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/main/docs/skills.md">Skills del kit <small>(en inglés)</small></a></li>
+        <li><a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/main/docs/guides/configuration.md">Guía de configuración <small>(en inglés)</small></a></li>
+        <li><a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/main/docs/guides/troubleshooting.md">Guía de problemas <small>(en inglés)</small></a></li>
+        <li><a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/main/docs/guides/uninstall.md">Guía de desinstalación <small>(en inglés)</small></a></li>
+        <li><a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/main/CHANGELOG.md">Cambios <small>(en inglés)</small></a></li>
+      </ul>
+    </section>
+
+    <section class="closing wrap" aria-labelledby="closing-heading">
+      <h2 id="closing-heading">Empezá con un cambio que puedas comprobar.</h2>
+      <div class="actions">
+        <a class="button" href="#instalar">Instalar <span aria-hidden="true">↑</span></a>
+        <a class="button secondary" hreflang="en" href="https://github.com/fboulocq/cazul-ai">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>cazul-ai · Costa Azul AI</span>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, button = document.querySelector(".theme-toggle");
+      var dark = window.matchMedia("(prefers-color-scheme: dark)");
+      function current() { return root.dataset.theme || (dark.matches ? "dark" : "light"); }
+      function label() { button.setAttribute("aria-pressed", current() === "dark" ? "true" : "false"); }
+      button.hidden = false;
+      label();
+      button.addEventListener("click", function () {
+        root.dataset.theme = current() === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+        label();
+      });
+      dark.addEventListener("change", label);
+    })();
+  </script>
+</body>
+</html>

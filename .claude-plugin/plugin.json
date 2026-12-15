@@ -1,12 +1,12 @@
 {
   "name": "cazul-ai",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "cazul-ai (Costa Azul AI): a Claude Code plugin that makes the agent agree on the scope and acceptance criteria with you, delegate the work, get it checked by a separate agent review, and close each criterion with evidence. It keeps project memory between sessions.",
   "author": {
     "name": "fboulocq",
     "url": "https://github.com/fboulocq"
   },
-  "homepage": "https://github.com/fboulocq/cazul-ai#readme",
+  "homepage": "https://fboulocq.github.io/cazul-ai/",
   "keywords": [
     "claude-code",
     "plugin",

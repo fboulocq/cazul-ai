@@ -1,7 +1,7 @@
 # State
 
 - **Updated:** 2026-12-15
-- **Branch:** fix/band-closed-plan
+- **Branch:** release/1.2.0 (`fix/band-closed-plan` + `feat/pages-site`)
 - **Last commit:** `2c32fec` (main at `a49f9d1`, 1.1.1)
 - **Plan:** [README showcase](../docs/plans/2026-12-15-readme-showcase/summary.md) (Closed 2026-12-15)
 
@@ -30,9 +30,9 @@
 
 ## Next step
 
-- Nothing pending in this line of work. No PR yet: changes stay in `[Unreleased]` (human, 2026-12-15). No hook additions (human, 2026-12-15). Re-run the subagent probe on each Claude Code version to catch new tools.
-- Backlog empty. `close-task` now suggests a new session after closing (`fe5bddb`).
-- Next: GitHub Pages site v1, in a new session and its own branch and PR (not `fix/band-closed-plan`). Scope it with `scope-change` and a plan. Decided (human, 2026-12-15): plain HTML/CSS in `site/`, no dependencies; landing only, linking to README install, `docs/skills.md`, guides and CHANGELOG (README stays the single source); English at `/` and Spanish at `/es/` with a language switch (extend AGENTS.md «Language» exceptions with `site/es/`); separate Pages workflow, validate on PRs, deploy from `main`, artifact only `site/` plus chosen assets (never `docs/plans/` or `.cazul/`); reuse `wordmark.png`, `social-preview.png` and the palette (navy `#0E2F57`, blue `#2B7BD6`, cream `#FBF8F2`); per-language Open Graph tags with absolute URLs; test under base path `/cazul-ai/`. Design: Codex proposes it (`codex:codex-rescue`), the orchestrator adjusts. Out of v1: on-site docs, generated skills catalog, search, version badge. The human enables Settings → Pages → Source «GitHub Actions».
+- No hook additions (human, 2026-12-15). Re-run the subagent probe on each Claude Code version to catch new tools.
+- Backlog: BL-07. `close-task` now suggests a new session after closing (`fe5bddb`).
+- Release 1.2.0 on `release/1.2.0` (human, 2026-12-15: one PR): band, sync-setup, continuity, agents, `Time`, `close-task`, pre-compact text (`6c7e2e1`), band drops agents that end without a report (`02df2f2`) and the Pages site v1 (`d91ac48`). Version bumped; push and PR need the human's OK. After merge: tag `v1.2.0`, the human enables Settings → Pages → Source «GitHub Actions».
 
 ## Blockers and pending decisions
 
