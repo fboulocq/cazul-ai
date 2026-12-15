@@ -127,7 +127,7 @@ When the human leaves, the orchestrator stops at every question, even ones it co
   When the feature ships → The system must describe it in the configuration guide, README pair, CHANGELOG and Technical Design.
   Tested in `scripts/check-skills.ps1` and reading the docs
 
-- [ ] [T09 — Hook mismatch warning](tasks/T09-hook-mismatch-warning.md)
+- [x] [T09 — Hook mismatch warning](tasks/T09-hook-mismatch-warning.md) · 70k / 130-150k
 - [ ] [T10 — Docs for unattended mode](tasks/T10-docs.md)
 
 ## Size

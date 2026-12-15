@@ -21,8 +21,13 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `852355d`
+- **Tokens:** 70k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- Orchestrator adjustments: warning text «on only when both are on and equal» → «on only when both are on (skill `workflow-conventions`, «Unattended mode»)», so the hook adds no rule. The rule does not say which value wins with `local` and `branch` together; left for the final review.
+- The `Skills` line names write-skill, but the task edits a hook and its tests: the executor loaded ground-rules, testing-conventions and code-readability.
+- `test-hooks.ps1` 1.0 s limit is tight on this machine (baseline also tripped once): 97 OK.
