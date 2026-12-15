@@ -8,6 +8,10 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Added
+
+- Project site on GitHub Pages (`site/`, English and Spanish), deployed from `main` by `.github/workflows/pages.yml`; the plugin's `homepage` points to it.
+
 ## [1.1.1] - 2026-12-15
 
 ### Added
