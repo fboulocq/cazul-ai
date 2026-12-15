@@ -2,7 +2,7 @@
 
 - **Updated:** 2026-12-15
 - **Branch:** fix/band-closed-plan
-- **Last commit:** `b1923e6` (main at `a49f9d1`, 1.1.1)
+- **Last commit:** `fe5bddb` (main at `a49f9d1`, 1.1.1)
 - **Plan:** [README showcase](../docs/plans/2026-12-15-readme-showcase/summary.md) (Closed 2026-12-15)
 
 ## Goal
@@ -31,7 +31,7 @@
 ## Next step
 
 - Nothing pending in this line of work. No PR yet: changes stay in `[Unreleased]` (human, 2026-12-15). No hook additions (human, 2026-12-15). Re-run the subagent probe on each Claude Code version to catch new tools.
-- Backlog empty. Candidate: have `close-task`/`continuity` suggest a fresh session or `/clear` after a closed unit (messages dominate main-session context: ~156k of 224k; each call rereads it). Needs the human's yes.
+- Backlog empty. `close-task` now suggests a new session after closing (`fe5bddb`).
 
 ## Blockers and pending decisions
 
