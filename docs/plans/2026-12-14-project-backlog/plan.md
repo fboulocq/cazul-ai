@@ -55,7 +55,7 @@ Work left for later has no home that outlives a plan. It is scattered over the p
 
 - [x] [T01 — Backlog rule and template](tasks/T01-backlog-rule-and-template.md) · 57k / 76-92k
 - [x] [T02 — Coordinator asks and reads the backlog](tasks/T02-coordinator-asks-and-reads.md) · 57k / 76-92k
-- [ ] [T03 — sync-setup offers the backlog](tasks/T03-sync-setup-offers-backlog.md)
+- [x] [T03 — sync-setup offers the backlog](tasks/T03-sync-setup-offers-backlog.md) · 49k / 50-70k
 
 ### S02 — Work left for later lands in the backlog
 

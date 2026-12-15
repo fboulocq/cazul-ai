@@ -16,7 +16,7 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · T03 sync-setup offers backlog · resume: reassign from chat
+- Implement · Claude Code · sonnet · T04 close-task writes backlog · resume: reassign from chat
 
 ## Where I left off
 

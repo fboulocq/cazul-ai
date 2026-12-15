@@ -24,8 +24,11 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `34976f2`
+- **Tokens:** 49k
+- **Locations:** 0 outside, 0 wrong (lines off by one: :23 and :28)
 
 ## Notes
 
-—
+- The implementer's `test-run-session.ps1` run failed from a bash without coreutils on its PATH (same before its edits); the orchestrator's run passes.
