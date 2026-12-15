@@ -25,8 +25,12 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `8e5dc1e`
+- **Tokens:** 57k
+- **Locations:** 0 outside, 1 wrong (template line is :9 and comment :11, not :5-8)
 
 ## Notes
 
-—
+- Orchestrator adjustments: `Backlog` added to the glossary row of `workflow-conventions` (haiku, 44k) so `glossary-covers-flow-templates` passes; the template path became a `<file, usually docs/backlog.md>` placeholder, since the glossary test reads `|` values as terms.
+- `sync-setup` does not yet add the `Backlog` line to an existing `project.md`: T03.
