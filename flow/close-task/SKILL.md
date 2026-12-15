@@ -39,7 +39,7 @@ Without a plan there is nothing to close: a low-risk change ends with the delive
    - Run the plan checker (skill `workflow-conventions`).
 6. **Local commit** of the plan, the summary and the documentation, per skill `git-conventions`.
 7. **Continuity:** mark `state.md` as closed (skill `continuity`).
-8. **Notify** the human: result, link to the summary, what changed in the model, backlog items added and deleted (with no backlog, the pending items listed in the chat), SHA, evidence run or reused, and what is missing to publish (push, PR, release), which needs separate permission.
+8. **Notify** the human: result, link to the summary, what changed in the model, backlog items added and deleted (with no backlog, the pending items listed in the chat), SHA, evidence run or reused, and what is missing to publish (push, PR, release), which needs separate permission. Then suggest continuing in a new session (or `/clear`): `state.md` is current, and every call in a long session rereads the whole conversation.
 
 ## Constraints
 
