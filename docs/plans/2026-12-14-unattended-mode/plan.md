@@ -88,7 +88,7 @@ When the human leaves, the orchestrator stops at every question, even ones it co
   Tested in the coordinator skill text
 
 - [x] [T01 — Unattended rule in workflow-conventions](tasks/T01-unattended-rule.md) · 51k / 76-92k
-- [ ] [T02 — Switch: userConfig and state line](tasks/T02-switch-userconfig-and-state.md)
+- [x] [T02 — Switch: userConfig and state line](tasks/T02-switch-userconfig-and-state.md) · 50k / 76-92k
 - [ ] [T03 — Coordinator runs unattended](tasks/T03-coordinator-runs-unattended.md)
 
 ### S02 — The flow decides or stops by the rule

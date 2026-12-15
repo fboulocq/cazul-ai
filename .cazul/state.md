@@ -17,7 +17,7 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · unattended T02 (userConfig, state line, glossary) · resume: reassign from chat
+- Implement · Claude Code · sonnet · unattended T03 (coordinator runs it) · resume: reassign from chat
 
 ## Where I left off
 
