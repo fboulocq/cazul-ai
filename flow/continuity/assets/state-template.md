@@ -4,6 +4,7 @@
 - **Branch:** `feature/export-orders`
 - **Last commit:** `a1b2c3d`
 - **Plan:** `docs/plans/2026-10-28-export-orders/plan.md` (path only, or "no plan"; the branch has its own line)
+- **Unattended:** off | local | branch
 
 ## Goal
 

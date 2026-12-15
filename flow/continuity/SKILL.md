@@ -18,6 +18,8 @@ Rewrite it with the [template](assets/state-template.md) (do not append; the his
 
 `state.md` carries the progress in broad strokes (section "Progress", fixed format in the template), not the fine steps of the unit in progress. Section «In flight» (fixed format, in the template) says who holds which assignment and how to resume it, researchers included; the orchestrator updates it when delegating and on each delivery (skill `delegate-work`, step 7). If there is a plan, `state.md` links it; the plan has no continuity section. If `.cazul/` does not exist and the human did not want it, leave the state in the chat summary.
 
+The `Unattended:` line is set only by the human; an agent never changes it, and keeps it as is when rewriting. The mode is on only when it and the userConfig `unattended` are both on (skill `workflow-conventions`, «Unattended mode»).
+
 In «Blockers and pending decisions», copy the `Needs from human` (skill `plan-conventions`, «Plan and log») of each stage left, one line per item with the stage it blocks (`🔴 <what> → blocks S08`); remove the line when the human provides it. The hook prints this section with a short cap: no history, one line each.
 
 Backlog items (skill `documentation-conventions`, «Backlog») never go into `state.md`; at most, link the file when it matters to the next step.

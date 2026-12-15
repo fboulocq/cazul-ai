@@ -115,6 +115,13 @@
       "title": "Progress band",
       "description": "Line above the prompt with the agent that is working and the tokens it has used.",
       "default": true
+    },
+    "unattended": {
+      "type": "string",
+      "title": "Unattended mode",
+      "description": "Works only when the Unattended line of .cazul/state.md is also on. off: never. local: commits locally. branch: may also push the plan branch and open a PR, never main.",
+      "options": ["off", "local", "branch"],
+      "default": "off"
     }
   },
   "types": "./types/index.d.ts",
