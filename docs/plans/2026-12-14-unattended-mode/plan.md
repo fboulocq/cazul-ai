@@ -112,7 +112,7 @@ When the human leaves, the orchestrator stops at every question, even ones it co
   Tested in the delegate-work, implement-task, git-conventions, verify-running-app and dependency-conventions skill text
 
 - [x] [T04 — Plan format for unattended decisions](tasks/T04-plan-format.md) · 50k / 76-92k
-- [ ] [T05 — Scope and interview for unattended](tasks/T05-scope-and-interview.md)
+- [x] [T05 — Scope and interview for unattended](tasks/T05-scope-and-interview.md) · 51k / 76-92k
 - [ ] [T06 — Review and close with provisional work](tasks/T06-review-and-close.md)
 - [ ] [T07 — Executors stop by the rule](tasks/T07-executors-stop.md)
 - [ ] [T08 — Branch mode and other stops](tasks/T08-branch-mode-and-stops.md)

@@ -21,7 +21,10 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `b3346a5`
+- **Tokens:** 51k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
