@@ -27,8 +27,13 @@
 
 ## Implemented
 
-—
+- **Executor:** Codex, then Claude Code · opus (design) and sonnet (final)
+- **Commit:** `62531a0`
+- **Tokens:** 540k
+- **Locations:** 2 outside, 2 wrong
 
 ## Notes
 
-—
+- Orchestrator adjustments: the Goal above (banner crop, waves) was superseded by the human's round 4 decision: direction L, sources `docs/assets/wordmark.html` (1280×220) and `docs/assets/social-preview.html`; `wordmark.svg` was dropped. Outside `Where`: `docs/assets/wordmark.html` and `prototype/images/` (proposal record); wrong: `wordmark.*` as an SVG and `banner.png` as the source.
+- Tokens are the harness `subagent_tokens` of 9 assignments (Codex 4 × ~22k, Claude opus 4, sonnet 1); Codex's own tokens are outside the count.
+- Lesson: a visual redesign with an open direction is a discovery: 4 design rounds (A-L) took 540k against 85-120k for a crop. Estimate open visual design as `open (discovery) · budget <N>k` with the human's choice as the stop, and show directions before finalizing.

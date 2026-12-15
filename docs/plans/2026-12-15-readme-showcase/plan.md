@@ -52,9 +52,9 @@ The README reads generic: a wordmark banner, a decorative coast image and five s
   When someone wants to remove the kit → The system must give, in `docs/guides/uninstall.md`, the commands and the table of what the kit leaves in each repo and how to remove it → And the guides link it.
   Tested in a link check of the guide and both guides, and `scripts/check-skills.ps1` · Evidence: links checked by reading; table identical to the README one (diff); `check-skills.ps1` OK · commit `764841a`
 
-- [ ] **AC02 — Reproducible images**
+- [x] **AC02 — Reproducible images**
   When the images must be rebuilt → The system must render `docs/assets/wordmark.png` and the 1280×640 `docs/assets/social-preview.png` (under 1 MB) from checked-in sources with one documented command.
-  Tested in a run of the render command and a check of sizes and dimensions · Evidence: Pending
+  Tested in a run of the render command and a check of sizes and dimensions · Evidence: `pwsh -NoProfile -File scripts/render-images.ps1` exit 0 (1280×220, 20,991 B; 1280×640, 105,959 B); PNGs byte-identical to the approved renders · commit `62531a0`
 
 - [ ] **AC03 — README with evidence first, in both languages**
   When a visitor opens the repo → The system must show, in `README.md` and `README.es.md`, the plain-text opening and a real criterion with its run in the first screen, then the «real plan» box, «What it touches», «Safety» and «Cost», with links pinned to `v1.1.0` → And every relative link and anchor resolves, inbound `#install` links still work and no file references the removed images.
@@ -65,7 +65,7 @@ The README reads generic: a wordmark banner, a decorative coast image and five s
   Tested in `claude plugin validate --strict .` and reading the diff · Evidence: Pending
 
 - [x] [T01 — Uninstall guide](tasks/T01-uninstall-guide.md) · 49k / 50-65k
-- [ ] [T02 — Images](tasks/T02-images.md)
+- [x] [T02 — Images](tasks/T02-images.md) · 540k / 85-120k
 - [ ] [T03 — README pair](tasks/T03-readme-pair.md)
 - [ ] [T04 — Manifests and records](tasks/T04-manifests-and-records.md)
 
