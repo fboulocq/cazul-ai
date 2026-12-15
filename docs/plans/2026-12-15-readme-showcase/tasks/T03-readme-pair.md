@@ -28,8 +28,11 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `f1af737`
+- **Tokens:** 76k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- Orchestrator adjustments: the `hooks/session-start.sh` citation in both READMEs moved from `:68-83` to `:69-83` (the block starts at 69).
