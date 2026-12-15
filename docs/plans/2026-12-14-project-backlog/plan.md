@@ -2,11 +2,11 @@
 
 ## Status
 
-- **Status:** In progress
+- **Status:** Closed
 - **Type · Risk · Mode:** FEATURE · Moderate · One pass
-- **Created · Approved · Closed · Updated:** 2026-12-14 · 2026-12-14 — chat · — · 2026-12-14
+- **Created · Approved · Closed · Updated:** 2026-12-14 · 2026-12-14 — chat · 2026-12-14 · 2026-12-14
 - **Origin:** direct request
-- **Summary:** —
+- **Summary:** [summary.md](summary.md)
 
 ## Problem
 
@@ -49,9 +49,9 @@ Work left for later has no home that outlives a plan. It is scattered over the p
   When the coordinator creates `.cazul/` → The system must ask for the backlog in the same question as the memory → And record `- **Backlog:**` in `project.md`, never asking again.
   Tested in the coordinator skill text and `tests/sessions/language-*` expected · Evidence: coordinator text; `tests/sessions/language-*` expected; `scripts/test-run-session.ps1` OK · commit `29f97fe`
 
-- [ ] **AC03 — Existing project asked once**
+- [x] **AC03 — Existing project asked once**
   If an existing `project.md` has no `Backlog` line → The system must offer it in `sync-setup`, with the file's confirmation, once.
-  Tested in `tests/sessions/sync-setup` (real session, with the human's yes for the quota)
+  Tested in `tests/sessions/sync-setup` (real session, with the human's yes for the quota) · Evidence: [run.md](run.md#session-2026-12-14) · commit `34976f2`
 
 - [x] [T01 — Backlog rule and template](tasks/T01-backlog-rule-and-template.md) · 57k / 76-92k
 - [x] [T02 — Coordinator asks and reads the backlog](tasks/T02-coordinator-asks-and-reads.md) · 57k / 76-92k

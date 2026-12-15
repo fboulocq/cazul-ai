@@ -1,6 +1,7 @@
 <!-- Labels in English; the text of each item in the `Docs language` (skill `ground-rules`, «Language»). One line per item: `- BL-01 — <what> — <why it was left / risk> — origin: <link> — YYYY-MM-DD`. Take the ID from `Next ID` and raise it; never reuse one. Delete an item when it is done or dropped. An audit finding links the analysis path, not only its ID. Rules: skill `documentation-conventions`, «Backlog». -->
 # Backlog
 
-Next ID: BL-02
+Next ID: BL-03
 
 - BL-01 — Record each task's executor run time (harness `duration_ms`) in `Implemented`, add it up per stage and give the real run total in `summary.md`; only run time counts, not the orchestrator's wall clock, which can span days — for later analysis of plan duration — origin: [project backlog plan](plans/2026-12-14-project-backlog/plan.md) — 2026-12-14
+- BL-02 — Run the real `language-dual`, `language-english` and `language-spanish` sessions to confirm the coordinator records the `Backlog` line — their expected text changed in T09 and only the offline runner tests were run; each costs ~50k of quota — origin: [project backlog plan](plans/2026-12-14-project-backlog/review.md#s03--round-1) — 2026-12-14
