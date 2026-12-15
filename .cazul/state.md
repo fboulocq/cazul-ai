@@ -2,7 +2,7 @@
 
 - **Updated:** 2026-12-15
 - **Branch:** fix/band-closed-plan
-- **Last commit:** `c0d8bd8` (main at `a49f9d1`, 1.1.1)
+- **Last commit:** `2c2c39d` (main at `a49f9d1`, 1.1.1)
 - **Plan:** [README showcase](../docs/plans/2026-12-15-readme-showcase/summary.md) (Closed 2026-12-15)
 
 ## Goal
@@ -15,7 +15,7 @@
 - [x] 1.1.0 merged (PR #2): unattended mode, project backlog, release leftovers
 - [x] 1.1.1 merged (PR #3): README showcase plan closed with summary
 - [x] Token measurements (headless `claude -p`, haiku, toy repo, real user settings): implementer first turn 43.4k with `disallowedTools`; `tools:` allowlist (Read, Edit, Write, Bash, PowerShell, Grep, Glob, Skill, WebFetch, WebSearch) 27.2k; + `mcp__plugin_microsoft-docs_microsoft-learn` 28.6k; + `ToolSearch, mcp__*` 27.0k; without `Skill` 15.9k (skills listing goes with the tool). Main session `/context` 47.2k; `ENABLE_CLAUDEAI_MCP_SERVERS=false` -3k; `includeGitInstructions: false` -0.3k; `permissions.deny: ["AskUserQuestion"]` hides the tool (<1k)
-- [x] Branch `fix/band-closed-plan`, in `[Unreleased]`, no PR (human's call): band hides Closed/Discarded plans (`3544f25`); sync-setup offers denying `AskUserQuestion` (`1ae8437`); uninstall guide row (`12fd1f8`); `continuity` keeps state fresh: close links `summary.md`, update after publishing, resume rewrites from Git (`c0d8bd8`)
+- [x] Branch `fix/band-closed-plan`, in `[Unreleased]`, no PR (human's call): band hides Closed/Discarded plans (`3544f25`); sync-setup offers denying `AskUserQuestion` (`1ae8437`); uninstall guide row (`12fd1f8`); `continuity` keeps state fresh: close links `summary.md`, update after publishing, resume rewrites from Git (`c0d8bd8`); agents' extended `disallowedTools`, LSP kept for the implementer (`2c2c39d`; re-measured: implementer 29.7k, researcher 26.0k, MCP and skills still used)
 - [x] MCP/Skill battery (implementer sonnet, researcher haiku, single runs): `mcp__*` in a `tools:` allowlist does not grant MCP tools (ToolSearch finds them but cannot load them; falls back to WebFetch); exact `mcp__plugin_<p>_<s>` does. Without `Skill` the subagent loads a skill only when given its path, never on its own. Extended `disallowedTools` (hybrid: + Artifact*, Cron*, worktrees, LSP, Monitor, SendMessage, AskUserQuestion, plan mode, `mcp__claude_ai_*`…): implementer 29.7k, researcher 26.0k first turn, MCP still works
 
 ## In flight
@@ -24,11 +24,11 @@
 
 ## Where I left off
 
-- Band, sync-setup and continuity fixes committed on `fix/band-closed-plan`, reviewed, validator OK; real sync-setup session not run (quota). Local branches `docs/readme-showcase` and `fix/release-leftovers` are merged and can be deleted (local and remote, needs the human's yes).
+- Band, sync-setup, continuity and agents changes committed on `fix/band-closed-plan`, reviewed, validator OK; real sync-setup session not run (quota). Local branches `docs/readme-showcase` and `fix/release-leftovers` are merged and can be deleted (local and remote, needs the human's yes).
 
 ## Next step
 
-- Agents' tool list: extended `disallowedTools` (hybrid), recommended over the allowlist because it keeps project MCPs and skills. No hook additions (human, 2026-12-15). No PR yet: changes stay in `[Unreleased]` (human, 2026-12-15).
+- Nothing pending in this line of work. No PR yet: changes stay in `[Unreleased]` (human, 2026-12-15). No hook additions (human, 2026-12-15). Re-run the subagent probe on each Claude Code version to catch new tools.
 - After that: [backlog](../docs/backlog.md) BL-01 to BL-06.
 
 ## Blockers and pending decisions
