@@ -1,6 +1,6 @@
 # T11 — Off when the switches differ
 
-- **Plan:** [plan.md](../plan.md) · S03 · AC02
+- **Plan:** [plan.md](../plan.md) · S03 · AC08
 - **Blocked by:** T10
 - **Estimate:** 50-65k
 - **Skills:** write-skill, workflow-conventions

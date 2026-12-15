@@ -120,7 +120,7 @@ When the human leaves, the orchestrator stops at every question, even ones it co
 
 ### S03 — The kit shows and documents it
 
-- **Review:** round 1 · 1 blocker → [review](review.md#s03--round-1)
+- **Review:** pending
 
 - [ ] **AC08 — Hook warns on mismatch**
   If the userConfig `unattended` and the `state.md` line differ → The system must print, from the SessionStart hook, one warning line naming both values → And print nothing when they match or both are off.
@@ -139,11 +139,11 @@ When the human leaves, the orchestrator stops at every question, even ones it co
 
 | Concept | Tokens |
 |---|---|
-| Tasks | 782-944k |
+| Tasks | 892-1089k |
 | Reviews | 150-170k |
 | Orchestrator and runs | 60-90k |
 | Reserve | 120-150k |
-| Total | 1112-1354k |
+| Total | 1222-1499k |
 
 - **Reviews:** one at the end, with a likely second round, since the plan touches a hook with tests and ~12 skills.
 - **Reserve:** covers a glossary fix (the backlog plan needed 44k).
