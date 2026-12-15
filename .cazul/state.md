@@ -17,11 +17,11 @@
 
 ## In flight
 
-- None.
+- Implement · Claude Code · sonnet · unattended T01 (workflow-conventions rule) · resume: reassign from chat
 
 ## Where I left off
 
-- Backlog plan closed and committed. Unattended mode: research saved in `docs/plans/2026-12-14-unattended-mode/research/unattended-mode.md`; interview rounds 1-2 answered; plan draft `docs/plans/2026-12-14-unattended-mode/plan.md` with T01-T10, estimated 1112-1354k, Ready for approval. Nothing pushed.
+- Backlog plan closed and committed. Unattended mode: research saved in `docs/plans/2026-12-14-unattended-mode/research/unattended-mode.md`; interview rounds 1-2 answered; plan draft `docs/plans/2026-12-14-unattended-mode/plan.md` with T01-T10, estimated 1112-1354k, approved 2026-12-14, implementing. Nothing pushed.
 
 ## Next step
 

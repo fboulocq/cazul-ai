@@ -2,9 +2,9 @@
 
 ## Status
 
-- **Status:** Ready for approval
+- **Status:** In progress
 - **Type · Risk · Mode:** FEATURE · Moderate · One pass
-- **Created · Approved · Closed · Updated:** 2026-12-14 · — · — · 2026-12-14
+- **Created · Approved · Closed · Updated:** 2026-12-14 · 2026-12-14 — chat · — · 2026-12-14
 - **Origin:** direct request
 - **Summary:** —
 
