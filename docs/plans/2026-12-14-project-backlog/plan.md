@@ -1,0 +1,116 @@
+# Project backlog for work left for later
+
+## Status
+
+- **Status:** Approved
+- **Type · Risk · Mode:** FEATURE · Moderate · One pass
+- **Created · Approved · Closed · Updated:** 2026-12-14 · 2026-12-14 — chat · — · 2026-12-14
+- **Origin:** direct request
+- **Summary:** —
+
+## Problem
+
+Work left for later has no home that outlives a plan. It is scattered over the plan's `Out of scope`, the summary's `Left for other work` and `Accepted limits`, declined review Suggestions, accepted deferred risks and chat-only pending items; when the plan closes it leaves the working view, and `state.md` is rewritten, not accumulated. Two baselines say «record what is left for later» without saying where.
+
+**Found while investigating** ([research](../../../.cazul/research/backlog.md)):
+
+- `conventions/plan-conventions/assets/summary.md:58-60`: `Left for other work` is read only by `meta/retrospective`.
+- `flow/review-changes/SKILL.md:99`: a declined polish task has no destination.
+- `conventions/security-baseline/SKILL.md:25`, `conventions/observability-baseline/SKILL.md:16`: «left for later» with no destination.
+- `BL-` has no collisions in the repo.
+
+## Solution
+
+- A `docs/backlog.md` per project, offered once; its rule and template live in `documentation-conventions`.
+- `close-task` writes it, `coordinator` and `scope-change` read it, the baselines and the review name it as the destination, `sync-setup` offers it to existing projects.
+- The kit adopts it for itself, with its first item.
+
+## Decisions
+
+- ✅ Owner skill `documentation-conventions` (rule and template); `close-task` writes, `coordinator` and `scope-change` read — because it already owns the `docs/` templates and one rule lives in one skill — human, 2026-12-14
+- ✅ The file opens with a `Next ID: BL-NN` line; done or dropped items are deleted (history in Git and CHANGELOG) and IDs are never reused — because the counter must survive an empty file — human, 2026-12-14
+- ✅ Asked once with the memory question; a refusal is `no backlog (declined YYYY-MM-DD)` and is not offered again; with no backlog, close-task lists the pending items in the chat — because it follows the Technical Design precedent and nothing is lost — human, 2026-12-14
+- ✅ What enters: out of scope worth doing, declined review Suggestions, accepted deferred risks (the decision stays in the plan, the item links it), baseline controls left for later; never blockers, missing mandatory controls or unconfirmed hypotheses; audit findings linked with the analysis path — because the backlog holds open work, not decisions, and audit IDs restart per analysis — human, 2026-12-14
+- ✅ close-task adds items without asking and lists them in the close report, and deletes the items the plan resolved — because the human already accepted the file, and unattended mode cannot ask — human, 2026-12-14
+- ✅ Content in `Docs language`, labels in English — because it is a document people read (skill `ground-rules`, «Language») — orchestrator, 2026-12-14
+- ✅ One review at the end of the plan — because the stages change text only and a review per stage would cost ~400k against ~160k — orchestrator, 2026-12-14
+
+## Stages
+
+### S01 — Every project can have a backlog
+
+- **Review:** at the end
+
+- [ ] **AC01 — Rule and template**
+  When an agent must record work for later → The system must give, in `documentation-conventions`, the file, the `Next ID` line, the item line format, what enters and what never does → And a template in its `assets/`.
+  Tested in `scripts/check-skills.ps1` and the review of the skill text
+
+- [ ] **AC02 — New project asked once**
+  When the coordinator creates `.cazul/` → The system must ask for the backlog in the same question as the memory → And record `- **Backlog:**` in `project.md`, never asking again.
+  Tested in the coordinator skill text and `tests/sessions/language-*` expected
+
+- [ ] **AC03 — Existing project asked once**
+  If an existing `project.md` has no `Backlog` line → The system must offer it in `sync-setup`, with the file's confirmation, once.
+  Tested in `tests/sessions/sync-setup` (real session, with the human's yes for the quota)
+
+- [ ] [T01 — Backlog rule and template](tasks/T01-backlog-rule-and-template.md)
+- [ ] [T02 — Coordinator asks and reads the backlog](tasks/T02-coordinator-asks-and-reads.md)
+- [ ] [T03 — sync-setup offers the backlog](tasks/T03-sync-setup-offers-backlog.md)
+
+### S02 — Work left for later lands in the backlog
+
+- **Review:** at the end
+
+- [ ] **AC04 — close-task writes it**
+  When a plan closes with work worth doing later → The system must add one item per piece with the next ID, link it from the summary, delete the items the plan resolved → And list them in the close report, or in the chat when the project has no backlog.
+  Tested in the close-task skill text and the summary template
+
+- [ ] **AC05 — Baselines name it**
+  When a baseline control is left for later → The system must record it in the backlog with its risk.
+  Tested in the security-baseline and observability-baseline skill text
+
+- [ ] **AC06 — Review, retrospective and plan name it**
+  When a polish task is declined, a retrospective compares pending work, or a plan writes `Out of scope` → The system must point to the backlog for work worth doing later.
+  Tested in the review-changes, retrospective and plan template text; `test_check_plan.ps1` passes
+
+- [ ] **AC07 — Scope reads it, state never holds it**
+  When a change is scoped → The system must check the backlog for overlapping items → And never copy backlog items into `state.md`.
+  Tested in the scope-change and continuity skill text
+
+- [ ] [T04 — close-task writes the backlog](tasks/T04-close-task-writes-backlog.md)
+- [ ] [T05 — Baselines name the backlog](tasks/T05-baselines-name-backlog.md)
+- [ ] [T06 — Review, retrospective and plan name the backlog](tasks/T06-review-retro-plan-name-backlog.md)
+- [ ] [T07 — scope-change reads, continuity excludes](tasks/T07-scope-change-reads-continuity-excludes.md)
+
+### S03 — The kit uses its own backlog
+
+- **Review:** pending
+
+- [ ] **AC08 — Kit adopts it**
+  When the feature ships → The system must document it in the Technical Design, README and CHANGELOG → And the kit's own `docs/backlog.md` must hold its first item.
+  Tested in `scripts/check-skills.ps1`, `conventions/workflow-conventions/assets/test_check_plan.ps1` and reading the docs
+
+- [ ] [T08 — The kit adopts its backlog](tasks/T08-kit-adopts-backlog.md)
+
+## Size
+
+| Concept | Tokens |
+|---|---|
+| Tasks | 598-766k |
+| Reviews | 150-170k |
+| Orchestrator and runs | 60-90k |
+| Reserve | 120-150k |
+| Total | 928-1176k |
+
+No closed plan in this repo, so no floor from summaries; estimates use the per-kind factors in «Learnings». The reserve covers a second review round over many skills. Optional real sessions (sync-setup and the three language scenarios, ~51k each) are not counted: they need the human's yes for the quota.
+
+## Risks
+
+- **Two homes for the same item:** the plan keeps the exclusion and the decision; the backlog keeps only the open item and links them.
+- **The backlog grows unread:** coordinator and scope-change read it; done items are deleted.
+
+## Out of scope
+
+- A hook that prints the backlog at session start — reading depends on the skills; reconsider if items are missed.
+- Migrating existing summaries' `Left for other work` into backlogs — no migrations (release decision).
+- Unattended mode — its own plan; it will use the backlog for what it leaves for later.

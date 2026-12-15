@@ -3,7 +3,7 @@
 - **Updated:** 2026-12-14
 - **Branch:** `fix/release-leftovers` (local, not pushed; accumulating changes before one PR)
 - **Last commit:** `a51dd33` test(sessions): clearer sync-setup hook case title and expected proposals
-- **Plan:** no plan
+- **Plan:** [project backlog](../docs/plans/2026-12-14-project-backlog/plan.md) (Approved, in progress)
 
 ## Goal
 
@@ -26,8 +26,9 @@
 
 - Scope unattended mode and the backlog (scope-change, plan each). Agreed direction:
   - Unattended: plugin userConfig `unattended` = `off | local | branch`, line in `state.md`, orchestrator advances everything in active plans, records decisions with `🤖` marker in plan `Decisions`; stops at push to main, merge, tag, publish, deploy, new dependencies, shared resources, weakening security, accepting deferred risk.
-  - Backlog: always `docs/backlog.md` if the human accepts it (`- **Backlog:**` line in `project.md`), template in `continuity/assets/`, items `BL-01`, done items deleted (history in Git + CHANGELOG).
+  - Backlog: planned in `docs/plans/2026-12-14-project-backlog/` (owner `documentation-conventions`); approved 2026-12-14, implementing.
+- Later (human, 2026-12-14): record executor run time per task. In the task's `Implemented`, how long the subagent took (harness `duration_ms`, like `subagent_tokens`); per-stage sum, and in `summary.md` the real total of run time only (not wall-clock of the orchestrator, which spans days). For later analysis. Touches plan-conventions (task template, summary), delegate-work step 6, maybe check_plan.ps1. It is `BL-01` in the backlog plan (T08).
 
 ## Blockers and pending decisions
 
-- Which goes first: backlog or unattended mode.
+- None.
