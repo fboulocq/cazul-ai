@@ -87,7 +87,7 @@ When the human leaves, the orchestrator stops at every question, even ones it co
   When unattended is on → The system must check the permission rules, keep-awake and `Needs from human` when the coordinator switches it on → And advance every task of approved plans, deciding or stopping per the rule, without approving a plan.
   Tested in the coordinator skill text
 
-- [ ] [T01 — Unattended rule in workflow-conventions](tasks/T01-unattended-rule.md)
+- [x] [T01 — Unattended rule in workflow-conventions](tasks/T01-unattended-rule.md) · 51k / 76-92k
 - [ ] [T02 — Switch: userConfig and state line](tasks/T02-switch-userconfig-and-state.md)
 - [ ] [T03 — Coordinator runs unattended](tasks/T03-coordinator-runs-unattended.md)
 
