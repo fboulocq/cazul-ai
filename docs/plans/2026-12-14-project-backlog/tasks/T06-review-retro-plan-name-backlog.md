@@ -23,7 +23,10 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `b567807`
+- **Tokens:** 47k
+- **Locations:** 0 outside, 1 wrong (plan template :84 is the heading; the guidance went in the opening comment, :5)
 
 ## Notes
 
