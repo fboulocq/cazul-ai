@@ -1,19 +1,19 @@
 # State
 
 - **Updated:** 2026-12-14
-- **Branch:** `main`
-- **Last commit:** root commit 1.0.0
-- **Plan:** no plan
+- **Branch:** `fix/release-leftovers` (local, not pushed; accumulating changes before one PR)
+- **Last commit:** see `git log -1` (backlog plan closed)
+- **Plan:** [project backlog](../docs/plans/2026-12-14-project-backlog/plan.md) (Closed 2026-12-14, [summary](../docs/plans/2026-12-14-project-backlog/summary.md))
 
 ## Goal
 
-- Version 1.0.0 of the kit prepared for its first public release.
+- Fix minor release leftovers (PATCH, no plan), then design unattended mode and the backlog on the same branch.
 
 ## Progress
 
-- [x] Kit 1.0.0 ready: skills, hooks, validators, docs
-- [x] Version 1.0.0 in `plugin.json` and `CHANGELOG.md`
-- [ ] Publish the repo and the marketplace (in progress)
+- [x] Kit 1.0.0 published: GitHub `fboulocq/cazul-ai`, tag and release `v1.0.0`, marketplace from GitHub; README PR #1 merged
+- [x] Leftovers: design-solution «rápido» wording (`a262502`), README template banner (`46dcabe`), plan checker message for pre-1.0 Spanish plans (`b823787`), README cost note and signs + CONTRIBUTING row (`94d5c76`), sync-setup session scenario (`a1281c2`, `a51dd33`; real run passed, 28.6k tokens)
+- [x] Project backlog plan closed: T01-T09, final review with no blockers, real sync-setup session passed; kit backlog `docs/backlog.md` with BL-01 (run time per task) and BL-02 (real language-* sessions)
 
 ## In flight
 
@@ -21,12 +21,14 @@
 
 ## Where I left off
 
-- 1.0.0 prepared locally; validators and tests pass. Nothing published.
+- Unattended mode plan closed: T01-T12, final review round 2 with no blockers, [summary](../docs/plans/2026-12-14-unattended-mode/summary.md). Nothing pushed.
 
 ## Next step
 
-- Human reviews and decides the publication (push, tag, marketplace).
+- Suggested: `/retrospective plans 1` on the unattended plan.
+- Later: [backlog](../docs/backlog.md) BL-01 and BL-02.
+- Push the branch and open a PR: needs the human's permission.
 
 ## Blockers and pending decisions
 
-- 🔴 Permission to publish (push, tag) → blocks the release
+- None.

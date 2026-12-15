@@ -7,7 +7,7 @@
 <p><strong>Que tu agente trabaje con método: acota con vos, delega, hace revisar y cierra con evidencia.</strong></p>
 
 <p>
-<img src="https://img.shields.io/badge/versi%C3%B3n-1.0.0-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Versión 1.0.0">
+<img src="https://img.shields.io/badge/versi%C3%B3n-1.1.0-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Versión 1.1.0">
 <img src="https://img.shields.io/badge/para-Claude%20Code-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Para Claude Code">
 <img src="https://img.shields.io/badge/licencia-MIT-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Licencia MIT">
 </p>
@@ -28,7 +28,7 @@ El nombre quiere decir «Costa Azul AI»: viene de Costa Azul, un pueblo de la c
 
 Las skills están en inglés. El agente te habla en el idioma de la línea `Language` de `.cazul/project.md` y escribe lo que leen las personas en el repo (planes, reviews, documentación) en el de la línea `Docs language`. Te pregunta el idioma de los documentos, no lo deduce; si falta esa línea, vale `Language`.
 
-> **Estado:** versión 1.0.0, solo para Claude Code.
+> **Estado:** versión 1.1.0, solo para Claude Code.
 
 ## Lo que lo hace distinto
 
@@ -116,6 +116,8 @@ flowchart TD
     CT -->|plan terminado| PU(["Autorizás push o PR"])
 ```
 
+Delegar y hacer revisar con otro agente cuesta más que hacerlo todo en una sola sesión.
+
 Cuánto cuesta cada paso lo decide el riesgo:
 
 | Riesgo | Plan | Review |
@@ -125,6 +127,13 @@ Cuánto cuesta cada paso lo decide el riesgo:
 | Crítico | Sí | Otro agente, con comprobaciones reforzadas |
 
 Todas las skills y el flujo completo, dibujado: [Skills del kit](docs/skills.md).
+
+Señales de que funciona:
+
+- Antes de tocar código, el agente pregunta lo que no está claro.
+- Cada plan dice qué se va a probar y cómo, y cierra con evidencia.
+- En una sesión nueva, «ponete al día» sabe dónde quedaste.
+- Los diffs traen solo lo que pediste, con los archivos donde dice el mapa del proyecto.
 
 ## Qué escribirle al agente
 
@@ -168,7 +177,7 @@ Queda instalado a nivel usuario: en cada sesión, el hook `SessionStart` le indi
 
 ## Configuración
 
-Las opciones del plugin (cuándo corre el review, cómo se escriben los tests, la etapa de diseño, mutation testing, autocompact, tareas en paralelo, barra de avance), el permiso para los tests, qué modelo hace cada rol y qué hacen los hooks: [guía de configuración](docs/guides/configuration.md) (en inglés).
+Las opciones del plugin (cuándo corre el review, cómo se escriben los tests, la etapa de diseño, mutation testing, autocompact, tareas en paralelo, modo desatendido, barra de avance), el permiso para los tests, qué modelo hace cada rol y qué hacen los hooks: [guía de configuración](docs/guides/configuration.md) (en inglés).
 
 ## Desinstalar
 
@@ -196,7 +205,7 @@ Las opciones del plugin (cuándo corre el review, cómo se escriben los tests, l
    | Plugins apagados por repo | `.claude/settings.local.json` | Borrá las entradas `"<plugin>@<marketplace>": false` de `enabledPlugins` que puso el paso «Plugins» de `sync-setup` |
    | Git ignore de la configuración local | `.gitignore` | Borrá la línea `.claude/settings.local.json`, si Claude la agregó: la pueden pedir el hook de inicio (autocompact), el permiso de los tests o el paso «Plugins» de `sync-setup` |
    | Estilo Mentor | `.claude/settings.local.json` | Borrá `outputStyle` si elegiste Mentor, o elegí otro estilo con `/output-style` |
-   | Documentación del proyecto | `docs/plans/YYYY-MM-DD-*/` y, si se usaron, `docs/audits/`, `docs/technical-design/`, `docs/glossary.md`, `docs/dependencies.md` | Son la documentación de tu proyecto, escrita con vos: conservala o borrala |
+   | Documentación del proyecto | `docs/plans/YYYY-MM-DD-*/` y, si se usaron, `docs/audits/`, `docs/technical-design/`, `docs/glossary.md`, `docs/dependencies.md`, `docs/backlog.md` | Son la documentación de tu proyecto, escrita con vos: conservala o borrala |
 
 ## Si algo sale mal
 

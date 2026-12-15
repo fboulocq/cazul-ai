@@ -7,7 +7,7 @@
 <p><strong>Give your agent a method: it scopes with you, delegates, gets the work reviewed and closes with evidence.</strong></p>
 
 <p>
-<img src="https://img.shields.io/badge/version-1.0.0-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Version 1.0.0">
+<img src="https://img.shields.io/badge/version-1.1.0-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Version 1.1.0">
 <img src="https://img.shields.io/badge/for-Claude%20Code-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="For Claude Code">
 <img src="https://img.shields.io/badge/license-MIT-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="License MIT">
 </p>
@@ -28,7 +28,7 @@ The name stands for «Costa Azul AI»: it is named after Costa Azul, a coastal t
 
 The skills are in English. The agent talks to you in the language of the `Language` line of `.cazul/project.md` and writes what people read in the repo (plans, reviews, docs) in the language of the `Docs language` line. It asks you for the docs language instead of guessing it; without that line, `Language` applies.
 
-> **Status:** version 1.0.0, Claude Code only.
+> **Status:** version 1.1.0, Claude Code only.
 
 ## Highlights
 
@@ -116,6 +116,8 @@ flowchart TD
     CT -->|plan done| PU(["You allow push or PR"])
 ```
 
+Delegating and reviewing with another agent costs more than doing everything in one session.
+
 What each step costs depends on the risk:
 
 | Risk | Plan | Review |
@@ -125,6 +127,13 @@ What each step costs depends on the risk:
 | Critical | Yes | Another agent, with reinforced checks |
 
 Every skill and the whole flow, drawn: [Kit skills](docs/skills.md).
+
+Signs it is working:
+
+- Before touching code, the agent asks what is unclear.
+- Each plan says what will be tested and how, and closes with evidence.
+- In a new session, «catch up» knows where you left off.
+- Diffs carry only what was asked, with files where the project map says.
 
 ## What to tell the agent
 
@@ -168,7 +177,7 @@ It is installed at user scope: in every session, the `SessionStart` hook points 
 
 ## Configuration
 
-Plugin options (when the review runs, how tests are written, design stage, mutation testing, autocompact, parallel tasks, progress band), the test permission, which model does each role and what the hooks do: [configuration guide](docs/guides/configuration.md).
+Plugin options (when the review runs, how tests are written, design stage, mutation testing, autocompact, parallel tasks, unattended mode, progress band), the test permission, which model does each role and what the hooks do: [configuration guide](docs/guides/configuration.md).
 
 ## Uninstall
 
@@ -196,7 +205,7 @@ Plugin options (when the review runs, how tests are written, design stage, mutat
    | Plugins turned off per repo | `.claude/settings.local.json` | Delete the `"<plugin>@<marketplace>": false` entries under `enabledPlugins` that the `sync-setup` «Plugins» step set |
    | Git ignore for the local settings | `.gitignore` | Delete the `.claude/settings.local.json` line, if Claude added it: the start hook (autocompact), the test permission or the `sync-setup` «Plugins» step can ask for it |
    | Mentor style | `.claude/settings.local.json` | Delete `outputStyle` if you picked Mentor, or pick another style with `/output-style` |
-   | Project documentation | `docs/plans/YYYY-MM-DD-*/` and, when used, `docs/audits/`, `docs/technical-design/`, `docs/glossary.md`, `docs/dependencies.md` | They are your project's documentation, written with you: keep them or delete them |
+   | Project documentation | `docs/plans/YYYY-MM-DD-*/` and, when used, `docs/audits/`, `docs/technical-design/`, `docs/glossary.md`, `docs/dependencies.md`, `docs/backlog.md` | They are your project's documentation, written with you: keep them or delete them |
 
 ## Troubleshooting
 

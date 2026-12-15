@@ -42,7 +42,7 @@ Only with `parallel_implementers` above 1 (skill `delegate-work`, step 4): the o
 
 ## Publishing
 
-- Push, PR, merge, rebase and tags, only with the human's permission, every time. Exception: the local merges of step 3 in [parallel tasks](assets/parallel-tasks.md), which `parallel_implementers` above 1 authorizes; they are never pushed.
+- Push, PR, merge, rebase and tags, only with the human's permission, every time. Exception: the local merges of step 3 in [parallel tasks](assets/parallel-tasks.md), which `parallel_implementers` above 1 authorizes; they are never pushed. Exception: with unattended mode on as `branch` (both switches `branch`; skill `workflow-conventions`, «Unattended mode»), push the plan's branch and open its PR without asking; never push to `main`, merge or tag.
 - PR: a short description of what changes and how it was tested.
 
 ## Attribution

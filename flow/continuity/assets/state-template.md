@@ -4,6 +4,7 @@
 - **Branch:** `feature/export-orders`
 - **Last commit:** `a1b2c3d`
 - **Plan:** `docs/plans/2026-10-28-export-orders/plan.md` (path only, or "no plan"; the branch has its own line)
+- **Unattended:** off <!-- Only the human's value, kept as is: `off`, `local` or `branch`. Omit the whole line when the human has not set it; agents never add or edit it. -->
 
 ## Goal
 
@@ -32,6 +33,6 @@
 
 ## Blockers and pending decisions
 
-<!-- Read by the SessionStart hook, which cuts the section at ~700 characters: one short line per item, no history. With a plan, pending decisions are in its Decisions section (⏳); here only blockers and the stage field `Needs from human` of the stages left, `🔴 <what> → blocks S<NN>`. Delete the line when the human gives it. -->
+<!-- Read by the SessionStart hook, which cuts the section at ~700 characters: one short line per item, no history. With a plan, pending decisions are in its Decisions section (⏳); here only blockers and the stage field `Needs from human` of the stages left, `🔴 <what> → blocks S<NN>`. Delete the line when the human gives it. Backlog items never go here; link `docs/backlog.md` only if relevant. -->
 - Waiting for access to the staging database (requested from infrastructure).
 - 🔴 Production domain for the download links → blocks S03

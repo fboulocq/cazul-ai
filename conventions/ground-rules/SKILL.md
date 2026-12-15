@@ -39,4 +39,5 @@ Output tokens cost; say everything once, with no filler. Drop nothing the reader
 - **Git:** branches, commits, push, PR, merge, rebase, tags and rewriting reviewed commits are in skill `git-conventions`.
 - **Publishing:** deploy and publish only with the human's permission.
 - **Effects:** before running tests, jobs or the app with side effects, confirm the targets (database, queues, APIs) and do not use shared resources without permission (skill `verify-running-app`, step 4).
+- **Unattended:** with the human away, what you may decide and when you stop is in skill `workflow-conventions`, «Unattended mode».
 - **Secrets:** in your own work, never write one into a repo file, `.cazul/`, a log, a test or a report. How the app protects its secrets is `security-baseline`.

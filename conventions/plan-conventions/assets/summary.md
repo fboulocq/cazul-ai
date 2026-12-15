@@ -57,7 +57,7 @@ New or changed entities, fields, contracts and terms, each linking to where it n
 
 ## Left for other work
 
-- <idea or pending item that came up and does not fit in this plan>
+- [BL-NN](../../backlog.md) <idea or pending item that came up and does not fit in this plan>; with no backlog, the item itself
 
 ## How it went
 

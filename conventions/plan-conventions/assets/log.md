@@ -1,6 +1,7 @@
 <!--
 Rules (delete this comment on delivery):
 - This is the log: surprises, decisions with options, measurements and red runs of a bug. Reviews do not go here: they go to review.md (template review.md).
+- A provisional `⏳` change made in unattended mode (plan template) also goes here, with its options, when it does not fit in one line of the plan.
 - It is created only when something does not fit in one line of the plan.
 - File: log.md, in the plan folder.
 - Newest first: each entry is added on top, below **Plan:**. Entries are not rewritten.

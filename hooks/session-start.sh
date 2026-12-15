@@ -66,6 +66,22 @@ warn_if_large() {
 warn_if_large "$project_dir/.cazul/state.md" "$state_max_bytes" 'rewrite it with its template (skill `continuity`, «Size»).'
 warn_if_large "$project_dir/.cazul/project.md" "$project_max_bytes" 'trim it (skill `coordinator`, «Maintaining `project.md`»).'
 
+# Unattended mode is on only when the plugin option and the `state.md` line agree. The option is per install, so
+# warn only in a repo whose `state.md` has the line and its value differs; an empty value counts as `off`.
+unattended_option="${CLAUDE_PLUGIN_OPTION_UNATTENDED:-off}"
+unattended_line=""
+if [ -f "$project_dir/.cazul/state.md" ]; then
+  unattended_line="$(tr -d '\r' < "$project_dir/.cazul/state.md" |
+    sed -n 's/^- \*\*Unattended:\*\*[[:space:]]*\([^[:space:]]*\).*/<\1>/p' |
+    head -n 1)"
+fi
+unattended_state="${unattended_line#<}"
+unattended_state="${unattended_state%>}"
+unattended_state="${unattended_state:-off}"
+if [ -n "$unattended_line" ] && [ "$unattended_option" != "$unattended_state" ]; then
+  echo "cazul-ai: unattended mode differs: the plugin option is \`$unattended_option\` and the \`Unattended\` line of \`.cazul/state.md\` is \`$unattended_state\`. The mode is on only when both are on and equal; only the human sets the \`state.md\` line, so do not edit it."
+fi
+
 # After a compaction or a resume, the session lost the thread: print the key sections of `state.md` (capped)
 # and ask to read it. The input has no `agent_id`, so the text is the same for the main session and for a
 # subagent; the last line is for a delegated executor, which rereads its task file.

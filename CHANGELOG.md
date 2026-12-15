@@ -8,14 +8,25 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 
 - Checks on every pull request and push to `main` (GitHub Actions job `checks`): kit validator, plan checker, hook and run-session tests, plugin validation and the progress band tests.
 - `CODEOWNERS`: every change asks for the maintainer's review.
+- Project backlog (`docs/backlog.md`): work left for later (out of scope, declined suggestions, accepted risks) is kept in one file with stable IDs instead of getting lost in closed plans; the kit asks once whether to create it, `close-task` adds and clears its items, and `scope-change` reads it.
+- Unattended mode: the agent advances approved plans while you are away, never approving a plan itself. Two switches must agree: the plugin option `unattended` (`off`, `local`, `branch`; default `off`) and an `Unattended:` line in `.cazul/state.md` that only you set. It records adjustments inside the plan and provisional changes (a criterion, a scope piece) for you to confirm, and stops that step at model, data, contract or security changes, new dependencies, `main`, merge, tag, publish and deploy (full list in `workflow-conventions`, «Unattended mode»), while independent tasks go on. With `branch` it may also push the plan branch and open its PR, never `main`. Before you leave, `coordinator` checks permissions, keep-awake and the pending decisions, and at session start the hook warns if the option and the `state.md` line differ.
 
 ### Changed
 
 - Shorter README, in English and Spanish, with five highlights and a diagram of how a session flows; options, agent roles, hooks and troubleshooting moved to guides in `docs/guides/`.
+- README, in English and Spanish: a note that delegating and reviewing costs more than a single session, and a list of signs the kit is working.
+
+### Fixed
+
+- `design-solution`: skipping the design for one change no longer depends on the Spanish word «rápido»; any request to skip it works.
+- `documentation-conventions`: the README template uses a placeholder for the banner path instead of a file the kit no longer ships.
+- Plan checker: a plan in the pre-1.0 Spanish format gets a message saying the format is not supported and to rewrite it with the template, instead of only the generic first-section error.
 
 ## [1.0.0] - 2026-12-14
 

@@ -317,7 +317,7 @@ Un cambio sintético para comprobar el checker.
 - [ ] **E01 — Única**
   - **Cubre:** CA01
 '@
-    Check-Case 'spanish-fields' 1 'first section' { param($c) $oldSpanish -replace "`r`n", "`n" } -Absent 'old Spanish|sync-setup'
+    Check-Case 'spanish-fields' 1 'pre-1.0 Spanish format' { param($c) $oldSpanish -replace "`r`n", "`n" } -Absent 'sync-setup|migrat'
 
     # Location
     Check-Case 'wrong-file-name' 1 'plan.md' -File 'plan2.md'

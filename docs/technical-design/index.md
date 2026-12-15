@@ -48,6 +48,7 @@ The kit has no database: its artifacts are Markdown and JSON files, so there is 
 | `<plan>/research/<topic>.md` | Each researcher's report, with its template | The orchestrator, as soon as the delivery arrives |
 | `<plan>/<area>-analysis.md` | The analysis of an area the plan asks for | The orchestrator, with the analysis template of `documentation-conventions` |
 | `<plan>/prototype/` | Static, throwaway prototype of the proposal, without touching the app's code | The implementer, on assignment; the human approves it |
+| `docs/backlog.md` | Work left for later, one line per item with a stable `BL-NN` ID and a `Next ID` counter | `close-task` adds the pending items and deletes the resolved ones; `coordinator` offers the file once and records the answer in `project.md`; `scope-change` reads it |
 | `<plan>/summary.md` | What was done, what was decided and what it taught | `close-task`, when closing the whole plan, reading the task files |
 
 These paths are where the kit writes in each project that uses it; `<plan>` is the plan folder, `<date>-<topic>` inside the project's plans folder (skill `plan-conventions`). Templates and fields: skill [plan-conventions](../../conventions/plan-conventions/SKILL.md) (plan, task, review, log, summary), [continuity](../../flow/continuity/SKILL.md) (`state.md`) and [coordinator](../../flow/coordinator/SKILL.md) (`project.md`).

@@ -31,7 +31,7 @@ description: Verify in the running app the criteria that tests do not prove, and
    | Use a VPN or a shared service | Permission for that destination and that operation |
    | Production | No. Stop and warn |
 
-   If a permission already in force covers the same effects, reuse it and say which; ask only for what changed.
+   If a permission already in force covers the same effects, reuse it and say which; ask only for what changed. In unattended mode, a run that touches the human's configuration or shared resources stops (skill `workflow-conventions`, «Unattended mode»).
 5. **Run** the minimum, with synthetic data and a correlation ID. Follow each stage up to the effect the criterion asks for (accepted → persisted → published → consumed); do not infer one from another.
 6. **Save the run while it happens**, not at the end. It goes in the plan folder or, with no plan, in `docs/verifications/YYYY-MM-DD-<description>/` (ask before creating it):
    - `run.md` with the [template](assets/run-template.md): environment, SHA, configuration, data (volume and how it was generated), commands, times, results and what was not tested. One section per session.

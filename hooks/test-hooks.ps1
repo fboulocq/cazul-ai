@@ -39,17 +39,22 @@ $testRoot = Join-Path ([IO.Path]::GetTempPath()) "hooks-test-$([guid]::NewGuid()
 New-Item -ItemType Directory -Path $testRoot | Out-Null
 
 function New-Project {
-    param([string] $Name, $ProjectMarkdown)
+    param([string] $Name, $ProjectMarkdown, $StateMarkdown)
     $dir = Join-Path $testRoot $Name
     New-Item -ItemType Directory -Path $dir | Out-Null
-    if ($null -ne $ProjectMarkdown) {
+    if ($null -ne $ProjectMarkdown -or $null -ne $StateMarkdown) {
         New-Item -ItemType Directory -Path (Join-Path $dir '.cazul') | Out-Null
+    }
+    if ($null -ne $ProjectMarkdown) {
         [IO.File]::WriteAllText((Join-Path $dir '.cazul/project.md'), $ProjectMarkdown)
+    }
+    if ($null -ne $StateMarkdown) {
+        [IO.File]::WriteAllText((Join-Path $dir '.cazul/state.md'), $StateMarkdown)
     }
     return $dir
 }
 
-$autocompactVariables = 'CLAUDE_PLUGIN_OPTION_AUTOCOMPACT', 'CLAUDE_PLUGIN_OPTION_AUTOCOMPACT_FILE', 'CLAUDE_CODE_AUTO_COMPACT_WINDOW', 'DISABLE_AUTO_COMPACT'
+$autocompactVariables = 'CLAUDE_PLUGIN_OPTION_AUTOCOMPACT', 'CLAUDE_PLUGIN_OPTION_AUTOCOMPACT_FILE', 'CLAUDE_CODE_AUTO_COMPACT_WINDOW', 'DISABLE_AUTO_COMPACT', 'CLAUDE_PLUGIN_OPTION_UNATTENDED'
 
 # Each call starts without autocompact variables and sets only those in -Environment.
 function Invoke-Hook {
@@ -304,6 +309,31 @@ try {
 
     $lines = Invoke-Hook $sessionStart (Get-CompactionInput $sizeState 'compact') $noAutocompact
     Assert-Equal "$coordinatorLine`n$noLanguageLine`n$(Get-StateSizeLine 7000)`n$stateIntro`n$executorLine" ($lines -join "`n") 'in compact the size line goes before the state.md sections'
+
+    # Unattended: one warning when the state.md line exists and differs from the plugin option; nothing when they match or the line (or file) is missing.
+    function Get-UnattendedLine {
+        param([string] $Option, [string] $StateLine)
+        return "cazul-ai: unattended mode differs: the plugin option is ``$Option`` and the ``Unattended`` line of ``.cazul/state.md`` is ``$StateLine``. The mode is on only when both are on and equal; only the human sets the ``state.md`` line, so do not edit it."
+    }
+    $unattendedScenarios = @(
+        @{ Name = 'match';           State = "- **Unattended:** local`n"; Option = 'local'; Expected = "$coordinatorLine`n$noLanguageLine" }
+        @{ Name = 'match with CRLF'; State = "- **Unattended:** local`r`n"; Option = 'local'; Expected = "$coordinatorLine`n$noLanguageLine" }
+        @{ Name = 'both off';        State = "- **Unattended:** off`n"; Option = $null; Expected = "$coordinatorLine`n$noLanguageLine" }
+        @{ Name = 'no state.md';     State = $null; Option = $null; Expected = "$coordinatorLine`n$noLanguageLine" }
+        @{ Name = 'mismatch';        State = "- **Unattended:** off`n"; Option = 'local'; Expected = "$coordinatorLine`n$noLanguageLine`n$(Get-UnattendedLine 'local' 'off')" }
+        @{ Name = 'mismatch with CRLF'; State = "- **Unattended:** branch`r`n"; Option = 'local'; Expected = "$coordinatorLine`n$noLanguageLine`n$(Get-UnattendedLine 'local' 'branch')" }
+        @{ Name = 'missing line';    State = "# State`n`n- **Updated:** 2026-12-14`n"; Option = 'branch'; Expected = "$coordinatorLine`n$noLanguageLine" }
+        @{ Name = 'no state.md, option on'; State = $null; Option = 'branch'; Expected = "$coordinatorLine`n$noLanguageLine" }
+        @{ Name = 'empty value, option on'; State = "- **Unattended:**`n"; Option = 'branch'; Expected = "$coordinatorLine`n$noLanguageLine`n$(Get-UnattendedLine 'branch' 'off')" }
+        @{ Name = 'line on, option unset'; State = "- **Unattended:** branch`n"; Option = $null; Expected = "$coordinatorLine`n$noLanguageLine`n$(Get-UnattendedLine 'off' 'branch')" }
+    )
+    foreach ($scenario in $unattendedScenarios) {
+        $project = New-Project -Name "unattended $($scenario.Name)" -ProjectMarkdown $null -StateMarkdown $scenario.State
+        $environment = $noAutocompact.Clone()
+        if ($null -ne $scenario.Option) { $environment['CLAUDE_PLUGIN_OPTION_UNATTENDED'] = $scenario.Option }
+        $lines = Invoke-Hook $sessionStart (Get-SessionStartInput $project) $environment
+        Assert-Equal $scenario.Expected ($lines -join "`n") "unattended $($scenario.Name)"
+    }
 
     $escapedDir = $withoutMemory -replace '\\', '\\'
     $spacedJson = '{"hook_event_name": "SessionStart", "cwd" : "' + $escapedDir + '"}'
