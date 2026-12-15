@@ -14,7 +14,7 @@ From the kit's own plan for the project backlog (`plan.md`, AC03). It is a quote
 
 > - [x] **AC03 — Existing project asked once**
 >   If an existing `project.md` has no `Backlog` line → The system must offer it in `sync-setup`, with the file's confirmation, once.
->   Tested in `tests/sessions/sync-setup` (real session, with the human's yes for the quota) · Evidence: run.md · commit `34976f2`
+>   Tested in `tests/sessions/sync-setup` (real session, with the human's yes for the quota) · Evidence: [run.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-project-backlog/run.md#session-2026-12-14) · commit `34976f2`
 
 The run it points to (`run.md`):
 
@@ -57,7 +57,7 @@ And what «continue» reads, a real `.cazul/state.md` at [v1.1.0](https://github
 > - **Cost.** Tasks: 647k tokens actual against 892-1,089k estimated ([summary.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-unattended-mode/summary.md)).
 > - **What the figures exclude:** the orchestrator's own tokens.
 > - **What was not done:** no real unattended run was made.
-> - **Reading it:** the method costs more than one session and buys auditability, not speed. A delegated task that adds a few sentences to one to three skills cost 47-59k.
+> - **Reading it:** the method costs more than one session and buys auditability, not speed. Each delegated task that points skills to a rule cost 44-55k.
 
 ## How it works
 
@@ -102,7 +102,7 @@ In the repo, versioned (your choice; this kit versions all of it)
 └── docs/audits/, technical-design/, glossary.md, dependencies.md, backlog.md   (when used)
 
 In the repo, local (not committed)
-├── .git/info/exclude               a line for .cazul/ (memory outside Git)
+├── .git/info/exclude               one line: .cazul/, or agent-routing.json if memory is versioned
 ├── .claude/settings.local.json     autocompact keys, accepted permission rules,
 │                                   plugins turned off per repo, outputStyle if you pick Mentor
 └── .gitignore                      the settings.local.json line, if Claude added it

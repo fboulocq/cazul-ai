@@ -14,7 +14,7 @@ Del plan propio del kit para el backlog del proyecto (`plan.md`, AC03). Es una c
 
 > - [x] **AC03 — Existing project asked once**
 >   If an existing `project.md` has no `Backlog` line → The system must offer it in `sync-setup`, with the file's confirmation, once.
->   Tested in `tests/sessions/sync-setup` (real session, with the human's yes for the quota) · Evidence: run.md · commit `34976f2`
+>   Tested in `tests/sessions/sync-setup` (real session, with the human's yes for the quota) · Evidence: [run.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-project-backlog/run.md#session-2026-12-14) · commit `34976f2`
 
 La corrida a la que apunta (`run.md`):
 
@@ -57,7 +57,7 @@ Y lo que lee «seguí», un `.cazul/state.md` real en [v1.1.0](https://github.co
 > - **Costo.** Tareas: 647k tokens reales contra 892-1.089k estimados ([summary.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-unattended-mode/summary.md)).
 > - **Qué excluyen las cifras:** los tokens del propio orquestador.
 > - **Qué no se hizo:** no se hizo ninguna corrida desatendida real.
-> - **Cómo leerlo:** el método cuesta más que una sola sesión y compra auditabilidad, no velocidad. Una tarea delegada que agrega unas pocas frases a una o tres skills costó 47-59k.
+> - **Cómo leerlo:** el método cuesta más que una sola sesión y compra auditabilidad, no velocidad. Cada tarea delegada que apunta skills a una regla costó 44-55k.
 
 ## Cómo funciona
 
@@ -102,7 +102,7 @@ En el repo, versionado (a tu elección; este kit versiona todo)
 └── docs/audits/, technical-design/, glossary.md, dependencies.md, backlog.md   (si se usan)
 
 En el repo, local (sin commitear)
-├── .git/info/exclude               una línea para .cazul/ (memoria fuera de Git)
+├── .git/info/exclude               una línea: .cazul/, o agent-routing.json si la memoria está versionada
 ├── .claude/settings.local.json     claves del autocompact, reglas de permisos aceptadas,
 │                                   plugins apagados por repo, outputStyle si elegís Mentor
 └── .gitignore                      la línea de settings.local.json, si Claude la agregó
