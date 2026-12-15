@@ -96,7 +96,7 @@ A review answers a single question: **is there anything, provable with facts, th
 - Each open finding ends as `Resolved`, `Persists` or `Not verifiable`, with evidence. IDs do not change.
 - From round 2, a new finding enters only if it is a blocker and the correction caused it. Anything else is noted for other work.
 - With no blockers, it ends. A review with no findings is a valid result.
-- **Suggestions** do not get a correction round per task. Collect them and propose one polish task at the end of the stage (or of the plan, with `final`), resolved together by a new implementer (skill `implement-task`). It is an ordinary task, added to that stage (to the last one, if it is the plan's); with no criterion to serve, in the new plan format its `Plan` line ends in `polish` instead of `ACNN`. The human may ask for something else.
+- **Suggestions** do not get a correction round per task. Collect them and propose one polish task at the end of the stage (or of the plan, with `final`), resolved together by a new implementer (skill `implement-task`). It is an ordinary task, added to that stage (to the last one, if it is the plan's); with no criterion to serve, in the new plan format its `Plan` line ends in `polish` instead of `ACNN`. The human may ask for something else. If they decline it, the Suggestions stay in `review.md` and `close-task` records them in the backlog (skill `documentation-conventions`, «Backlog»).
 - Round 3 with blockers: ask for a human decision (skill `interview-decisions`); do not continue.
 
 ## Tools
