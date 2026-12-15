@@ -32,6 +32,7 @@ Skills are read by agents and also by the humans who maintain them: they must be
   - Change types, risk and statuses: skill `workflow-conventions`.
   - Adversarial review: IDs `A01`, confidence and severity `high` / `medium` / `low`, states `probable` / `discarded` / `confirmed`: skill `workflow-conventions`.
   - Audit findings (evidence state, priority, IDs `LOG-01`) and the analysis template: skill `documentation-conventions`.
+  - Backlog items `BL-01` (`docs/backlog.md`): skill `documentation-conventions`.
   - Roles: orchestrator / implementer / reviewer / researcher; in `agent-routing.json`, `Implement`, `Review` and `Research` (skill `delegate-work`).
   - Runs in the app: `run.md` (skill `verify-running-app`).
   - Performance measurements, IDs `BM-01` and states `Measured` / `Partial` / `Not comparable` / `Blocked`: skill `benchmark-performance`.

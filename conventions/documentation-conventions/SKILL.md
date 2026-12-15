@@ -25,6 +25,7 @@ Every document has a reader and a purpose. A topic lives in one document; the ot
    | Fix an interface (HTTP, messages, files) before the code | Contract | [HTTP template](assets/contract-http.md), [message template](assets/contract-message.md) and section [Data model and contracts](#data-model-and-contracts) |
    | Fix a sensitive calculation or rule (formula, rounding, examples) | Rules | [Template](assets/rules.md), [example](assets/rules-example.md) and section [Rules and calculations](#rules-and-calculations) |
    | Know what the project uses from outside and why | Dependency register (`docs/dependencies.md`) | Skill `dependency-conventions` |
+   | Keep work left for later across plans | Backlog (`docs/backlog.md`) | [Template](assets/backlog.md) and section [Backlog](#backlog) |
    | Track work with scope and acceptance | Plan | Skill `plan-conventions` |
    | Tell consumers about changes | `CHANGELOG.md` | Skill `changelog-conventions` |
 
@@ -120,6 +121,24 @@ It explains the solution and its reasoning, not the classes. It is always offere
 - **Link, do not copy:** what the repo already documents ([architecture](#architecture), data model) and the OpenAPI/AsyncAPI contracts. It also carries no user stories, test cases or code.
 - Copy only what is inside the outer fence of the [template](assets/technical-design.md).
 - Mark its status (proposed, approved, implemented) and update it in place.
+
+## Backlog
+
+The work worth doing that no plan carries, in one file that outlives the plans. It holds open work, not decisions.
+
+- **Offer:** once, in the same question as the project memory (skill `coordinator`); never created without the human's yes. A refusal is noted with the date in `.cazul/project.md` as `no backlog (declined YYYY-MM-DD)` and not offered again.
+- **File:** `docs/backlog.md` ([template](assets/backlog.md)). Content in `Docs language`, labels in English (skill `ground-rules`, «Language»).
+- **Counter:** the file opens with `Next ID: BL-NN`. IDs are never reused; the counter survives an empty file.
+- **Item:** one line, `- BL-01 — <what> — <why it was left / risk> — origin: <link> — YYYY-MM-DD`. The link points to the plan, review, decision or analysis it came from.
+- **Enters:**
+  - Out of scope but worth doing.
+  - Review Suggestions the human declined.
+  - Accepted deferred risks: the decision stays in the plan and the item links it.
+  - Baseline controls left for later (skills `security-baseline`, `observability-baseline`).
+  - Audit findings worth doing, linked with the analysis path: their IDs restart per analysis.
+- **Never enters:** blockers, missing mandatory controls, unconfirmed hypotheses (`Hypothesis` or `Unverified` findings).
+- **Done or dropped:** the item is deleted; Git and `CHANGELOG.md` keep the history.
+- **Who writes:** `close-task`, which adds items without asking, lists them in the close report and deletes those the plan resolved. **Who reads:** `coordinator` and `scope-change`. Their steps live in those skills.
 
 ## Architecture
 
