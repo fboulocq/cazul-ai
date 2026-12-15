@@ -21,8 +21,11 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** `8bf36ea`
+- **Tokens:** 53k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- Orchestrator adjustments: «Suggestions it does not take» → «Suggestions left out of it».
