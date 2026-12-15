@@ -30,15 +30,16 @@ Without a plan there is nothing to close: a low-risk change ends with the delive
 
    Note `Reused: <test> on <sha>` or `Not reusable: <x> changed`. The project's mandatory gates (CI, full suite) are not skipped.
 3. **Documentation.** If the change affects the README or project guides, update them; if there is a `docs/technical-design/` and it touches a process or an entity, check that it is up to date and, if not, update it (skill `documentation-conventions`). If it is visible to consumers, add the entry under `Unreleased` (skill `changelog-conventions`). Closing is not publishing a version.
-4. **Summary**, only when closing the whole plan. Read `plan.md` (criteria, decisions, stages and index lines), `review.md`, `log.md`, `interview.md` and `run.md` in full, plus what was decided in the chat, and write `summary.md` with its template (skill `plan-conventions`): what was done, decisions and discards with their why, what was approved and then changed, what changed in the model (the stage deliveries added up, with links), surprises, limits and what remains. If the plan has task files (`tasks/`), build the task part from them, not from the plan: read each file's `Implemented` fields, `Notes` and `Lesson:` lines, and in «How it went» compare its `Estimate` with its `Tokens` and its `Locations` and conclude what is worth adjusting, as the template says.
+4. **Summary**, only when closing the whole plan. Read `plan.md` (criteria, decisions, stages and index lines), `review.md`, `log.md`, `interview.md` and `run.md` in full, plus what was decided in the chat, and write `summary.md` with its template (skill `plan-conventions`): what was done, decisions and discards with their why, what was approved and then changed, what changed in the model (the stage deliveries added up, with links), surprises, limits and what remains. For what remains, add the backlog items first (skill `documentation-conventions`, «Backlog»: what enters, format, `Next ID`), without asking, and link them in «Left for other work» instead of copying them. If `project.md` has `no backlog`, copy nothing: keep the pending items for the report. If the plan has task files (`tasks/`), build the task part from them, not from the plan: read each file's `Implemented` fields, `Notes` and `Lesson:` lines, and in «How it went» compare its `Estimate` with its `Tokens` and its `Locations` and conclude what is worth adjusting, as the template says.
    After checking the summary, suggest the human run `/retrospective plans 1`; the human invokes `retrospective`, you only suggest it.
 5. **Update the plan.**
    - Stage: `[x]`. If others remain, the plan stays open; note the next one.
    - Whole plan: `Status: Closed`, `Closed` and `Updated` with the real date, and `Summary` linking `summary.md`.
+   - Backlog: delete the items the plan resolved (skill `documentation-conventions`, «Backlog»).
    - Run the plan checker (skill `workflow-conventions`).
 6. **Local commit** of the plan, the summary and the documentation, per skill `git-conventions`.
 7. **Continuity:** mark `state.md` as closed (skill `continuity`).
-8. **Notify** the human: result, link to the summary, what changed in the model, SHA, evidence run or reused, and what is missing to publish (push, PR, release), which needs separate permission.
+8. **Notify** the human: result, link to the summary, what changed in the model, backlog items added and deleted (with no backlog, the pending items listed in the chat), SHA, evidence run or reused, and what is missing to publish (push, PR, release), which needs separate permission.
 
 ## Constraints
 
