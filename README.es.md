@@ -7,7 +7,7 @@
 <p><strong>Que tu agente trabaje con método: acota con vos, delega, hace revisar y cierra con evidencia.</strong></p>
 
 <p>
-<img src="https://img.shields.io/badge/versi%C3%B3n-1.0.0-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Versión 1.0.0">
+<img src="https://img.shields.io/badge/versi%C3%B3n-1.1.0-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Versión 1.1.0">
 <img src="https://img.shields.io/badge/para-Claude%20Code-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Para Claude Code">
 <img src="https://img.shields.io/badge/licencia-MIT-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Licencia MIT">
 </p>
@@ -28,7 +28,7 @@ El nombre quiere decir «Costa Azul AI»: viene de Costa Azul, un pueblo de la c
 
 Las skills están en inglés. El agente te habla en el idioma de la línea `Language` de `.cazul/project.md` y escribe lo que leen las personas en el repo (planes, reviews, documentación) en el de la línea `Docs language`. Te pregunta el idioma de los documentos, no lo deduce; si falta esa línea, vale `Language`.
 
-> **Estado:** versión 1.0.0, solo para Claude Code.
+> **Estado:** versión 1.1.0, solo para Claude Code.
 
 ## Lo que lo hace distinto
 

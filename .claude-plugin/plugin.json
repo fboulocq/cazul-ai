@@ -1,6 +1,6 @@
 {
   "name": "cazul-ai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Skills kit for software development: workflow (scope, implement, review, verify, close), conventions and audits.",
   "author": {
     "name": "fboulocq",

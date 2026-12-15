@@ -8,6 +8,8 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 
 - Checks on every pull request and push to `main` (GitHub Actions job `checks`): kit validator, plan checker, hook and run-session tests, plugin validation and the progress band tests.

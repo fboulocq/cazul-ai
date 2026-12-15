@@ -7,7 +7,7 @@
 <p><strong>Give your agent a method: it scopes with you, delegates, gets the work reviewed and closes with evidence.</strong></p>
 
 <p>
-<img src="https://img.shields.io/badge/version-1.0.0-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Version 1.0.0">
+<img src="https://img.shields.io/badge/version-1.1.0-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Version 1.1.0">
 <img src="https://img.shields.io/badge/for-Claude%20Code-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="For Claude Code">
 <img src="https://img.shields.io/badge/license-MIT-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="License MIT">
 </p>
@@ -28,7 +28,7 @@ The name stands for «Costa Azul AI»: it is named after Costa Azul, a coastal t
 
 The skills are in English. The agent talks to you in the language of the `Language` line of `.cazul/project.md` and writes what people read in the repo (plans, reviews, docs) in the language of the `Docs language` line. It asks you for the docs language instead of guessing it; without that line, `Language` applies.
 
-> **Status:** version 1.0.0, Claude Code only.
+> **Status:** version 1.1.0, Claude Code only.
 
 ## Highlights
 
