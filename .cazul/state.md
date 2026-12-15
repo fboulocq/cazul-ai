@@ -16,7 +16,7 @@
 
 ## In flight
 
-- None.
+- Implement · Claude Code · sonnet · T09 polish F01-F03 · resume: reassign from chat
 
 ## Where I left off
 

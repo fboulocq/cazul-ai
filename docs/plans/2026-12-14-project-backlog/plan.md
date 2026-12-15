@@ -84,23 +84,24 @@ Work left for later has no home that outlives a plan. It is scattered over the p
 
 ### S03 — The kit uses its own backlog
 
-- **Review:** round 1 · no blockers → [review](review.md#s03--round-1)
+- **Review:** pending
 
 - [ ] **AC08 — Kit adopts it**
   When the feature ships → The system must document it in the Technical Design, README and CHANGELOG → And the kit's own `docs/backlog.md` must hold its first item.
   Tested in `scripts/check-skills.ps1`, `conventions/workflow-conventions/assets/test_check_plan.ps1` and reading the docs
 
 - [x] [T08 — The kit adopts its backlog](tasks/T08-kit-adopts-backlog.md) · 59k / 90-120k
+- [ ] [T09 — Polish: review suggestions F01-F03](tasks/T09-polish-review-suggestions.md)
 
 ## Size
 
 | Concept | Tokens |
 |---|---|
-| Tasks | 598-766k |
+| Tasks | 638-826k |
 | Reviews | 150-170k |
 | Orchestrator and runs | 60-90k |
 | Reserve | 120-150k |
-| Total | 928-1176k |
+| Total | 968-1236k |
 
 No closed plan in this repo, so no floor from summaries; estimates use the per-kind factors in «Learnings». The reserve covers a second review round over many skills. Optional real sessions (sync-setup and the three language scenarios, ~51k each) are not counted: they need the human's yes for the quota.
 
