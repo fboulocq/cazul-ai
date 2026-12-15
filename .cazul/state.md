@@ -1,19 +1,23 @@
 # State
 
 - **Updated:** 2026-12-15
-- **Branch:** docs/readme-showcase
-- **Last commit:** `5ebac29` (1.1.0 merged)
-- **Plan:** [README showcase](../docs/plans/2026-12-15-readme-showcase/plan.md) (Approved 2026-12-15, S01: T01-T04)
+- **Branch:** fix/band-closed-plan
+- **Last commit:** `c0d8bd8` (main at `a49f9d1`, 1.1.1)
+- **Plan:** [README showcase](../docs/plans/2026-12-15-readme-showcase/summary.md) (Closed 2026-12-15)
 
 ## Goal
 
-- Make the README show real artifacts instead of generic images, and make the repo easier to find.
+- Cut the initial context of the orchestrator session and of kit subagents, measuring before building.
 
 ## Progress
 
 - [x] Kit 1.0.0 published: GitHub `fboulocq/cazul-ai`, tag and release `v1.0.0`, marketplace from GitHub; README PR #1 merged
-- [x] Leftovers: design-solution «rápido» wording (`a262502`), README template banner (`46dcabe`), plan checker message for pre-1.0 Spanish plans (`b823787`), README cost note and signs + CONTRIBUTING row (`94d5c76`), sync-setup session scenario (`a1281c2`, `a51dd33`; real run passed, 28.6k tokens)
-- [x] Project backlog plan closed: T01-T09, final review with no blockers, real sync-setup session passed; kit backlog `docs/backlog.md` with BL-01 (run time per task) and BL-02 (real language-* sessions)
+- [x] 1.1.0 merged (PR #2): unattended mode, project backlog, release leftovers
+- [x] 1.1.1 merged (PR #3): README showcase plan closed with summary
+- [x] Token measurements (headless `claude -p`, haiku, toy repo, real user settings): implementer first turn 43.4k with `disallowedTools`; `tools:` allowlist (Read, Edit, Write, Bash, PowerShell, Grep, Glob, Skill, WebFetch, WebSearch) 27.2k; + `mcp__plugin_microsoft-docs_microsoft-learn` 28.6k; + `ToolSearch, mcp__*` 27.0k; without `Skill` 15.9k (skills listing goes with the tool). Main session `/context` 47.2k; `ENABLE_CLAUDEAI_MCP_SERVERS=false` -3k; `includeGitInstructions: false` -0.3k; `permissions.deny: ["AskUserQuestion"]` hides the tool (<1k)
+
+- [x] Branch `fix/band-closed-plan`, in `[Unreleased]`, no PR (human's call): band hides Closed/Discarded plans (`3544f25`); sync-setup offers denying `AskUserQuestion` (`1ae8437`); uninstall guide row (`12fd1f8`); `continuity` keeps state fresh: close links `summary.md`, update after publishing, resume rewrites from Git (`c0d8bd8`)
+- [x] MCP/Skill battery (implementer sonnet, researcher haiku, single runs): `mcp__*` in a `tools:` allowlist does not grant MCP tools (ToolSearch finds them but cannot load them; falls back to WebFetch); exact `mcp__plugin_<p>_<s>` does. Without `Skill` the subagent loads a skill only when given its path, never on its own. Extended `disallowedTools` (hybrid: + Artifact*, Cron*, worktrees, LSP, Monitor, SendMessage, AskUserQuestion, plan mode, `mcp__claude_ai_*`…): implementer 29.7k, researcher 26.0k first turn, MCP still works
 
 ## In flight
 
@@ -21,14 +25,13 @@
 
 ## Where I left off
 
-- 1.1.0 merged and released. README showcase plan approved; GitHub description and topics updated with `gh` (human's yes). T01 done (`764841a`); T02 done (`62531a0`, direction L after 4 design rounds); T03 done (`f1af737`); T04 done (`17e5a41`); review round 1 no blockers, F01-F03 fixed (`87f4cdc`); plan closed with summary. Nothing pushed.
+- Measuring only; nothing built. Local branches `docs/readme-showcase` and `fix/release-leftovers` are merged and can be deleted (local and remote, needs the human's yes).
+- Progress band kept showing the closed plan: `state.md` linked `plan.md`, and the band treats a plan as closed only when the link is `summary.md`. `close-task` does not say to switch the link.
 
 ## Next step
 
-- Push `docs/readme-showcase` and open the PR (needs the human's yes).
-- After merge: the human uploads `docs/assets/social-preview.png` in GitHub Settings (BL-06).
-- Suggested: `/retrospective plans 1`.
-- Later: [backlog](../docs/backlog.md) BL-01 to BL-05.
+- Agents' tool list: extended `disallowedTools` (hybrid), recommended over the allowlist because it keeps project MCPs and skills. No hook additions (human, 2026-12-15). No PR yet: changes stay in `[Unreleased]` (human, 2026-12-15).
+- After that: [backlog](../docs/backlog.md) BL-01 to BL-06.
 
 ## Blockers and pending decisions
 
