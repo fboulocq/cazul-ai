@@ -80,7 +80,7 @@ Work left for later has no home that outlives a plan. It is scattered over the p
 - [x] [T04 — close-task writes the backlog](tasks/T04-close-task-writes-backlog.md) · 50k / 76-92k
 - [x] [T05 — Baselines name the backlog](tasks/T05-baselines-name-backlog.md) · 50k / 60-80k
 - [x] [T06 — Review, retrospective and plan name the backlog](tasks/T06-review-retro-plan-name-backlog.md) · 47k / 90-120k
-- [ ] [T07 — scope-change reads, continuity excludes](tasks/T07-scope-change-reads-continuity-excludes.md)
+- [x] [T07 — scope-change reads, continuity excludes](tasks/T07-scope-change-reads-continuity-excludes.md) · 51k / 80-100k
 
 ### S03 — The kit uses its own backlog
 

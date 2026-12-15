@@ -16,7 +16,7 @@
 
 ## In flight
 
-- Implement · Claude Code · sonnet · T07 scope-change reads backlog, continuity excludes it · resume: reassign from chat
+- Implement · Claude Code · sonnet · T08 kit adopts backlog · resume: reassign from chat
 
 ## Where I left off
 
