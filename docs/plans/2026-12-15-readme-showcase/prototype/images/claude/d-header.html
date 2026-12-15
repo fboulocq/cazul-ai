@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Direction D, "Horizon lens": README header mark, 1280x200. Editorial; the mark is a review lens over the horizon,
+     sea in its lower half, with a check that crosses from sky to sea. The horizon rule runs across the header. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai header, direction D</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 200px; background: transparent; overflow: hidden; }
+  .card { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; background: #FBF8F2; }
+  svg { position: absolute; inset: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div class="card">
+  <svg width="1280" height="200" viewBox="0 0 1280 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="lens"><circle cx="130" cy="100" r="60"/></clipPath>
+      <clipPath id="sky"><rect x="0" y="0" width="1280" height="104"/></clipPath>
+      <clipPath id="sea"><rect x="0" y="104" width="1280" height="96"/></clipPath>
+    </defs>
+    <!-- horizon rule, interrupted by the lens and the wordmark -->
+    <line x1="0" y1="104" x2="58" y2="104" stroke="#0E2F57" stroke-width="2"/>
+    <line x1="202" y1="104" x2="224" y2="104" stroke="#0E2F57" stroke-width="2"/>
+    <line x1="552" y1="104" x2="1280" y2="104" stroke="#0E2F57" stroke-width="2"/>
+    <!-- lens: sea fills the lower half -->
+    <g clip-path="url(#lens)">
+      <rect x="70" y="104" width="120" height="60" fill="#1F64B4"/>
+    </g>
+    <circle cx="130" cy="100" r="60" fill="none" stroke="#0E2F57" stroke-width="6"/>
+    <!-- check: navy in the sky, white in the sea -->
+    <path id="tick" d="M100 98 L124 124 L164 70" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#tick" stroke="#0E2F57" clip-path="url(#sky)"/>
+    <use href="#tick" stroke="#FFFFFF" clip-path="url(#sea)"/>
+    <!-- wordmark -->
+    <text x="232" y="126" fill="#0E2F57" font-size="88" font-weight="600" letter-spacing="-2">cazul-ai</text>
+    <!-- right column: editorial caption above and below the horizon -->
+    <text x="1214" y="88" text-anchor="end" fill="#0E2F57" font-size="17" font-weight="600" letter-spacing="4">COSTA AZUL AI</text>
+    <text x="1214" y="136" text-anchor="end" fill="#4A5D73" font-size="20">Agent work, closed with evidence.</text>
+  </svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Direction I, "The plan file": social card, 1280x640, content inside the 1100x520 safe area (x 90-1190, y 60-580).
+     The hero is the real plan.md of docs/plans/2026-12-14-project-backlog at v1.1.0, rendered as a page: status, S01,
+     its three closed criteria with evidence and commit, its tasks with real / estimated tokens, a decision and the
+     review result. The page stands on the horizon; the sea runs under it. Mark: the wave checkbox. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai social card, direction I</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; background: #FBF8F2; }
+  * { box-sizing: border-box; }
+  body { position: relative; font-family: "Segoe UI", system-ui, sans-serif; color: #0E2F57; }
+  .mono, code { font-family: "Cascadia Mono", Consolas, monospace; }
+  p { margin: 0; }
+
+  .sea { position: absolute; left: 0; right: 0; top: 520px; bottom: 0; background: #1F64B4; border-top: 3px solid #0E2F57; }
+
+  .identity { position: absolute; left: 90px; top: 64px; width: 330px; }
+  .mark { width: 108px; height: 108px; display: block; margin-left: -6px; }
+  .word { margin-top: 18px; font-size: 62px; font-weight: 600; letter-spacing: -2.2px; line-height: 1; }
+  .promise { margin-top: 22px; font-size: 30px; font-weight: 600; line-height: 1.22; letter-spacing: -0.4px; }
+  .sub { margin-top: 18px; font-size: 19px; line-height: 1.42; color: #4A5D73; }
+  .foot { position: absolute; left: 90px; top: 546px; width: 330px; font-size: 19px; line-height: 1.35; color: #FFFFFF; }
+  .foot span { color: #BBD5F2; }
+
+  .page { position: absolute; left: 456px; top: 44px; width: 734px; height: 640px; background: #FFFFFF;
+          border: 2px solid #0E2F57; border-bottom: 0; border-radius: 14px 14px 0 0;
+          box-shadow: 0 10px 26px rgba(10, 35, 66, 0.22); overflow: hidden; }
+  .path { height: 38px; padding: 0 26px; background: #EFE8DA; border-bottom: 1.5px solid #D9CFBB;
+          font-size: 15px; line-height: 38px; color: #4A5D73; }
+  .body { padding: 16px 30px 0 30px; }
+  h1 { margin: 0; font-size: 31px; font-weight: 700; letter-spacing: -0.6px; line-height: 1.15; }
+  .status { margin-top: 10px; display: flex; gap: 10px; align-items: center; font-size: 16px; }
+  .pill { padding: 2px 11px; border-radius: 999px; background: #E8EFF7; color: #0E2F57; font-weight: 600; }
+  .pill.closed { background: #1F64B4; color: #FFFFFF; }
+  h3 { margin: 18px 0 8px; padding-bottom: 6px; font-size: 21px; font-weight: 700; border-bottom: 1px solid #E3DCCD; }
+
+  .ac { display: grid; grid-template-columns: 26px 1fr auto; column-gap: 10px; align-items: baseline; margin-top: 9px; }
+  .ac svg { width: 22px; height: 22px; align-self: start; margin-top: 3px; }
+  .ac .title { font-size: 20px; font-weight: 600; }
+  .ac .title b { font-weight: 700; }
+  .ac .sha { font-size: 16px; color: #4A5D73; }
+  .ac .sha code { color: #1F64B4; font-weight: 700; }
+  .ac .ev { grid-column: 2 / 4; font-size: 14.5px; color: #4A5D73; margin-top: 1px; }
+  .ac .ev b { color: #0E2F57; }
+
+  .tasks { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #D9CFBB; }
+  .task { display: grid; grid-template-columns: 26px 1fr auto; column-gap: 10px; align-items: center; height: 27px; font-size: 16.5px; }
+  .task svg { width: 18px; height: 18px; }
+  .task .tok { font-size: 15.5px; color: #4A5D73; }
+  .task .tok b { color: #0E2F57; }
+
+  .decision { margin-top: 12px; display: flex; gap: 10px; align-items: center; font-size: 16.5px; }
+  .decision svg { width: 20px; height: 20px; flex: none; }
+  .decision span { color: #4A5D73; }
+  .review { margin-top: 12px; padding: 7px 12px; border-left: 4px solid #1F64B4; background: #E8EFF7; font-size: 15.5px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="m-wave" viewBox="0 0 100 100">
+      <path d="M16 76 V26 a10 10 0 0 1 10 -10 H62" fill="none" stroke="#0E2F57" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M76 52 V76" fill="none" stroke="#0E2F57" stroke-width="7" stroke-linecap="round"/>
+      <path d="M16 80 q7.5 -8 15 0 t15 0 t15 0 t15 0" fill="none" stroke="#2B7BD6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 46 L47 61 L90 12" fill="none" stroke="#1F64B4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="box" viewBox="0 0 20 20">
+      <rect x="0" y="0" width="20" height="20" rx="4" fill="#1F64B4"/>
+      <path d="M5 10.5 L8.6 14 L15 6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- the plan's ✅, drawn in the palette instead of the green emoji -->
+    <symbol id="ok" viewBox="0 0 20 20">
+      <rect x="0" y="0" width="20" height="20" rx="5" fill="#2B7BD6"/>
+      <path d="M5 10.5 L8.6 14 L15 6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sea"></div>
+
+<div class="identity">
+  <svg class="mark" viewBox="0 0 100 100"><use href="#m-wave"/></svg>
+  <p class="word">cazul-ai</p>
+  <p class="promise">Every criterion closed with evidence.</p>
+  <p class="sub">Agree the criteria, delegate the tasks, review with a separate agent, close each criterion with its commit.</p>
+</div>
+<p class="foot">A Claude Code plugin<br><span>Costa Azul AI</span></p>
+
+<div class="page">
+  <div class="path mono">docs/plans/2026-12-14-project-backlog/plan.md</div>
+  <div class="body">
+    <h1>Project backlog for work left for later</h1>
+    <div class="status"><span class="pill closed">Closed</span><span class="pill">FEATURE · Moderate · One pass</span></div>
+
+    <h3>S01 — Every project can have a backlog</h3>
+
+    <div class="ac">
+      <svg><use href="#box"/></svg>
+      <span class="title"><b class="mono">AC01</b> — Rule and template</span>
+      <span class="sha mono">commit <code>4e4cfeb</code></span>
+      <span class="ev mono"><b>Evidence:</b> scripts/check-skills.ps1 OK; final review</span>
+    </div>
+    <div class="ac">
+      <svg><use href="#box"/></svg>
+      <span class="title"><b class="mono">AC02</b> — New project asked once</span>
+      <span class="sha mono">commit <code>29f97fe</code></span>
+      <span class="ev mono"><b>Evidence:</b> coordinator text; scripts/test-run-session.ps1 OK</span>
+    </div>
+    <div class="ac">
+      <svg><use href="#box"/></svg>
+      <span class="title"><b class="mono">AC03</b> — Existing project asked once</span>
+      <span class="sha mono">commit <code>34976f2</code></span>
+      <span class="ev mono"><b>Evidence:</b> run.md</span>
+    </div>
+
+    <div class="tasks mono">
+      <div class="task"><svg><use href="#box"/></svg><span>T01 — Backlog rule and template</span><span class="tok"><b>57k</b> / 76-92k</span></div>
+      <div class="task"><svg><use href="#box"/></svg><span>T02 — Coordinator asks and reads the backlog</span><span class="tok"><b>57k</b> / 76-92k</span></div>
+      <div class="task"><svg><use href="#box"/></svg><span>T03 — sync-setup offers the backlog</span><span class="tok"><b>49k</b> / 50-70k</span></div>
+    </div>
+
+    <div class="decision"><svg><use href="#ok"/></svg><b>One review at the end of the plan</b><span>— orchestrator</span></div>
+    <div class="review mono"><b>review.md</b> · round 1 · <b>no blockers</b> · AC01-AC08 met</div>
+  </div>
+</div>
+</body>
+</html>

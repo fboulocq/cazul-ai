@@ -71,3 +71,21 @@
    - **Answer:** «apruebo, si necesitás rediseñar logo, imágenes pedile a codex»
 
 - **Goes to the plan:** the prototype is the approved base; the images (compact wordmark, social card) are made by Codex at the human's request.
+
+## Round 4
+
+- **Date:** 2026-12-15
+- **Assumptions:** none
+
+1. **The first images (a crop of the old banner) read as the same banner: redesign?**
+   - **Recommendation:** two designers in parallel (Codex and Claude opus), several directions each, all as vector sources in `prototype/images/`
+   - **Answer:** «no son lo mismo? puede generar algo mejor codex? y si le pedis a otro modelo...»
+2. **Which direction?** Directions A-K were shown; the human liked J (opus: plan card plus the loop) and the geometric «C» of K (Codex)
+   - **Recommendation:** J with Codex's accuracy fixes (whole-plan figures labelled, commits labelled by role, whole-plan review) and a drawn wordmark built from that «C»
+   - **Answer:** «el de opus + las correcciones pero con ajuste en el logo para darle más "personalidad"»
+3. **Wordmark:** option 1 «Chevron» read «cozul-oi»
+   - **Recommendation:** fix the «a»; variant B, two-storey
+   - **Answer:** «dale, aprobada la B, seguí con T03»
+
+- **Goes to the plan:** direction L (`prototype/images/claude/l-header.html`, `l-social.html`) replaces the banner-crop images; the drawn «Chevron» wordmark with the two-storey «a» is the mark.
+

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai social card · G</title>
+<style>
+  :root {
+    --paper: #FBF8F2;
+    --navy: #0E2F57;
+    --sea: #1F64B4;
+    --lens: #2B7BD6;
+    --muted: #415A74;
+    --rule: #C2CED9;
+    --wash: #E8EFF7;
+    --mono: "Cascadia Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body { background: var(--paper); color: var(--navy); font: 24px "Segoe UI", system-ui, sans-serif; }
+  h1, p { margin: 0; }
+  code { font: 0.88em var(--mono); }
+
+  main {
+    position: absolute;
+    inset: 76px 96px;
+    display: grid;
+    grid-template-columns: 274px 1fr;
+    gap: 42px;
+  }
+
+  .identity { position: relative; padding-top: 20px; border-right: 1px solid var(--rule); }
+  .lens { display: block; }
+  .brand { margin-top: 21px; font-size: 61px; font-weight: 650; line-height: 1; letter-spacing: -2.5px; }
+  .promise { margin-top: 24px; font-size: 26px; font-weight: 600; line-height: 1.28; letter-spacing: -0.4px; }
+  .attribution {
+    position: absolute;
+    bottom: 5px;
+    max-width: 206px;
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .artifact { display: flex; flex-direction: column; }
+  .file {
+    padding: 17px 0 19px;
+    border-top: 3px solid var(--navy);
+    border-bottom: 1px solid var(--rule);
+    color: var(--sea);
+    font: 18px/1.3 var(--mono);
+  }
+  h1 { margin-top: 35px; font-size: 44px; font-weight: 700; line-height: 1.12; letter-spacing: -1.2px; }
+  .id { color: var(--sea); }
+  .criterion { margin-top: 23px; max-width: 709px; font-size: 29px; line-height: 1.36; }
+
+  .record {
+    margin-top: auto;
+    padding: 19px 24px 22px;
+    border-left: 4px solid var(--sea);
+    background: var(--wash);
+  }
+  .tested { font-size: 22px; line-height: 1.35; }
+  .tested code { color: var(--sea); }
+  .evidence { margin-top: 9px; font-size: 24px; line-height: 1.25; }
+  .evidence strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <header class="identity">
+    <svg class="lens" width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+      <defs>
+        <clipPath id="lens"><circle cx="52" cy="52" r="49"/></clipPath>
+        <clipPath id="sky"><path d="M0 0H104V55H0Z"/></clipPath>
+        <clipPath id="sea"><path d="M0 55H104V104H0Z"/></clipPath>
+        <path id="check" d="M28 51l19 21 33-45" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </defs>
+      <circle cx="52" cy="52" r="49" fill="var(--paper)"/>
+      <path d="M0 55H104V104H0Z" fill="var(--lens)" clip-path="url(#lens)"/>
+      <circle cx="52" cy="52" r="49" fill="none" stroke="var(--navy)" stroke-width="5"/>
+      <use href="#check" stroke="var(--navy)" clip-path="url(#sky)"/>
+      <use href="#check" stroke="#FFFFFF" clip-path="url(#sea)"/>
+    </svg>
+    <p class="brand">cazul-ai</p>
+    <p class="promise">Every criterion<br> closed with evidence.</p>
+    <p class="attribution">A Claude Code plugin · Costa Azul AI</p>
+  </header>
+
+  <article class="artifact" aria-labelledby="criterion-title">
+    <p class="file">docs/plans/2026-12-14-project-backlog/plan.md</p>
+    <h1 id="criterion-title"><span class="id">AC03</span> — Existing project asked once</h1>
+    <p class="criterion">If an existing <code>project.md</code> has no <code>Backlog</code> line → The system must offer it in <code>sync-setup</code>, with the file's confirmation, once.</p>
+    <footer class="record">
+      <p class="tested">Tested in <code>tests/sessions/sync-setup</code> (real session)</p>
+      <p class="evidence"><strong>Evidence:</strong> <code>run.md</code> · commit <code>34976f2</code></p>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

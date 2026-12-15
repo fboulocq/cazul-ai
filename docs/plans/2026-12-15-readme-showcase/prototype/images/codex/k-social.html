@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai social preview</title>
+<style>
+  :root {
+    --paper: #FBF8F2;
+    --navy: #0E2F57;
+    --sea: #1F64B4;
+    --blue: #2B7BD6;
+    --ui: "Segoe UI", system-ui, sans-serif;
+    --mono: "Cascadia Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 640px; }
+  body {
+    padding-block: 60px;
+    background: linear-gradient(to bottom, var(--paper) 504px, var(--navy) 504px);
+    color: var(--navy);
+    font-family: var(--ui);
+    box-shadow: inset 0 0 0 2px var(--sea);
+  }
+  h1, h2, p, dl, dd { margin: 0; }
+
+  main {
+    width: 1100px;
+    height: 520px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-rows: 88px 356px 76px;
+  }
+  .masthead { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 2px solid var(--sea); }
+  .lockup { display: flex; align-items: center; gap: 20px; }
+  .mark {
+    position: relative;
+    flex: none;
+    width: 64px;
+    aspect-ratio: 1;
+  }
+  .mark::before, .mark::after { content: ""; position: absolute; inset: 0; }
+  .mark::before {
+    background: var(--navy);
+    clip-path: polygon(27% 6%, 91% 6%, 77% 28%, 39% 28%, 23% 50%, 39% 72%, 77% 72%, 91% 94%, 27% 94%, 0 50%);
+  }
+  .mark::after {
+    background: var(--blue);
+    clip-path: polygon(47% 40%, 100% 40%, 87% 60%, 47% 60%, 39% 50%);
+  }
+  h1 { font-size: 68px; font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+  .identity { font-size: 29px; font-weight: 600; line-height: 33px; text-align: right; }
+
+  .excerpt { padding-top: 18px; font-family: var(--mono); }
+  .source { color: var(--sea); font-size: 30px; line-height: 36px; }
+  h2 { margin-top: 8px; font-size: 48px; font-weight: 700; line-height: 58px; }
+  .criterion { margin-top: 10px; font-size: 34px; line-height: 42px; }
+  code { font: inherit; font-weight: 600; }
+  .evidence {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 32px;
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 2px solid var(--sea);
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .evidence div { display: flex; gap: .6em; }
+  .evidence dd { color: var(--sea); font-weight: 700; }
+
+  .review { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; color: var(--paper); }
+  .review-label { font-size: 32px; font-weight: 600; line-height: 40px; }
+  .result { display: flex; gap: 26px; font: 600 34px/40px var(--mono); }
+  .result span + span { padding-left: 26px; border-left: 3px solid var(--blue); }
+</style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="lockup">
+      <span class="mark" aria-hidden="true"></span>
+      <h1>cazul-ai</h1>
+    </div>
+    <p class="identity">Claude Code plugin<br>Agree criteria · Delegate work</p>
+  </header>
+  <section class="excerpt" aria-labelledby="criterion-title">
+    <!-- Project backlog plan.md, lines 1 and 52–54. Tags retain the inline code from Markdown. -->
+    <p class="source">plan.md · Project backlog for work left for later</p>
+    <h2 id="criterion-title">AC03 — Existing project asked once</h2>
+    <p class="criterion">If an existing <code>project.md</code> has no <code>Backlog</code> line → The system must offer it in <code>sync-setup</code>, with the file's confirmation, once.</p>
+    <dl class="evidence">
+      <div><dt>Evidence:</dt><dd>run.md</dd></div>
+      <div><dt>Implementation</dt><dd>34976f2</dd></div>
+      <!-- run.md, line 5. -->
+      <div><dt>Run SHA</dt><dd>a1ce75b</dd></div>
+    </dl>
+  </section>
+  <footer class="review">
+    <p class="review-label">Separate review · whole plan</p>
+    <!-- review.md, lines 7 and 8. -->
+    <p class="result"><span>AC01-AC08 met</span><span>no blockers</span></p>
+  </footer>
+</main>
+</body>
+</html>

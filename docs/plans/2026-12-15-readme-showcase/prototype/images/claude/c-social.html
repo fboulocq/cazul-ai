@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Direction C, "Ledger": social card, 1280x640, content inside the 1100x520 safe area (x 90-1190, y 60-580).
+     The card shows the product: a real ticked criterion from docs/plans/2026-12-14-project-backlog/plan.md (AC03). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai social card, direction C</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; background: #0B1622; }
+  svg { display: block; font-family: "Cascadia Mono", Consolas, monospace; }
+</style>
+</head>
+<body>
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="640" fill="#0B1622"/>
+
+  <!-- brand row -->
+  <g fill="none" stroke="#7FB6E6" stroke-width="5" stroke-linecap="square">
+    <path d="M104 72 H92 V128 H104"/>
+    <path d="M144 72 H156 V128 H144"/>
+  </g>
+  <path d="M107 96 L121 110 L143 80" fill="none" stroke="#3DDC97" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="182" y="114" fill="#F2F6FA" font-size="44" font-weight="600" letter-spacing="-0.5">cazul-ai</text>
+  <text x="1190" y="110" text-anchor="end" fill="#8BA3B8" font-size="22">a Claude Code plugin</text>
+
+  <!-- the plan file panel -->
+  <rect x="90" y="162" width="1100" height="292" rx="12" fill="#0F1F30" stroke="#1E3A52" stroke-width="2"/>
+  <path d="M90 174 a12 12 0 0 1 12 -12 H1178 a12 12 0 0 1 12 12 V206 H90 Z" fill="#132840"/>
+  <line x1="90" y1="206" x2="1190" y2="206" stroke="#1E3A52" stroke-width="2"/>
+  <text x="118" y="192" fill="#8BA3B8" font-size="18">docs/plans/2026-12-14-project-backlog/plan.md</text>
+
+  <text x="118" y="262" font-size="30" fill="#F2F6FA">
+    <tspan fill="#8BA3B8">- </tspan><tspan fill="#3DDC97" font-weight="700">[x]</tspan><tspan font-weight="700"> AC03</tspan><tspan fill="#8BA3B8"> — </tspan><tspan font-weight="700">Existing project asked once</tspan>
+  </text>
+  <text font-size="21" fill="#B9C8D6">
+    <tspan x="208" y="302">If an existing project.md has no Backlog line → The system must offer</tspan>
+    <tspan x="208" y="332">it in sync-setup, with the file's confirmation, once.</tspan>
+  </text>
+  <text x="208" y="372" font-size="21" fill="#B9C8D6">
+    <tspan fill="#8BA3B8">Tested in </tspan><tspan fill="#7FB6E6">tests/sessions/sync-setup</tspan><tspan fill="#8BA3B8"> (real session)</tspan>
+  </text>
+  <!-- evidence chip row -->
+  <rect x="204" y="392" width="480" height="44" rx="8" fill="#0F3326" stroke="#2A8A62" stroke-width="2"/>
+  <text x="222" y="422" font-size="22" fill="#3DDC97">
+    <tspan font-weight="700">Evidence:</tspan><tspan fill="#D7F5E7"> run.md</tspan><tspan fill="#3DDC97"> · </tspan><tspan fill="#D7F5E7">commit </tspan><tspan font-weight="700">34976f2</tspan>
+  </text>
+
+  <!-- loop, on the horizon -->
+  <line x1="90" y1="520" x2="1190" y2="520" stroke="#1E3A52" stroke-width="2"/>
+  <g font-size="24">
+    <rect x="90" y="500" width="134" height="40" rx="20" fill="#0B1622" stroke="#7FB6E6" stroke-width="2"/>
+    <text x="157" y="528" text-anchor="middle" fill="#7FB6E6">agree</text>
+    <rect x="352" y="500" width="164" height="40" rx="20" fill="#0B1622" stroke="#7FB6E6" stroke-width="2"/>
+    <text x="434" y="528" text-anchor="middle" fill="#7FB6E6">delegate</text>
+    <rect x="644" y="500" width="250" height="40" rx="20" fill="#0B1622" stroke="#7FB6E6" stroke-width="2"/>
+    <text x="769" y="528" text-anchor="middle" fill="#7FB6E6">separate review</text>
+    <rect x="1022" y="500" width="168" height="40" rx="20" fill="#0F3326" stroke="#3DDC97" stroke-width="2"/>
+    <text x="1106" y="528" text-anchor="middle" fill="#3DDC97" font-weight="700">evidence</text>
+  </g>
+  <text x="90" y="578" fill="#5D7A93" font-size="18">Each criterion closes with a test, a run or a commit. Memory in .cazul/.</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Direction J, "Plan and loop": README header, 1280x200. Brand on the left; on the right, the loop the kit runs,
+     agree → delegate → review → evidence, on the horizon line. Mark options, chosen with ?mark=: horizon (picked: a
+     check whose stroke starts as the horizon line), sun (a horizon arc with a check), type (no symbol). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai header, direction J</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 200px; background: transparent; overflow: hidden; }
+  * { box-sizing: border-box; }
+  .card { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; background: #FBF8F2;
+          font-family: "Segoe UI", system-ui, sans-serif; color: #0E2F57; }
+  .sea { position: absolute; left: 0; right: 0; top: 150px; bottom: 0; background: #1F64B4; border-top: 3px solid #0E2F57; }
+
+  .brand { position: absolute; left: 60px; top: 22px; display: flex; align-items: center; gap: 22px; }
+  .mark { width: 112px; height: 112px; display: none; }
+  .word { font-size: 84px; font-weight: 600; letter-spacing: -2.5px; line-height: 1; }
+  body[data-mark="horizon"] .mark-horizon, body[data-mark="sun"] .mark-sun { display: block; }
+  body[data-mark="type"] .brand { left: 70px; top: 30px; }
+  body[data-mark="type"] .word .ai { color: #1F64B4; }
+
+  .loop { position: absolute; right: 64px; top: 46px; display: flex; align-items: center; gap: 14px;
+          font-size: 27px; font-weight: 600; }
+  .loop .n { font-family: "Cascadia Mono", Consolas, monospace; font-size: 17px; color: #1F64B4; margin-right: 6px; }
+  .loop .arrow { color: #2B7BD6; font-weight: 400; }
+  .promise { position: absolute; right: 64px; top: 96px; font-size: 19px; color: #4A5D73; }
+  .tag { position: absolute; left: 60px; right: 64px; top: 160px; display: flex; justify-content: space-between;
+         font-size: 18px; color: #FFFFFF; }
+  .tag span { color: #BBD5F2; }
+</style>
+</head>
+<body data-mark="horizon">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- horizon: the horizon line runs into the check -->
+    <symbol id="m-horizon" viewBox="0 0 100 100">
+      <path d="M5 60 H32" stroke="#2B7BD6" stroke-width="9" stroke-linecap="round"/>
+      <path d="M32 60 L48 77 L94 20" fill="none" stroke="#0E2F57" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="m-sun" viewBox="0 0 100 100">
+      <path d="M14 70 A36 36 0 0 1 86 70 Z" fill="#1F64B4"/>
+      <path d="M33 55 L45 66 L67 40" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 74 H96" stroke="#0E2F57" stroke-width="6" stroke-linecap="round"/>
+      <path d="M26 86 H74" stroke="#2B7BD6" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="card">
+  <div class="sea"></div>
+  <div class="brand">
+    <svg class="mark mark-horizon" viewBox="0 0 100 100"><use href="#m-horizon"/></svg>
+    <svg class="mark mark-sun" viewBox="0 0 100 100"><use href="#m-sun"/></svg>
+    <div class="word">cazul<span class="ai">-ai</span></div>
+  </div>
+  <div class="loop">
+    <span><span class="n">01</span>agree</span><span class="arrow">→</span>
+    <span><span class="n">02</span>delegate</span><span class="arrow">→</span>
+    <span><span class="n">03</span>review</span><span class="arrow">→</span>
+    <span><span class="n">04</span>evidence</span>
+  </div>
+  <div class="promise">Every criterion closed with evidence and its commit.</div>
+  <div class="tag"><span>A Claude Code plugin</span>Costa Azul AI</div>
+</div>
+<script>
+  const mark = new URLSearchParams(location.search).get('mark');
+  if (mark) document.body.dataset.mark = mark;
+</script>
+</body>
+</html>

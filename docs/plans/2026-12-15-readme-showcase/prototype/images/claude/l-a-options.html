@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- Direction L, option 1 (Chevron): three «a» variants, 1280x500 sheet, each set in the full «cazul-ai», large and at
+     24 px, on paper and on navy. The pointed «a» of l-marks.html read as an «o» («cozul-oi»). Every variant keeps the
+     grid (x-height 100, stroke 24, one cut slope dx:dy = 1:2); every other letter, the blue hyphen and the i-dot are
+     unchanged.
+     A Raised stem: the pointed bowl drops to y 20, so the stem stands above it, and the stem ends in a cut tail.
+     B Two-storey (pick): a cut top arm over a small pointed bowl, both hung on the stem; reads «a» large and at 24 px.
+     C Open: the bowl's upper diagonal is removed; a cut top arm and the lower half of the point hang on the stem.
+     A reads close to «d», C to «J»; B is applied to l-marks.html, l-header.html and l-social.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai wordmark, direction L, «a» options</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 500px; overflow: hidden; background: #FBF8F2; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #0E2F57; }
+  .head { height: 50px; padding: 14px 40px 0; font-size: 18px; color: #4A5D73; }
+  .head b { color: #0E2F57; }
+  .row { display: grid; grid-template-columns: 200px 520px 520px; height: 150px; margin: 0 20px; }
+  .row + .row { border-top: 1px solid #E3DCCD; }
+  .label { padding: 22px 16px 0 20px; }
+  .label b { display: block; font-size: 22px; }
+  .label > span { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.35; color: #4A5D73; }
+  .cell { position: relative; margin: 8px 0 8px 10px; border-radius: 10px; color: #0E2F57; }
+  .cell.paper { background: #FBF8F2; border: 1.5px solid #D9CFBB; }
+  .cell.navy { background: #0E2F57; color: #FBF8F2; }
+  .big { position: absolute; left: 28px; top: 10px; height: 72px; overflow: visible; }
+  .small { position: absolute; left: 30px; bottom: 12px; height: 24px; overflow: visible; }
+  .va.big { width: 311px; } .vb.big, .vc.big { width: 301px; }
+  .va.small { width: 104px; } .vb.small, .vc.small { width: 100px; }
+  .px { position: absolute; right: 16px; bottom: 12px; font: 12px "Cascadia Mono", Consolas, monospace; opacity: .6; }
+  .pick { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #1F64B4; color: #FFFFFF;
+          font-size: 13px; font-weight: 600; vertical-align: 3px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A Raised stem: 96 wide (tail), so the letters after the first «a» move 12 right. -->
+    <g id="wa">
+      <g fill="currentColor">
+        <path d="M25 0H84L72 24H39.8L26.8 50L39.8 76H72L84 100H25L0 50Z"/>
+        <path transform="translate(98 0)" fill-rule="evenodd" d="M60 0H84V76L96 100H20L0 60L20 20H60Z M34.8 44L26.8 60L34.8 76H60V44Z"/>
+        <path transform="translate(210 0)" d="M2 0H84V24L36 76H86V100H2V76L50 24H2Z"/>
+        <path transform="translate(312 0)" d="M0 0H24V54.3L34.9 76H60V0H84V100H20L0 60Z"/>
+        <path transform="translate(414 0)" d="M0 -36L24 -48V100H0Z"/>
+        <path transform="translate(518 0)" fill-rule="evenodd" d="M60 0H84V76L96 100H20L0 60L20 20H60Z M34.8 44L26.8 60L34.8 76H60V44Z"/>
+        <path transform="translate(632 0)" d="M0 0H24V100H0Z"/>
+      </g>
+      <g fill="#2B7BD6">
+        <path transform="translate(452 0)" d="M6 38H54L42 62H6L0 50Z"/>
+        <path transform="translate(632 0)" d="M0 -34L24 -46V-28L0 -16Z"/>
+      </g>
+    </g>
+    <!-- B Two-storey: 84 wide, same spacing as l-marks.html. -->
+    <g id="wb">
+      <g fill="currentColor">
+        <path d="M25 0H84L72 24H39.8L26.8 50L39.8 76H72L84 100H25L0 50Z"/>
+        <path transform="translate(98 0)" fill-rule="evenodd" d="M14 0H84V100H16L0 68L16 36H60V24H2Z M30.8 60L26.8 68L30.8 76H60V60Z"/>
+        <path transform="translate(198 0)" d="M2 0H84V24L36 76H86V100H2V76L50 24H2Z"/>
+        <path transform="translate(300 0)" d="M0 0H24V54.3L34.9 76H60V0H84V100H20L0 60Z"/>
+        <path transform="translate(402 0)" d="M0 -36L24 -48V100H0Z"/>
+        <path transform="translate(506 0)" fill-rule="evenodd" d="M14 0H84V100H16L0 68L16 36H60V24H2Z M30.8 60L26.8 68L30.8 76H60V60Z"/>
+        <path transform="translate(608 0)" d="M0 0H24V100H0Z"/>
+      </g>
+      <g fill="#2B7BD6">
+        <path transform="translate(440 0)" d="M6 38H54L42 62H6L0 50Z"/>
+        <path transform="translate(608 0)" d="M0 -34L24 -46V-28L0 -16Z"/>
+      </g>
+    </g>
+    <!-- C Open: 84 wide, same spacing as l-marks.html. -->
+    <g id="wc">
+      <g fill="currentColor">
+        <path d="M25 0H84L72 24H39.8L26.8 50L39.8 76H72L84 100H25L0 50Z"/>
+        <path transform="translate(98 0)" d="M25 0H84V100H25L0 50H26.8L39.8 76H60V24H13Z"/>
+        <path transform="translate(198 0)" d="M2 0H84V24L36 76H86V100H2V76L50 24H2Z"/>
+        <path transform="translate(300 0)" d="M0 0H24V54.3L34.9 76H60V0H84V100H20L0 60Z"/>
+        <path transform="translate(402 0)" d="M0 -36L24 -48V100H0Z"/>
+        <path transform="translate(506 0)" d="M25 0H84V100H25L0 50H26.8L39.8 76H60V24H13Z"/>
+        <path transform="translate(608 0)" d="M0 0H24V100H0Z"/>
+      </g>
+      <g fill="#2B7BD6">
+        <path transform="translate(440 0)" d="M6 38H54L42 62H6L0 50Z"/>
+        <path transform="translate(608 0)" d="M0 -34L24 -46V-28L0 -16Z"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<div class="head"><b>Direction L · Chevron «a» options.</b> Same grid and cut slope; only the «a» changes. Large, and at 24 px tall.</div>
+
+<div class="row">
+  <div class="label"><b>A · Raised stem</b><span>The bowl drops below the x-height, so the stem stands above it; a cut tail at the foot.</span></div>
+  <div class="cell paper"><svg class="big va" viewBox="-2 -50 660 152"><use href="#wa"/></svg><svg class="small va" viewBox="-2 -50 660 152"><use href="#wa"/></svg><span class="px">24 px</span></div>
+  <div class="cell navy"><svg class="big va" viewBox="-2 -50 660 152"><use href="#wa"/></svg><svg class="small va" viewBox="-2 -50 660 152"><use href="#wa"/></svg><span class="px">24 px</span></div>
+</div>
+<div class="row">
+  <div class="label"><b>B · Two-storey<span class="pick">pick</span></b><span>A cut top arm over a small pointed bowl, both on the stem.</span></div>
+  <div class="cell paper"><svg class="big vb" viewBox="-2 -50 636 152"><use href="#wb"/></svg><svg class="small vb" viewBox="-2 -50 636 152"><use href="#wb"/></svg><span class="px">24 px</span></div>
+  <div class="cell navy"><svg class="big vb" viewBox="-2 -50 636 152"><use href="#wb"/></svg><svg class="small vb" viewBox="-2 -50 636 152"><use href="#wb"/></svg><span class="px">24 px</span></div>
+</div>
+<div class="row">
+  <div class="label"><b>C · Open</b><span>No upper diagonal: a cut top arm and the lower half of the point hang on the stem.</span></div>
+  <div class="cell paper"><svg class="big vc" viewBox="-2 -50 636 152"><use href="#wc"/></svg><svg class="small vc" viewBox="-2 -50 636 152"><use href="#wc"/></svg><span class="px">24 px</span></div>
+  <div class="cell navy"><svg class="big vc" viewBox="-2 -50 636 152"><use href="#wc"/></svg><svg class="small vc" viewBox="-2 -50 636 152"><use href="#wc"/></svg><span class="px">24 px</span></div>
+</div>
+</body>
+</html>

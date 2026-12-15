@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Direction F, "Criterion on the horizon": social card, 1280x640, content inside the 1100x520 safe area (x 90-1190, y 60-580).
+     D's identity. The real AC03 criterion is the hero: a paper card straddling the horizon, and the horizon lens is its
+     checkbox. The steps run as a thin strip in the sea. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cazul-ai social card, direction F</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; background: #FBF8F2; }
+  svg { display: block; font-family: "Segoe UI", system-ui, sans-serif; }
+  .mono { font-family: "Cascadia Mono", Consolas, monospace; }
+</style>
+</head>
+<body>
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="sky"><rect x="0" y="0" width="1280" height="330"/></clipPath>
+    <clipPath id="sea"><rect x="0" y="330" width="1280" height="310"/></clipPath>
+    <clipPath id="sky-s"><rect x="0" y="0" width="1280" height="92"/></clipPath>
+    <clipPath id="sea-s"><rect x="0" y="92" width="1280" height="60"/></clipPath>
+    <filter id="lift" x="-5%" y="-10%" width="110%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0A2342" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+
+  <!-- sky and sea -->
+  <rect width="1280" height="330" fill="#FBF8F2"/>
+  <rect y="330" width="1280" height="310" fill="#1F64B4"/>
+  <line x1="0" y1="330" x2="1280" y2="330" stroke="#0E2F57" stroke-width="3"/>
+
+  <!-- brand row: small lens + wordmark; promise on the right -->
+  <circle cx="114" cy="90" r="24" fill="#1F64B4" clip-path="url(#sea-s)"/>
+  <circle id="ring-s" cx="114" cy="90" r="24" fill="none" stroke-width="3.5"/>
+  <use href="#ring-s" stroke="#0E2F57" clip-path="url(#sky-s)"/>
+  <use href="#ring-s" stroke="#0E2F57" clip-path="url(#sea-s)"/>
+  <path id="tick-s" d="M102 88 L111 99 L128 75" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#tick-s" stroke="#0E2F57" clip-path="url(#sky-s)"/>
+  <use href="#tick-s" stroke="#FFFFFF" clip-path="url(#sea-s)"/>
+  <text x="152" y="106" fill="#0E2F57" font-size="44" font-weight="600" letter-spacing="-1">cazul-ai</text>
+  <text x="1190" y="88" text-anchor="end" fill="#0E2F57" font-size="24" font-weight="600">Every criterion closed with evidence.</text>
+  <text x="1190" y="116" text-anchor="end" fill="#4A5D73" font-size="19">A Claude Code plugin · Costa Azul AI</text>
+
+  <!-- hero: the criterion card, straddling the horizon -->
+  <g filter="url(#lift)">
+    <rect x="200" y="176" width="990" height="300" rx="14" fill="#FFFFFF" stroke="#0E2F57" stroke-width="2"/>
+  </g>
+  <path d="M201 190 a13 13 0 0 1 13 -13 H1176 a13 13 0 0 1 13 13 V216 H201 Z" fill="#EFE8DA"/>
+  <line x1="200" y1="216" x2="1190" y2="216" stroke="#D9CFBB" stroke-width="1.5"/>
+
+  <!-- the lens is the card's checkbox, centred on the horizon and on the card's left edge -->
+  <circle cx="200" cy="330" r="86" fill="#FBF8F2" clip-path="url(#sky)"/>
+  <circle cx="200" cy="330" r="86" fill="#2B7BD6" clip-path="url(#sea)"/>
+  <circle id="ring" cx="200" cy="330" r="86" fill="none" stroke-width="8"/>
+  <use href="#ring" stroke="#0E2F57" clip-path="url(#sky)"/>
+  <use href="#ring" stroke="#FFFFFF" clip-path="url(#sea)"/>
+  <path id="tick" d="M160 318 L190 352 L248 270" fill="none" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#tick" stroke="#0E2F57" clip-path="url(#sky)"/>
+  <use href="#tick" stroke="#FFFFFF" clip-path="url(#sea)"/>
+
+  <g class="mono">
+    <text x="306" y="203" fill="#4A5D73" font-size="15">docs/plans/2026-12-14-project-backlog/plan.md</text>
+    <text x="306" y="272" font-size="32" font-weight="700" fill="#0E2F57">AC03 — Existing project asked once</text>
+    <text font-size="20" fill="#2C3E52">
+      <tspan x="306" y="318">If an existing project.md has no Backlog line → The system must</tspan>
+      <tspan x="306" y="346">offer it in sync-setup, with the file's confirmation, once.</tspan>
+    </text>
+    <text x="306" y="390" font-size="20" fill="#4A5D73">Tested in <tspan fill="#1F64B4">tests/sessions/sync-setup</tspan> (real session)</text>
+    <rect x="302" y="414" width="440" height="40" rx="20" fill="#1F64B4"/>
+    <text x="324" y="441" font-size="20" fill="#FFFFFF"><tspan font-weight="700">Evidence:</tspan> run.md · commit <tspan font-weight="700">34976f2</tspan></text>
+  </g>
+
+  <!-- steps strip in the sea -->
+  <g font-size="22" fill="#FFFFFF">
+    <text x="90" y="540"><tspan fill="#BBD5F2" font-weight="600">01</tspan><tspan font-weight="600">  Agree criteria with you</tspan></text>
+    <text x="476" y="540"><tspan fill="#BBD5F2" font-weight="600">02</tspan><tspan font-weight="600">  Separate agent review</tspan></text>
+    <text x="842" y="540"><tspan fill="#BBD5F2" font-weight="600">03</tspan><tspan font-weight="600">  Close with evidence</tspan></text>
+  </g>
+  <text x="90" y="574" fill="#D6E6F7" font-size="18">Evidence: a test, a run in the app or, for docs-only changes, a review of the text, with its commit.</text>
+</svg>
+</body>
+</html>
