@@ -1,76 +1,75 @@
 <!-- Reference example: the cazul-ai README, shortened. It shows the expected level; the data and links come from that repo and are relative to its root. -->
-<a id="top"></a>
+# cazul-ai (Costa Azul AI)
 
-<div align="center">
+cazul-ai is a Claude Code plugin that makes the agent agree on the scope and acceptance criteria with you, delegate the work, get it checked by a separate agent review, and close each criterion with evidence. It keeps project memory between sessions.
 
-<img width="100%" src="docs/assets/banner.png" alt="cazul-ai wordmark with two blue waves" />
+For developers who want auditable agent work on a repo; not for one-off scripts or for those who want the fastest result.
 
-<p><strong>Give your agent a method: it scopes with you, delegates, gets the work reviewed and closes with evidence.</strong></p>
+[Install](#install) · [See a real plan](#a-real-criterion) · [What it touches](#what-it-touches) · [Español](README.es.md)
 
-<p>
-<img src="https://img.shields.io/badge/version-1.0.0-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="Version 1.0.0">
-<img src="https://img.shields.io/badge/for-Claude%20Code-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="For Claude Code">
-<img src="https://img.shields.io/badge/license-MIT-1E88E5?style=for-the-badge&labelColor=0F2A5C" alt="License MIT">
-</p>
+![cazul-ai: agree → delegate → review → evidence. A Claude Code plugin · Costa Azul AI](docs/assets/wordmark.png)
 
-<p>
-<a href="#install"><strong>Install</strong></a> &bull;
-<a href="#what-to-tell-the-agent"><strong>What to tell it</strong></a> &bull;
-<a href="CHANGELOG.md"><strong>Changelog</strong></a>
-</p>
+## A real criterion
 
-</div>
+From the kit's own plan for the project backlog (`plan.md`, AC03). It is a quote, not a mock-up:
 
-Your agent writes code, but it half understands the request, starts every session from scratch and says «done» without proof. cazul-ai is a Claude Code plugin that gives it a method, memory between sessions and evidence. It is stack-agnostic: skills for a specific stack live outside the kit.
+> - [x] **AC03 — Existing project asked once**
+>   If an existing `project.md` has no `Backlog` line → The system must offer it in `sync-setup`, with the file's confirmation, once.
+>   Tested in `tests/sessions/sync-setup` (real session, with the human's yes for the quota) · Evidence: [run.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-project-backlog/run.md#session-2026-12-14) · commit `34976f2`
 
-> **Status:** version 1.0.0, Claude Code only.
+The run it points to (`run.md`):
 
-## Index
+- **Command:** `pwsh -NoProfile -File scripts/run-session.ps1 -Scenario sync-setup`
+- **Observed:** it loaded only `sync-setup`, asked for `Docs language` and `Backlog` together, and `git status --short` was empty after the run.
+- **Cost:** 41 s, 36,425 tokens (plus 277,382 read from cache).
 
-- [Why it exists](#why-it-exists)
-- [How a session flows](#how-a-session-flows)
-- [What to tell the agent](#what-to-tell-the-agent)
-- [Install](#install)
-- [Agent roles](#agent-roles)
-- [Troubleshooting](#troubleshooting)
-- [Contents](#contents)
-- [Developing the kit](#developing-the-kit)
+Legend: `AC03` is a criterion; `[x]` means done with evidence. Sources, pinned to the release: [plan.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-project-backlog/plan.md), [run.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-project-backlog/run.md).
 
-## Why it exists
+And what «continue» reads, a real `.cazul/state.md` at [v1.1.0](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/.cazul/state.md) (shortened):
 
-An agent without a method fails in the same ways every time:
+```markdown
+## Where I left off
 
-| Problem | What the kit does |
-|---|---|
-| It builds what it understood, not what you wanted | Scopes the change with you before touching code and writes the scope down |
-| Every session starts from scratch | Keeps commands, decisions and progress in `.cazul/` so «continue» picks up where you left off |
-| It reviews its own work | One agent implements and a new, separate agent reviews |
-| It says «done» without proof | Every criterion closes with evidence: a test or a run in the app |
-| It erodes the structure one file at a time | Each new file goes where the project map says |
+- Unattended mode plan closed: T01-T12, final review round 2 with no blockers, summary. Nothing pushed.
 
-## How a session flows
+## Next step
 
-You open Claude Code and say «catch up». The agent reads the project memory and tells you where you left off. You ask for a change: first it asks what is unclear, a few questions at a time and with its recommendation, and it classifies the risk. If the risk is low, you agree on it in the chat; otherwise it builds a plan you approve. Then it delegates the implementation, has another agent review it and tells you when there is something for you to decide.
+- Push the branch and open a PR: needs the human's permission.
+
+## Blockers and pending decisions
+
+- None.
+```
+
+> ### A real plan, 1.1.0 (2026-12-14)
+>
+> Unattended mode, [plan](https://github.com/fboulocq/cazul-ai/tree/v1.1.0/docs/plans/2026-12-14-unattended-mode). A snapshot, not a promise.
+>
+> - **What the review caught.** Blocker F01 in the final review ([review.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-unattended-mode/review.md)): when the plugin option said `branch` and `state.md` said `local`, the mode still counted as on. The rule became «off when they differ», fixed in `51c7698`.
+> - **Cost.** Tasks: 647k tokens actual against 892-1,089k estimated ([summary.md](https://github.com/fboulocq/cazul-ai/blob/v1.1.0/docs/plans/2026-12-14-unattended-mode/summary.md)).
+> - **What was not done:** no real unattended run was made.
+> - **Reading it:** the method costs more than one session and buys auditability, not speed.
+
+## How it works
 
 ```mermaid
 flowchart LR
-    C[coordinator] --> S[scope-change]
-    S -->|low risk| I[implement-task]
-    S -->|moderate or critical| P[approved plan] --> I
-    I --> R[review-changes]
-    R -->|blockers| I
-    R -->|no blockers| X[close-task]
+    A(["You ask"]) --> B(["You agree the scope"])
+    B --> C["Plan with criteria"]
+    C --> D["Build, task by task"]
+    D --> E["Separate agent reviews"]
+    E --> F(["Close with evidence"])
 ```
 
-What each step costs depends on the risk:
+Rounded boxes are where you decide: you agree the scope, approve the plan (moderate and critical risk), and allow any push or PR. Every skill and the full flow: [Kit skills](docs/skills.md).
 
-| Risk | Plan | Review |
-|---|---|---|
-| Low | No: the scope stays in the chat | Optional |
-| Moderate | Yes | Another agent, focused |
-| Critical | Yes | Another agent, with reinforced checks |
-
-Every skill and the whole flow, drawn: [Kit skills](docs/skills.md).
+| Word | Meaning |
+|---|---|
+| Criterion | One checkable promise of the change (`AC01`); a plan has several |
+| Evidence | A test, a run in the app, or for docs-only changes a review of the text — with its commit |
+| Roles | Orchestrator (you talk to it), implementer, reviewer, researcher; each can use a different model |
+| Risk | Low, moderate or critical; it decides plan and review |
+| Memory (`.cazul/`) | Commands, decisions and progress the agent reads at the start of a session |
 
 ## What to tell the agent
 
@@ -78,71 +77,86 @@ Every skill and the whole flow, drawn: [Kit skills](docs/skills.md).
 |---|---|
 | `catch up` | It reads the memory and tells you where you left off and what is left to decide |
 | `scope, don't implement: <change>` | It investigates, asks you and classifies the risk; it does not touch code |
-| `diagnose: <symptom>` | It reproduces the bug and looks for the cause, without fixing it |
 | `implement it` | It delegates the implementation of the approved scope |
 | `continue` | It resumes from `.cazul/state.md`, also in another session |
 | `close it` | It checks the evidence and closes the plan |
 
+## What it touches
+
+```text
+In the repo, versioned (your choice; this kit versions all of it)
+├── .cazul/
+│   ├── state.md, project.md, agent-routing.json
+├── docs/plans/YYYY-MM-DD-*/        plans, reviews, runs
+└── docs/audits/, technical-design/, glossary.md, dependencies.md, backlog.md   (when used)
+
+In the repo, local (not committed)
+├── .git/info/exclude               one line: .cazul/, or agent-routing.json if memory is versioned
+└── .claude/settings.local.json     accepted permission rules, plugins turned off per repo
+
+Personal, on the machine
+└── the plugin and the marketplace (user scope by default)
+```
+
+- **Network.** No network calls or telemetry: the hook is a local shell script ([`hooks/session-start.sh`](hooks/session-start.sh)).
+- **Permissions.** Permission rules are written only after you say yes.
+- **A trial on one repo.** Install, then turn it off elsewhere: `claude plugin disable cazul-ai@cazul-ai --scope local` in the repos you do not want it in. To remove it, see [Uninstall](#uninstall).
+
+## Safety
+
+Unattended mode lets the agent keep working approved plans while you are away. It is off by default.
+
+- Two switches must match: the plugin option `unattended` and the `Unattended` line of `.cazul/state.md`. Only the human sets that line. If they differ, the mode is off and the hook warns.
+- `local` commits locally. `branch` may also push the plan branch and open a PR, never `main`, merge or tag.
+- It stops at model, data, contract or security changes and new dependencies ([configuration guide](docs/guides/configuration.md)).
+
+## Cost
+
+| Risk | Plan | Review |
+|---|---|---|
+| Low | No: the scope stays in the chat | Self-check of the diff and tests; another agent, optional |
+| Moderate | Yes | Another agent, focused |
+| Critical | Yes | Another agent, with reinforced checks |
+
 ## Install
 
-Requires [Claude Code](https://code.claude.com/docs/en/overview); on Windows, also Git Bash, because the hooks run with `sh`. From your shell:
+Requirements:
+
+- [Claude Code](https://code.claude.com/docs/en/overview).
+- On Windows, Git Bash (Git for Windows): the hooks run with `sh` ([source](https://code.claude.com/docs/en/hooks#failed-hooks-on-windows-without-git-bash)).
 
 ```bash
 claude plugin marketplace add fboulocq/cazul-ai
 claude plugin install cazul-ai@cazul-ai
 ```
 
-It is installed at user scope: in every session, the `SessionStart` hook points the agent to the `coordinator` skill. The skills are invoked as `/cazul-ai:<skill>`.
+It installs at user scope; skills run as `/cazul-ai:<skill>`. To update: `claude plugin update cazul-ai@cazul-ai`; when the hook warns the kit version changed, the `sync-setup` skill brings a repo's `.cazul/` up to date.
 
-| To | How |
-|---|---|
-| Turn it off in one project | `claude plugin disable cazul-ai@cazul-ai --scope local` |
-| Get a new version | `claude plugin update cazul-ai@cazul-ai` |
-| Bring a repo's `.cazul/` up to date | When the hook warns that the kit version changed, the `sync-setup` skill |
+## Configuration
 
-## Agent roles
+Plugin options, the test permission, which model does each role and what the hooks do: [configuration guide](docs/guides/configuration.md).
 
-The session you open orchestrates; implementing, reviewing and researching are delegated to subagents. The skills do not name models: each person picks them in `<repo>/.cazul/agent-routing.json`, a personal file kept out of Git.
+## Uninstall
 
-- `coordinator` creates it from the [agent-routing template](flow/delegate-work/assets/agent-routing-template.json) when it is missing; it never overwrites an existing one.
-- The reviewer is never the agent that implemented the work.
+```bash
+claude plugin uninstall cazul-ai@cazul-ai
+claude plugin marketplace remove cazul-ai
+```
+
+What the kit leaves in each repo and how to remove it: [uninstall guide](docs/guides/uninstall.md).
 
 ## Troubleshooting
 
-| Symptom | What to do |
-|---|---|
-| A skill does not trigger | Name it in your request or invoke it: `/cazul-ai:<skill>` |
-| The kit does not show up in a repo | Check `/plugin`: it may be turned off in that project |
-| A project instruction is missing or outdated | Ask it to use the `sync-setup` skill |
-| Something goes wrong over and over across sessions or plans | `/cazul-ai:retrospective sessions` or `/cazul-ai:retrospective plans` analyze them and propose improvements |
+A skill that does not trigger, the kit missing in a repo or something that goes wrong across sessions: [troubleshooting guide](docs/guides/troubleshooting.md).
 
 ## Contents
 
-| Folder | What is in it |
-|---|---|
-| `flow/` | The work cycle, from coordinating to closing |
-| `conventions/` | Stack-agnostic conventions: design, readability, tests, documentation |
-| `analysis/` | Bug diagnosis and audits |
-| `communication/` | Deliverables for business |
-| `meta/` | Improving the kit and the environment |
-| `agents/` | Role agents (implementer, reviewer, researcher) that `delegate-work` uses |
-| `hooks/` | `SessionStart` and `PreCompact` hooks and the progress band |
-| `output-styles/` | Mentor style, optional |
+The skills live in five areas: `flow/` (the work cycle), `conventions/` (stack-agnostic rules), `analysis/` (diagnosis and audits), `communication/` (deliverables for business) and `meta/` (improving the kit). Next to them, `agents/`, `hooks/` and `output-styles/`. Every skill: [Kit skills](docs/skills.md). How it works inside: [Technical Design](docs/technical-design/index.md).
 
-How it works inside: [Technical Design](docs/technical-design/index.md).
+## Contributing
 
-## Developing the kit
+How to propose a change and run the checks: [CONTRIBUTING.md](CONTRIBUTING.md). License: [MIT](LICENSE). Changelog: [CHANGELOG.md](CHANGELOG.md).
 
-| To | Command |
-|---|---|
-| Validate the skills | `pwsh -NoProfile -File scripts/check-skills.ps1` |
-| Test the validator | `pwsh -NoProfile -File scripts/test-check-skills.ps1` |
-| Test the hooks | `pwsh -NoProfile -File hooks/test-hooks.ps1` |
+Version 1.1.1, Claude Code only. Made by [@fboulocq](https://github.com/fboulocq).
 
-The `pre-commit` hook (`git config core.hooksPath .githooks`) runs `check-skills.ps1` when the commit needs it. The version lives in `.claude-plugin/plugin.json` and `CHANGELOG.md`. To create or change a skill, use the `write-skill` skill.
-
-<div align="right"><a href="#top">Back to top</a></div>
-
----
-
-Last updated: 2026-12-14.
+Last updated: 2026-12-15.
