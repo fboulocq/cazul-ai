@@ -775,6 +775,12 @@ A synthetic change to exercise the checker.
     Check-Case 'new-implemented-repeated-field' 1 'T01 Implemented repeats «Tokens»' { param($c) $newBase } -Files (Merge-NewFiles @{ 'tasks/T01-first.md' = (New-NewTaskFile 'T01' 'AC01' ($doneImplemented + "`n- **Tokens:** 60k")) })
     Check-Case 'new-implemented-tokens-malformed' 1 'T01 Implemented Tokens must be <n>k' { param($c) $newBase } -Files (Merge-NewFiles @{ 'tasks/T01-first.md' = (New-NewTaskFile 'T01' 'AC01' (& $fieldsOnly '50')) })
     Check-Case 'new-implemented-tokens-range-rejected' 1 'T01 Implemented Tokens must be <n>k' { param($c) $newBase } -Files (Merge-NewFiles @{ 'tasks/T01-first.md' = (New-NewTaskFile 'T01' 'AC01' (& $fieldsOnly '40-60k')) })
+    foreach ($time in @('48s', '3m 12s', '1h 05m', '3m 12s · resumed', '—')) {
+        Check-Case "new-implemented-time-valid-$($time -replace '\W', '')" 0 'OK: ' { param($c) $newBase } -Files (Merge-NewFiles @{ 'tasks/T01-first.md' = (New-NewTaskFile 'T01' 'AC01' ($doneImplemented + "`n- **Time:** $time")) })
+    }
+    foreach ($time in @('48', '3m 2s', '1h 5m', '3 min', '48s resumed')) {
+        Check-Case "new-implemented-time-malformed-$($time -replace '\W', '')" 1 'T01 Implemented Time must be' { param($c) $newBase } -Files (Merge-NewFiles @{ 'tasks/T01-first.md' = (New-NewTaskFile 'T01' 'AC01' ($doneImplemented + "`n- **Time:** $time")) })
+    }
     Check-Case 'new-implemented-pending-with-fields' 0 'OK: ' { param($c) $newBase } -Files (Merge-NewFiles @{ 'tasks/T02-second.md' = (New-NewTaskFile 'T02' 'AC02' $doneImplemented) })
     Check-Case 'new-index-real-equals-tokens' 0 'OK: ' { param($c) $newBase } -Files $newTaskFiles
     Check-Case 'new-index-real-equals-tokens-thousands' 0 'OK: ' { param($c) $newBase.Replace('50k / 40-60k', '1.050k / 40-60k') } -Files (Merge-NewFiles @{ 'tasks/T01-first.md' = (New-NewTaskFile 'T01' 'AC01' (& $fieldsOnly '1,050k')) })

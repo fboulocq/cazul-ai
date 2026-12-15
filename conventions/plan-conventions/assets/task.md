@@ -9,7 +9,7 @@ How to fill each field (delete this comment on delivery). The rules are in the s
 - Goal: what has to remain and the decisions it needs, in 3-6 bullets.
 - Where: one bullet per location, `` - `path:lines` — what changes ``; the executor verifies each before editing.
 - Done when: one bullet per check, a command or an observable condition.
-- Implemented: `—` until delivery; then four lines, filled by the orchestrator after supervising (skill `delegate-work`): `- **Executor:** <tool · model>`, `- **Commit:** `<sha>``, `- **Tokens:** <n>k` (what the delegating tool reports) and `- **Locations:** <N outside, M wrong>` (always present; `-` when Where had no locations).
+- Implemented: `—` until delivery; then four lines (five with Time), filled by the orchestrator after supervising (skill `delegate-work`): `- **Executor:** <tool · model>`, `- **Commit:** `<sha>``, `- **Tokens:** <n>k` (what the delegating tool reports), `- **Locations:** <N outside, M wrong>` (always present; `-` when Where had no locations) and optional `- **Time:** <duration>` after Tokens: `48s`, `3m 12s` or `1h 05m`, from the tool's `duration_ms` rounded to seconds (resumed executor: difference from the previous delivery, marked `resumed` as Tokens; trivial change by the orchestrator: `—`). Tasks without it stay valid.
 - Notes: surprises and decisions that do not fit above, and orchestrator adjustments. A deviation that deserves it leaves a line `Lesson: <what it taught> → T46, T47` (skill `delegate-work`); the arrow and the pending tasks it applies to are optional, and those tasks are re-estimated at once (skill `plan-conventions`).
 -->
 

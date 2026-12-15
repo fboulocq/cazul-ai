@@ -230,6 +230,7 @@ function Get-TaskFileData([string] $Path) {
 
 # Problems of a new-format task file's ## Implemented: `—` while pending, or the four fields, each once.
 $implementedFields = @('Executor', 'Commit', 'Tokens', 'Locations')
+$optionalImplementedFields = @('Time')
 function Get-ImplementedProblems([string[]] $Lines, [string] $Prefix) {
     $found = New-Object 'System.Collections.Generic.List[string]'
     $seen = @{}
@@ -237,7 +238,7 @@ function Get-ImplementedProblems([string[]] $Lines, [string] $Prefix) {
         $field = [regex]::Match($text, '^- \*\*([^*:]+):\*\*\s*(\S.*)$')
         if (-not $field.Success) { $found.Add("$Prefix Implemented takes the fields - **Executor:** …, - **Commit:** …, - **Tokens:** <n>k, - **Locations:** … (or — while pending); found: $text"); continue }
         $name = $field.Groups[1].Value
-        if ($name -cnotin $script:implementedFields) { $found.Add("$Prefix Implemented has the unknown field «$name»"); continue }
+        if ($name -cnotin $script:implementedFields -and $name -cnotin $script:optionalImplementedFields) { $found.Add("$Prefix Implemented has the unknown field «$name»"); continue }
         if ($seen.ContainsKey($name)) { $found.Add("$Prefix Implemented repeats «$name»"); continue }
         $seen[$name] = $field.Groups[2].Value.Trim()
     }
@@ -245,6 +246,8 @@ function Get-ImplementedProblems([string[]] $Lines, [string] $Prefix) {
         if (-not $seen.ContainsKey($name) -and $found.Count -eq 0) { $found.Add("$Prefix Implemented without «$name»") }
     }
     if ($seen.ContainsKey('Tokens') -and $seen['Tokens'] -cnotmatch "^$($script:numPattern)k$") { $found.Add("$Prefix Implemented Tokens must be <n>k; found: $($seen['Tokens'])") }
+    # Time is optional: `48s`, `3m 12s` or `1h 05m`, optionally followed by ` · resumed`; `—` for a trivial change by the orchestrator.
+    if ($seen.ContainsKey('Time') -and $seen['Time'] -cnotmatch '^(?:(?:\d+s|\d+m \d{2}s|\d+h \d{2}m)(?: · resumed)?|—)$') { $found.Add("$Prefix Implemented Time must be 48s, 3m 12s or 1h 05m (then · resumed if resumed) or —; found: $($seen['Time'])") }
     return @{ Problems = $found; Fields = $seen }
 }
 

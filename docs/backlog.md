@@ -2,5 +2,3 @@
 # Backlog
 
 Next ID: BL-07
-
-- BL-01 — Record each task's executor run time (harness `duration_ms`) in `Implemented`, add it up per stage and give the real run total in `summary.md`; only run time counts, not the orchestrator's wall clock, which can span days — for later analysis of plan duration — origin: [project backlog plan](plans/2026-12-14-project-backlog/plan.md) — 2026-12-14

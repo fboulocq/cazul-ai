@@ -11,6 +11,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 ### Added
 
 - `sync-setup` «Plugins» step also offers denying `AskUserQuestion` in `.claude/settings.local.json` (on by default, the human can decline), so questions come in prose with options and a recommendation.
+- Plans record each task's executor run time (harness `duration_ms`) in an optional `Time` field of `Implemented`; `summary.md` shows it per task and summed per stage and in total, and `check_plan.ps1` validates its format.
 
 ### Changed
 
