@@ -119,6 +119,8 @@ When the human leaves, the orchestrator stops at every question, even ones it co
 
 ### S03 — The kit shows and documents it
 
+- **Review:** round 1 · 1 blocker → [review](review.md#s03--round-1)
+
 - [ ] **AC08 — Hook warns on mismatch**
   If the userConfig `unattended` and the `state.md` line differ → The system must print, from the SessionStart hook, one warning line naming both values → And print nothing when they match or both are off.
   Tested in `hooks/test-hooks.ps1`
