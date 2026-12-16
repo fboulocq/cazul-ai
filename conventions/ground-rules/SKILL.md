@@ -31,7 +31,7 @@ Two lines in `.cazul/project.md`, each a tag (`es-AR`, `en`; `es-AR` implies vos
 Output tokens cost; say everything once, with no filler. Drop nothing the reader needs.
 
 - **Between agents** (assignments, deliveries, `.cazul/`): fragments and `key: value` lines; no articles, courtesy, narration of steps or restating the assignment. Every field the skill's delivery requires stays.
-- **To the human:** short and grammatical, in `Language`. The result first; no introduction, closing recap or repeating the question. If they say they do not understand, or you explain the same thing twice, switch to a diagram or a worked example (format and view: skill `diagram-conventions`); if they ask for more detail, answer in full.
+- **To the human:** short and grammatical, in `Language`. The result first; no introduction, closing recap or repeating the question. A table, diagram or worked example when it replaces longer text. If they say they do not understand, or you explain the same thing twice, switch to a diagram or a worked example (format and view: skill `diagram-conventions`); if they ask for more detail, answer in full.
 - **Always exact:** code, commands, paths, SHAs, numbers, error messages and quotes; never abbreviate them.
 
 ## Constraints

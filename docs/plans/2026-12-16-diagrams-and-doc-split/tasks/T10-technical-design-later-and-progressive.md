@@ -27,7 +27,7 @@
 - **Executor:** Claude Code · opus
 - **Commit:** `8a48a65`
 - **Tokens:** 25k
-- **Locations:** 0 outside; `documentation-conventions` «Backlog» not changed: its «Enters» list does not name a deferred Technical Design and «Who writes» names only `close-task`
+- **Locations:** 0 outside; the follow-up in `documentation-conventions` «Backlog» («Enters» and «Who writes» name the deferred Technical Design) was made by the orchestrator in `113d326`
 
 ## Notes
 

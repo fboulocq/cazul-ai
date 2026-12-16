@@ -2,11 +2,11 @@
 
 ## Status
 
-- **Status:** In progress
+- **Status:** Closed
 - **Type · Risk · Mode:** CHANGE · Moderate · One pass
-- **Created · Approved · Closed · Updated:** 2026-12-16 · 2026-12-16 — chat · — · 2026-12-16
+- **Created · Approved · Closed · Updated:** 2026-12-16 · 2026-12-16 — chat · 2026-12-16 · 2026-12-16
 - **Origin:** direct request
-- **Summary:** —
+- **Summary:** [summary.md](summary.md)
 
 ## Problem
 
@@ -75,17 +75,17 @@ The human approved the design of a whole data model without ever seeing a diagra
 
 - **Review:** at the end
 
-- [ ] **AC04 — ERD on top of the data model**
+- [x] **AC04 — ERD on top of the data model**
   When `data-model.md` is written → The system must open it with a Mermaid `erDiagram` of entities, keys and relationships only → And the Technical Design must link it instead of holding its own.
-  Tested in the `data-model.md` and `technical-design.md` templates and `conventions/workflow-conventions/assets/test_check_plan.ps1`
+  Tested in the `data-model.md` and `technical-design.md` templates and `conventions/workflow-conventions/assets/test_check_plan.ps1` · Evidence: check-skills, test-hooks, test_check_plan and plugin validate OK; [review](review.md#s06--round-1) · commit `c4c9174`
 
-- [ ] **AC05 — Draft ERD in the design stage**
+- [x] **AC05 — Draft ERD in the design stage**
   When `design-solution` presents the data piece → The system must draw a draft ERD in the chat with the touched entities and their direct neighbors → And mark new or changed entities as a proposal.
-  Tested in the `design-solution` skill text
+  Tested in the `design-solution` skill text · Evidence: check-skills, test-hooks, test_check_plan and plugin validate OK; [review](review.md#s06--round-1) · commit `ab1103a`
 
-- [ ] **AC06 — Technical Design can wait**
+- [x] **AC06 — Technical Design can wait**
   If the human answers «not now» to the Technical Design offer → The system must record `later` with a backlog item when the project keeps one → And in an existing project the Technical Design grows with the sections each change touches.
-  Tested in the `technical-design-conventions`, `scope-change` and `project-template.md` text; `tests/sessions/design-decline` expected still holds
+  Tested in the `technical-design-conventions`, `scope-change` and `project-template.md` text; `tests/sessions/design-decline` expected still holds · Evidence: check-skills, test-hooks, test_check_plan and plugin validate OK; [review](review.md#s06--round-1) · commit `8a48a65`
 
 - [x] [T08 — ERD on top of the data model](tasks/T08-erd-on-top-of-data-model.md) · 45k / 50-65k
 - [x] [T09 — Draft ERD in design-solution](tasks/T09-draft-erd-in-design-solution.md) · 10k / 50-65k
@@ -95,9 +95,9 @@ The human approved the design of a whole data model without ever seeing a diagra
 
 - **Review:** at the end
 
-- [ ] **AC07 — What runs at the same time**
+- [x] **AC07 — What runs at the same time**
   When `audit-performance` traces a flow that shares data or resources → The system must list each process with its trigger, frequency, reads, writes and what protects it → And draw it with the concurrency view of `diagram-conventions`.
-  Tested in the `audit-performance` and `diagram-conventions` text
+  Tested in the `audit-performance` and `diagram-conventions` text · Evidence: check-skills, test-hooks, test_check_plan and plugin validate OK; [review](review.md#s06--round-1) · commit `ca948d7`
 
 - [x] [T11 — Concurrency inventory in audit-performance](tasks/T11-concurrency-inventory.md) · 10k / 55-70k
 
@@ -105,13 +105,13 @@ The human approved the design of a whole data model without ever seeing a diagra
 
 - **Review:** at the end
 
-- [ ] **AC08 — Diagram trigger in every session**
+- [x] **AC08 — Diagram trigger in every session**
   If the human says they do not understand, or the agent explains the same thing twice → The system must switch to a diagram or a worked example → And the start hook's brevity line must say so.
-  Tested in `hooks/test-hooks.ps1` and the `ground-rules` text
+  Tested in `hooks/test-hooks.ps1` and the `ground-rules` text · Evidence: check-skills, test-hooks, test_check_plan and plugin validate OK; [review](review.md#s06--round-1) · commit `7b44391`
 
-- [ ] **AC09 — Unused code from the change is removed**
+- [x] **AC09 — Unused code from the change is removed**
   When a change leaves imports, variables or functions unused → The system must remove them → And flag dead code that was already there without removing it.
-  Tested in the `ground-rules` text
+  Tested in the `ground-rules` text · Evidence: check-skills, test-hooks, test_check_plan and plugin validate OK; [review](review.md#s06--round-1) · commit `7e3eaff`
 
 - [x] [T12 — ground-rules owns diagrams and orphans](tasks/T12-ground-rules-diagrams-and-orphans.md) · 40k / 60-75k
 - [x] [T13 — Hook brevity line names diagrams](tasks/T13-hook-brevity-line.md) · 30k / 70-90k
@@ -120,18 +120,18 @@ The human approved the design of a whole data model without ever seeing a diagra
 
 - **Review:** at the end
 
-- [ ] **AC10 — Outcome before scope**
+- [x] **AC10 — Outcome before scope**
   If the human wants something but the goal is unclear → The system must ask what they want to reach before scoping or interviewing → And stop there in unattended mode.
-  Tested in the `interview-decisions`, `scope-change` and `coordinator` text
+  Tested in the `interview-decisions`, `scope-change` and `coordinator` text · Evidence: check-skills, test-hooks, test_check_plan and plugin validate OK; [review](review.md#s06--round-1) · commit `4a9a19b`
 
 - [x] [T14 — Outcome question in interview-decisions](tasks/T14-outcome-question.md) · 40k / 60-80k
 
 ### S06 — sync-setup trims what subagents load
 
-- **Review:** pending
-- [ ] **AC11 — sync-setup trims project MCP servers and connectors**
+- **Review:** round 1 · 1 blocker, fixed → [review](review.md#s06--round-1)
+- [x] **AC11 — sync-setup trims project MCP servers and connectors**
   When `sync-setup` reviews plugins → The system must also propose turning off project MCP servers used only now and then (`disabledMcpjsonServers` in `.claude/settings.local.json`) → And `ENABLE_CLAUDEAI_MCP_SERVERS=false` when the claude.ai connectors are unused.
-  Tested in the `sync-setup` text and `tests/sessions/sync-setup` expected
+  Tested in the `sync-setup` text, checked against the Claude Code docs in the final review · Evidence: check-skills, test-hooks, test_check_plan and plugin validate OK; [review](review.md#s06--round-1) · commit `f2982e5`
 
 - [x] [T15 — sync-setup trims MCP servers and connectors](tasks/T15-sync-setup-trims-mcp.md) · 40k / 60-80k
 

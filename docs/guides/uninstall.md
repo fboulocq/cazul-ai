@@ -34,7 +34,7 @@ In each repo where you used the kit, remove what it left, if you no longer want 
 | Permission rules | Same file | Delete the rules the kit proposed and you accepted under `permissions.allow`: the test rule (for example `Bash(npm test*)`) and any rule for an MCP tool or a command the work needed |
 | Plugins turned off per repo | `.claude/settings.local.json` | Delete the `"<plugin>@<marketplace>": false` entries under `enabledPlugins` that the `sync-setup` «Plugins» step set |
 | `.mcp.json` servers turned off per repo | `.claude/settings.local.json` | Delete the servers under `disabledMcpjsonServers` that the `sync-setup` «Plugins» step set |
-| claude.ai connectors turned off per repo | `.claude/settings.local.json` | Delete `ENABLE_CLAUDEAI_MCP_SERVERS` under `env`, if you accepted it in the `sync-setup` «Plugins» step |
+| claude.ai connectors turned off per repo | `.claude/settings.local.json` | Delete `"disableClaudeAiConnectors": true`, if you accepted it in the `sync-setup` «Plugins» step |
 | `AskUserQuestion` turned off per repo | `.claude/settings.local.json` | Delete `"AskUserQuestion"` under `permissions.deny`, if you accepted it in the `sync-setup` «Plugins» step |
 | Git ignore for the local settings | `.gitignore` | Delete the `.claude/settings.local.json` line, if Claude added it: the start hook (autocompact), the test permission or the `sync-setup` «Plugins» step can ask for it |
 | Mentor style | `.claude/settings.local.json` | Delete `outputStyle` if you picked Mentor, or pick another style with `/output-style` |

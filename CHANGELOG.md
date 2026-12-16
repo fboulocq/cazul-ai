@@ -17,7 +17,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 - `audit-performance` lists what runs at the same time on the same data (process, trigger, frequency, reads, writes, what protects it), with a concurrency view in `diagram-conventions`.
 - `interview-decisions` asks first what the human wants to reach when the goal is unclear; unattended mode stops there.
 - `ground-rules`: remove the imports, variables and functions your change left unused; flag dead code that was already there.
-- `sync-setup` proposes turning off project MCP servers used only now and then and the claude.ai connectors when unused, so subagents start with less context.
+- `sync-setup` proposes turning off project MCP servers used only now and then (`disabledMcpjsonServers`) and the claude.ai connectors when unused (`disableClaudeAiConnectors`), so subagents start with less context.
 
 ### Changed
 
