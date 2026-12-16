@@ -27,7 +27,7 @@ Skills are read by agents and also by the humans who maintain them: they must be
 
 - Each rule lives in one skill; the others name it. Before adding something, search whether it already exists.
 - When changing a term, format or status, search where else it is used and report which skills are left out of line.
-- Fixed vocabulary (use it, do not invent another; the plan glossary is in `workflow-conventions`, «Glossary»; the domain glossary is `documentation-conventions`, «Domain glossary»):
+- Fixed vocabulary (use it, do not invent another; the plan glossary is in `workflow-conventions`, «Glossary»; the domain glossary is `technical-design-conventions`, «Domain glossary»):
   - Plan, mode, tasks, estimates and plan files: skill `plan-conventions`. IDs `AC01` (criteria), `S01` (stages), `T01` (tasks). Review: `Blocker` / `Suggestion`, IDs `F01`.
   - Change types, risk and statuses: skill `workflow-conventions`.
   - Adversarial review: IDs `A01`, confidence and severity `high` / `medium` / `low`, states `probable` / `discarded` / `confirmed`: skill `workflow-conventions`.

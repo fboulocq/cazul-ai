@@ -24,7 +24,10 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · opus
+- **Commit:** this commit (hash in the delivery)
+- **Tokens:** ~20k
+- **Locations:** 0 outside, 0 wrong; `plugin.json` entries and new `docs/skills.md` rows already done in T01/T02; `AGENTS.md:34-35` (analysis template, backlog) stay in `documentation-conventions`; also filled T01-T03 commit hashes
 
 ## Notes
 
