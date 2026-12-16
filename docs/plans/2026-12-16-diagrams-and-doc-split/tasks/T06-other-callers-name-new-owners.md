@@ -25,7 +25,10 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · opus
+- **Commit:** this commit (hash in the delivery)
+- **Tokens:** ~25k
+- **Locations:** 0 outside, 0 wrong; repo grep (agents/, hooks/, README*, docs/, site/, analysis/, meta/) found no other moved-section reference; the remaining `documentation-conventions` mentions are Analysis, ADR, Backlog, README/guides or the analysis template
 
 ## Notes
 

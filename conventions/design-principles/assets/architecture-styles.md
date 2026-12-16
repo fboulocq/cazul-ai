@@ -169,4 +169,4 @@ Decide where the code lives before choosing styles: the layout bounds how compon
 | Separate repos per component | Different teams, release rhythms or access rules | Contract changes need versioning and coordination across repos; shared code needs a package |
 
 - Backend and frontend together when one team ships them and a feature touches both; apart when they have different owners, release cadence or access.
-- Write the choice and its reason in `architecture.md` (skill `documentation-conventions`, «Architecture»); an ADR records it if it is hard to reverse.
+- Write the choice and its reason in `architecture.md` (skill `technical-design-conventions`, «Architecture»); an ADR records it if it is hard to reverse.

@@ -27,12 +27,12 @@ One question decides how much to design: **how much will it cost to change this 
 
 Order is not cheap: disorder piles up one file at a time.
 
-- **The project map rules:** the `## Structure` section of `.cazul/project.md`, the summary of `architecture.md`, which is the source of the map (skill `documentation-conventions`, «Architecture»). If there is none, follow how the neighboring code is organized and recognize the style with the [catalog of styles](assets/architecture-styles.md); the stack's official documentation comes first for the detected version (skill `coordinator`, «Tools»).
+- **The project map rules:** the `## Structure` section of `.cazul/project.md`, the summary of `architecture.md`, which is the source of the map (skill `technical-design-conventions`, «Architecture»). If there is none, follow how the neighboring code is organized and recognize the style with the [catalog of styles](assets/architecture-styles.md); the stack's official documentation comes first for the detected version (skill `coordinator`, «Tools»).
 - **Nothing loose at the root of a domain:** each new file goes in the folder of its operation (`<Domain>/<Operation>/`, with its ports in `Interfaces/`), and tests mirror the path. If there is no folder for its operation, create it following the pattern of its neighbors.
 - **An operation's request and response** go in its folder, never in a global `DTOs/` folder, and are named `<Operation>RequestDto` and `<Operation>ResponseDto` in any language (suffix `Dto`, not `DTO`), with the language's type-name casing. If the repo already uses another suffix, follow it.
 - **One responsibility per class.** Going past about 400 lines is the signal to check whether it mixes several; if it does, split it.
 - **Existing drift** (loose files, a class with several responsibilities): flag it and propose reorganizing it as a separate task, in a commit that only moves files. Do not mix it with the change in progress.
-- **Gradual migration** (a project with no architecture, or with drift across many modules): record the target in `architecture.md`, with its table `Module | Current | Target | Status` (skill `documentation-conventions`, «Architecture»). New code goes to the target; each existing module moves in its own move-only task, and its row changes status. Never rewrite everything at once.
+- **Gradual migration** (a project with no architecture, or with drift across many modules): record the target in `architecture.md`, with its table `Module | Current | Target | Status` (skill `technical-design-conventions`, «Architecture»). New code goes to the target; each existing module moves in its own move-only task, and its row changes status. Never rewrite everything at once.
 
 ## Rules
 
