@@ -8,6 +8,10 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Added
+
+- `sync-setup` checks the kit's published version first: if the marketplace has a newer one than the installed, it stops and gives the update command and a new session before comparing templates.
+
 ## [1.2.0] - 2026-12-15
 
 ### Added
