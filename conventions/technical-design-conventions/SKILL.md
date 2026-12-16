@@ -75,4 +75,3 @@ Written by the design stage (skill `design-solution`) or on request; the Technic
 ## Constraints
 
 - The general documentation constraints apply (skill `documentation-conventions`, «Constraints»).
-- Do not migrate, rename or delete existing design documents without approval.

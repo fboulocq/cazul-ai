@@ -49,19 +49,19 @@ The human approved the design of a whole data model without ever seeing a diagra
 
 ### S01 — Documentation rules split into three skills
 
-- **Review:** pending
+- **Review:** round 1 · no blockers → [review](review.md#s01--round-1)
 
-- [ ] **AC01 — Two new skills hold the moved rules**
+- [x] **AC01 — Two new skills hold the moved rules**
   When an agent needs the Technical Design, data model, contracts, rules or glossary → The system must find them in `technical-design-conventions` → And the diagram formats, views and examples in `diagram-conventions`, each with its assets.
-  Tested in `scripts/check-skills.ps1` and reading both skills
+  Tested in `scripts/check-skills.ps1` and reading both skills · Evidence: check-skills, test-check-skills and plugin validate OK; [review](review.md#s01--round-1) · commit `2610b78`
 
-- [ ] **AC02 — documentation-conventions keeps only general writing**
+- [x] **AC02 — documentation-conventions keeps only general writing**
   When an agent loads `documentation-conventions` → The system must hold Markdown, facts and proposals, Analysis, ADR, Backlog and their assets only → And name the two new skills for the rest, without links into their folders.
-  Tested in `scripts/check-skills.ps1` (rule 5) and `grep` of moved section names
+  Tested in `scripts/check-skills.ps1` (rule 5) and `grep` of moved section names · Evidence: check-skills, test-check-skills and plugin validate OK; [review](review.md#s01--round-1) · commit `135618a`
 
-- [ ] **AC03 — Every caller names the new owner**
+- [x] **AC03 — Every caller names the new owner**
   When any skill, agent, hook, doc or scenario cites a moved section → The system must name the skill that now owns it → And `.claude-plugin/plugin.json`, `docs/skills.md`, `AGENTS.md` and `CHANGELOG.md` list the new skills.
-  Tested in `grep -rn "documentation-conventions" .` against the moved section names, `claude plugin validate .` and `scripts/test-check-skills.ps1`
+  Tested in `grep -rn "documentation-conventions" .` against the moved section names, `claude plugin validate .` and `scripts/test-check-skills.ps1` · Evidence: check-skills, test-check-skills and plugin validate OK; [review](review.md#s01--round-1) · commit `88dae94`
 
 - [x] [T01 — Create technical-design-conventions](tasks/T01-create-technical-design-conventions.md) · 60k / 60-80k
 - [x] [T02 — Create diagram-conventions](tasks/T02-create-diagram-conventions.md) · 25k / 50-65k
@@ -87,9 +87,9 @@ The human approved the design of a whole data model without ever seeing a diagra
   If the human answers «not now» to the Technical Design offer → The system must record `later` with a backlog item when the project keeps one → And in an existing project the Technical Design grows with the sections each change touches.
   Tested in the `technical-design-conventions`, `scope-change` and `project-template.md` text; `tests/sessions/design-decline` expected still holds
 
-- [ ] [T08 — ERD on top of the data model](tasks/T08-erd-on-top-of-data-model.md)
-- [ ] [T09 — Draft ERD in design-solution](tasks/T09-draft-erd-in-design-solution.md)
-- [ ] [T10 — Technical Design later and progressive](tasks/T10-technical-design-later-and-progressive.md)
+- [x] [T08 — ERD on top of the data model](tasks/T08-erd-on-top-of-data-model.md) · 45k / 50-65k
+- [x] [T09 — Draft ERD in design-solution](tasks/T09-draft-erd-in-design-solution.md) · 10k / 50-65k
+- [x] [T10 — Technical Design later and progressive](tasks/T10-technical-design-later-and-progressive.md) · 25k / 80-100k
 
 ### S03 — Performance audits see concurrency
 
@@ -99,7 +99,7 @@ The human approved the design of a whole data model without ever seeing a diagra
   When `audit-performance` traces a flow that shares data or resources → The system must list each process with its trigger, frequency, reads, writes and what protects it → And draw it with the concurrency view of `diagram-conventions`.
   Tested in the `audit-performance` and `diagram-conventions` text
 
-- [ ] [T11 — Concurrency inventory in audit-performance](tasks/T11-concurrency-inventory.md)
+- [x] [T11 — Concurrency inventory in audit-performance](tasks/T11-concurrency-inventory.md) · 10k / 55-70k
 
 ### S04 — Diagrams when the human does not follow, and no orphans
 

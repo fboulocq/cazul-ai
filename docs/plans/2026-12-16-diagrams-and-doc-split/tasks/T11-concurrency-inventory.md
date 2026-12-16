@@ -23,7 +23,7 @@
 ## Implemented
 
 - **Executor:** Claude Code · opus
-- **Commit:** this commit
+- **Commit:** `ca948d7`
 - **Tokens:** 10k
 - **Locations:** 0 outside
 

@@ -26,7 +26,7 @@
 ## Implemented
 
 - **Executor:** Claude Code · opus
-- **Commit:** this commit
+- **Commit:** `c4c9174`
 - **Tokens:** 45k
 - **Locations:** 0 outside; `technical-design.md` index also drops its separate data model line (the ERD line links it)
 

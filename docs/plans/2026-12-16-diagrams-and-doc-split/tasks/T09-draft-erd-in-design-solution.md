@@ -21,7 +21,7 @@
 ## Implemented
 
 - **Executor:** Claude Code · opus
-- **Commit:** this commit
+- **Commit:** `ab1103a`
 - **Tokens:** 10k
 - **Locations:** 0 outside
 
