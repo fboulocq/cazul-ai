@@ -33,7 +33,7 @@ description: Entry point that recognizes the context, recovers `.cazul/` and pic
 
 ## Working with the human
 
-- **Communication:** use a diagram when it clarifies more than text, and talk about actions, not skill names.
+- **Communication:** when to use a diagram: skill `ground-rules`, «Brevity»; talk about actions, not skill names.
 - **Decisions:** when asking for one, recommend an option and explain its consequence (skill `interview-decisions`).
 - **Scope:** with a clear request and Direct mode (skill `plan-conventions`, «Plan and log»): implement, test and commit locally. With a plan: an approved plan first (skills `workflow-conventions` and `scope-change`); moderate or critical risk never goes without a plan. Analyzing or planning does not authorize implementing.
 - **Next step in a staged plan:** if the active plan is `Mode: Staged` and the next stage has not had its stage round, the next step is the stage round (skill `interview-decisions`, «Stage round») before implementing.
