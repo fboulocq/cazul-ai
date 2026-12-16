@@ -5,6 +5,8 @@ description: Agree on decisions through a recoverable interview proportionate to
 
 # Interview decisions
 
+**Outcome first.** If the goal is unclear, before step 1 ask one open question: what the human wants to reach (what changes for them when it is done). It is the exception to the options and recommendation of step 2. Unattended mode stops here (skill `workflow-conventions`, «Unattended mode»).
+
 ## Steps
 
 1. **Build the frontier** from the plan or the proposal: empty fields, unaccepted assumptions and ⏳ decisions. When resuming, recompute it from the document without including accepted assumptions or re-asking what is already saved. Before the first round, summarize what you understood as *confirmed / assumption / to decide* so the human can correct it. If the researcher listed tensions (skill `scope-change`, step 4), they are the frontier's core.
