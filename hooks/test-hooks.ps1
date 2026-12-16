@@ -20,7 +20,7 @@ function Get-SyncLine {
     return "cazul-ai: ``.cazul/project.md`` records kit version $RegisteredVersion and the installed one is $installedVersion. Without stopping the work, end this turn's reply to the human with one line saying so and suggesting skill ``sync-setup``."
 }
 
-$brevityLine = 'cazul-ai: be brief (skill `ground-rules`, «Brevity»): to the human, the result first, short and grammatical, with no introduction or recap; between agents, fragments with every required field; code, commands, paths and errors exact.'
+$brevityLine = 'cazul-ai: be brief (skill `ground-rules`, «Brevity»): to the human, the result first, short and grammatical, with no introduction or recap, and a diagram or worked example if they do not follow or you repeat an explanation; between agents, fragments with every required field; code, commands, paths and errors exact.'
 
 # The brevity line goes right after the language line, so each language variant carries it attached.
 $noLanguageLine = "cazul-ai: the project declares no language; reply in the language and register of the human message (voseo if they use it), even if the kit skills are in another language.`n$brevityLine"

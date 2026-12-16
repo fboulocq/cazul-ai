@@ -47,7 +47,7 @@ elif [ -n "$language" ]; then
 else
   echo 'cazul-ai: the project declares no language; reply in the language and register of the human message (voseo if they use it), even if the kit skills are in another language.'
 fi
-echo 'cazul-ai: be brief (skill `ground-rules`, «Brevity»): to the human, the result first, short and grammatical, with no introduction or recap; between agents, fragments with every required field; code, commands, paths and errors exact.'
+echo 'cazul-ai: be brief (skill `ground-rules`, «Brevity»): to the human, the result first, short and grammatical, with no introduction or recap, and a diagram or worked example if they do not follow or you repeat an explanation; between agents, fragments with every required field; code, commands, paths and errors exact.'
 
 # Size of the memory the orchestrator reads at every start and compaction: warn when a file passes its cap.
 # Bytes by `wc -c` (portable, same with CRLF); no line if the file is missing or within the cap.
