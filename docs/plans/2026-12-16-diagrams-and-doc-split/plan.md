@@ -2,7 +2,7 @@
 
 ## Status
 
-- **Status:** Approved
+- **Status:** In progress
 - **Type · Risk · Mode:** CHANGE · Moderate · One pass
 - **Created · Approved · Closed · Updated:** 2026-12-16 · 2026-12-16 — chat · — · 2026-12-16
 - **Origin:** direct request
@@ -63,13 +63,13 @@ The human approved the design of a whole data model without ever seeing a diagra
   When any skill, agent, hook, doc or scenario cites a moved section → The system must name the skill that now owns it → And `.claude-plugin/plugin.json`, `docs/skills.md`, `AGENTS.md` and `CHANGELOG.md` list the new skills.
   Tested in `grep -rn "documentation-conventions" .` against the moved section names, `claude plugin validate .` and `scripts/test-check-skills.ps1`
 
-- [ ] [T01 — Create technical-design-conventions](tasks/T01-create-technical-design-conventions.md)
-- [ ] [T02 — Create diagram-conventions](tasks/T02-create-diagram-conventions.md)
-- [ ] [T03 — Trim documentation-conventions](tasks/T03-trim-documentation-conventions.md)
-- [ ] [T04 — Register the new skills](tasks/T04-register-new-skills.md)
-- [ ] [T05 — Flow skills name the new owners](tasks/T05-flow-skills-name-new-owners.md)
-- [ ] [T06 — Other callers name the new owners](tasks/T06-other-callers-name-new-owners.md)
-- [ ] [T07 — CHANGELOG for the split](tasks/T07-changelog-for-the-split.md)
+- [x] [T01 — Create technical-design-conventions](tasks/T01-create-technical-design-conventions.md) · 60k / 60-80k
+- [x] [T02 — Create diagram-conventions](tasks/T02-create-diagram-conventions.md) · 25k / 50-65k
+- [x] [T03 — Trim documentation-conventions](tasks/T03-trim-documentation-conventions.md) · 15k / 60-80k
+- [x] [T04 — Register the new skills](tasks/T04-register-new-skills.md) · 21k / 50-65k
+- [x] [T05 — Flow skills name the new owners](tasks/T05-flow-skills-name-new-owners.md) · 21k / 60-75k
+- [x] [T06 — Other callers name the new owners](tasks/T06-other-callers-name-new-owners.md) · 21k / 50-65k
+- [x] [T07 — CHANGELOG for the split](tasks/T07-changelog-for-the-split.md) · 20k / 46-50k
 
 ### S02 — The data model is seen while it is agreed
 

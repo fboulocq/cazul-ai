@@ -26,8 +26,8 @@
 ## Implemented
 
 - **Executor:** Claude Code · sonnet
-- **Commit:** 2610b78
-- **Tokens:** ~25k
+- **Commit:** `2610b78`
+- **Tokens:** 25k
 - **Locations:** 2 outside (Diagrams section and Mermaid/C4 Tools line removed from `documentation-conventions/SKILL.md`, from T03; `plugin.json` and `docs/skills.md` rows, from T04, required by the validator), 0 wrong
 
 ## Notes

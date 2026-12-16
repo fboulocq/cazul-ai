@@ -27,8 +27,8 @@
 ## Implemented
 
 - **Executor:** Claude Code · sonnet
-- **Commit:** 0307c1c
-- **Tokens:** ~75k
+- **Commit:** `0307c1c`
+- **Tokens:** 60k
 - **Locations:** 2 outside (catalog rows and section removal in `documentation-conventions/SKILL.md`, from T03; `plugin.json` and `docs/skills.md` rows, from T04, required by the validator), 1 extra (`assets/technical-design.md:62` named `documentation-conventions`, «Architecture»)
 
 ## Notes
