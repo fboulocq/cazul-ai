@@ -11,6 +11,12 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 ### Added
 
 - `sync-setup` checks the kit's published version first: if the marketplace has a newer one than the installed, it stops and gives the update command and a new session before comparing templates.
+- `technical-design-conventions` skill: domain glossary, Technical Design, architecture, data model, contracts and rules docs, moved out of `documentation-conventions`.
+- `diagram-conventions` skill: chooses a diagram's format and view by where it is read and the question it answers, in the chat or a document.
+
+### Changed
+
+- `documentation-conventions` is narrower: README, analysis, ADR, guides and backlog. The skills that named it for the Technical Design, glossary, architecture, data model, contracts, rules or diagrams now name `technical-design-conventions` or `diagram-conventions`.
 
 ## [1.2.0] - 2026-12-15
 

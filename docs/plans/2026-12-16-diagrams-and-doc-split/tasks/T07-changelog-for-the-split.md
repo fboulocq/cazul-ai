@@ -19,7 +19,10 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · opus
+- **Commit:** this commit (hash in the delivery)
+- **Tokens:** ~8k
+- **Locations:** 0 outside, 0 wrong; entries under `[Unreleased]` Added (two skills) and a new Changed (narrower `documentation-conventions`)
 
 ## Notes
 
