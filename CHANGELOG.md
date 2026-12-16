@@ -12,6 +12,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ### Added
 
+- The Pages site has a favicon: the wordmark's «c» and its blue hyphen.
 - `sync-setup` checks the kit's published version first: if the marketplace has a newer one than the installed, it stops and gives the update command and a new session before comparing templates.
 - `technical-design-conventions` skill: domain glossary, Technical Design, architecture, data model, contracts and rules docs, moved out of `documentation-conventions`.
 - `diagram-conventions` skill: chooses a diagram's format and view by where it is read and the question it answers, in the chat or a document.

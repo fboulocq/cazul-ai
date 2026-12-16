@@ -2,7 +2,7 @@
 
 How to work on this project. Check here before looking for commands or documentation.
 
-- **Kit:** cazul-ai 1.1.0
+- **Kit:** cazul-ai 1.3.0
 - **Memory:** versioned
 - **Language:** es-AR
 - **Docs language:** en
