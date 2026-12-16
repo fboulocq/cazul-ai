@@ -1,6 +1,6 @@
 ---
 name: documentation-conventions
-description: Choose, write and maintain documentation (README, analysis, ADR, Technical Design, guides, diagrams). Use when creating or editing docs, saving an analysis or explaining something with a diagram.
+description: Write and maintain docs (README, analysis, ADR, guides, backlog). Use when creating or editing docs or saving an analysis; design docs are technical-design-conventions, diagrams diagram-conventions.
 ---
 
 # Documentation conventions
@@ -19,6 +19,7 @@ Every document has a reader and a purpose. A topic lives in one document; the ot
    | A lasting or hard-to-reverse architecture decision | ADR | [Template](assets/adr.md), [example](assets/adr-example.md) and section [ADR](#adr) |
    | Explain the solution to several roles (development, operations, QA, security) | Technical Design | Skill `technical-design-conventions`, «Technical Design» |
    | Learn or operate something | Guide | Markdown basics, chapters by reader and [example](assets/guide-example.md) |
+   | Show relationships, order, decisions or failures | Diagram | Skill `diagram-conventions`, «Diagrams» |
    | Fix the domain vocabulary | Domain glossary | Skill `technical-design-conventions`, «Domain glossary» |
    | Fix fields, types and relations of the stored data | Data model | Skill `technical-design-conventions`, «Data model and contracts» |
    | Fix the components, the repo layout and the style of each | Architecture | Skill `technical-design-conventions`, «Architecture» |

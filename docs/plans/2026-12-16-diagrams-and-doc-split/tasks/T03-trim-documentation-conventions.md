@@ -24,7 +24,10 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · sonnet
+- **Commit:** this commit (hash in the delivery)
+- **Tokens:** ~15k
+- **Locations:** 0 outside, 0 wrong; section removal, catalog rows and Tools trim were already done in T01 and T02 (validator), this commit adds the description and a Diagram catalog row
 
 ## Notes
 
