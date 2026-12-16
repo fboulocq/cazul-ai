@@ -72,6 +72,7 @@ Rules the other skills consult.
 | `datetime-conventions` | Rules for code that reads the clock, converts zones, stores dates or schedules by clock time: injectable clock, explicit zone, what is stored and how it is tested | another skill |
 | `dependency-conventions` | Decides, records, updates and removes the project's external dependencies with the human's approval, in `docs/dependencies.md` | another skill |
 | `design-principles` | Decides how much design is worth it and where each piece goes per the project structure | another skill |
+| `diagram-conventions` | Chooses the format and view of a diagram by where it is read and the question it answers | another skill |
 | `documentation-conventions` | Chooses, writes and maintains documentation: README, analysis, ADR, Technical Design, guides and diagrams | both |
 | `domain-modeling-conventions` | Places business rules in the model that owns them and keeps model, validation and persistence consistent | another skill |
 | `git-conventions` | The kit's Git rules: branches, commits, staging, push and PRs | another skill |

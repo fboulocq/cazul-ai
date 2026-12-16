@@ -35,6 +35,7 @@
     "./conventions/datetime-conventions",
     "./conventions/dependency-conventions",
     "./conventions/design-principles",
+    "./conventions/diagram-conventions",
     "./conventions/documentation-conventions",
     "./conventions/domain-modeling-conventions",
     "./conventions/git-conventions",
