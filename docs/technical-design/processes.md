@@ -32,14 +32,14 @@ For each process: what triggers it, its steps and what happens if it fails. The 
 
 - **Trigger:** the human asks to analyze, scope or plan a change in an existing app, or `coordinator` picks it.
 - **Steps:**
-  1. It investigates flow, consumers and tests, separating facts from hypotheses (if it is broad, it delegates it to the researcher).
+  1. If the goal is unclear, it first asks what the human wants to reach ([interview-decisions](../../flow/interview-decisions/SKILL.md), «Outcome first»). It investigates flow, consumers and tests, separating facts from hypotheses (if it is broad, it delegates it to the researcher).
   2. It identifies the type; a BUG with unknown cause goes through `diagnose-bug` first.
   3. Before the first round, the researcher lists the tensions: premises the reference code contradicts, kit rules and controls it clashes with, new public surfaces and how they are abused, and risks that would be deferred. It interviews from that list with [interview-decisions](../../flow/interview-decisions/SKILL.md): if the change touches an exposed surface (public, with account or internal), it also asks about the exposure ([security-baseline](../../conventions/security-baseline/SKILL.md)); rounds of 3 to 5 questions with a recommendation; it saves each round in `interview.md` when asking it (with the answers empty), fills in the answers when it gets them, and leaves the round reached in `state.md`.
   4. If the data, the contracts or a sensitive rule change, it designs the solution with `design-solution`; if the change creates a component or changes a boundary, that part goes to `start-project`.
   5. If the look or use of a screen changes, the implementer builds a static, throwaway prototype (in the plan folder) and the human approves it before estimating.
   6. It classifies the risk (low, moderate, critical) and, with moderate or critical risk, writes the vertical tasks and estimates them with the researcher, who first reads «Estimate vs actual» and the lessons of the last 3 summaries and «Learnings» of `project.md` to set the floor (the actual minimum; with no history it says so). Per task it gives a token range, `file:line` and what changes there; discovery goes as `open (discovery) · budget <N>k`. With that it picks the mode (minimal plan, all at once, by stages).
   7. It writes criteria, and the controls of `security-baseline` and `observability-baseline` that apply to the exposure become criteria; it builds the plan with the template: one file per task (the range in `Estimate` and the locations in `Where`) and one index line in the plan's stage.
-  8. If it applies, it proposes an ADR and offers the Technical Design.
+  8. If it applies, it proposes an ADR and offers the Technical Design (yes, not now or never; «not now» is noted as `later`, with a backlog item when the project keeps one).
   9. It runs the plan checker and asks for the human's approval, together with the ADR proposal and the Technical Design offer; an «Approved» written by the agent is not an authorization.
 - **If it fails:** during discovery no code or Git is touched. If the answers raise the risk, it is reclassified. If a decision stays open, it stays ⏳ in `Decisions` and the plan does not go past `Ready for approval`. If the checker fails, the plan is fixed before asking for approval.
 

@@ -1,6 +1,6 @@
 {
   "name": "cazul-ai",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "cazul-ai (Costa Azul AI): a Claude Code plugin that makes the agent agree on the scope and acceptance criteria with you, delegate the work, get it checked by a separate agent review, and close each criterion with evidence. It keeps project memory between sessions.",
   "author": {
     "name": "fboulocq",
@@ -35,6 +35,7 @@
     "./conventions/datetime-conventions",
     "./conventions/dependency-conventions",
     "./conventions/design-principles",
+    "./conventions/diagram-conventions",
     "./conventions/documentation-conventions",
     "./conventions/domain-modeling-conventions",
     "./conventions/git-conventions",
@@ -44,6 +45,7 @@
     "./conventions/plan-conventions",
     "./conventions/resilience-recovery",
     "./conventions/security-baseline",
+    "./conventions/technical-design-conventions",
     "./conventions/testing-conventions",
     "./conventions/workflow-conventions",
     "./flow/close-task",

@@ -8,6 +8,27 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-16
+
+### Added
+
+- The Pages site has a favicon: the wordmark's «c» and its blue hyphen.
+- `sync-setup` checks the kit's published version first: if the marketplace has a newer one than the installed, it stops and gives the update command and a new session before comparing templates.
+- `technical-design-conventions` skill: domain glossary, Technical Design, architecture, data model, contracts and rules docs, moved out of `documentation-conventions`.
+- `diagram-conventions` skill: chooses a diagram's format and view by where it is read and the question it answers, in the chat or a document.
+- `design-solution` draws a draft ERD in the chat when presenting the data piece, with new or changed entities marked as a proposal.
+- `audit-performance` lists what runs at the same time on the same data (process, trigger, frequency, reads, writes, what protects it), with a concurrency view in `diagram-conventions`.
+- `interview-decisions` asks first what the human wants to reach when the goal is unclear; unattended mode stops there.
+- `ground-rules`: remove the imports, variables and functions your change left unused; flag dead code that was already there.
+- `sync-setup` proposes turning off project MCP servers used only now and then (`disabledMcpjsonServers`) and the claude.ai connectors when unused (`disableClaudeAiConnectors`), so subagents start with less context.
+
+### Changed
+
+- `documentation-conventions` is narrower: README, analysis, ADR, guides and backlog. The skills that named it for the Technical Design, glossary, architecture, data model, contracts, rules or diagrams now name `technical-design-conventions` or `diagram-conventions`.
+- The keys-only ERD opens `docs/technical-design/data-model.md`; the Technical Design index links it.
+- The Technical Design offer accepts «not now»: noted as `later`, with a backlog item when the project keeps one, and offered again. In an existing project it may start partial and grow with each change.
+- `ground-rules` owns when to draw: if the human does not follow, or you explain the same thing twice, switch to a diagram or a worked example. The start hook's brevity line says so.
+
 ## [1.2.0] - 2026-12-15
 
 ### Added

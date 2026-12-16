@@ -27,7 +27,7 @@ It doesn't apply to side-effect-free reads, validation errors or crashes with no
 
 - Findings with location, impact, mechanism (existing or proposed), priority and evidence status (skill `documentation-conventions`).
 - If you only inspected: «mechanism identified; recovery not executed».
-- If a diagram helps (sequence or states), reuse the table's IDs (skill `documentation-conventions`).
+- If a diagram helps (sequence or states), reuse the table's IDs (skill `diagram-conventions`).
 
 ## Tools
 

@@ -7,9 +7,8 @@
 ## Index
 
 - [Processes](#processes)
-- [ERD](#erd) or [State files](#state-files)
+- [ERD](data-model.md#erd) in the data model, if there is a database; otherwise [State files](#state-files)
 - [Architecture](architecture.md) (if it exists)
-- [Data model](data-model.md) (if it exists)
 - [Rules and calculations](rules.md) (if it exists)
 - <only the optional sections used>
 
@@ -25,29 +24,11 @@
   2. <step>
 - **If it fails:** <what happens at each step that can fail, what stays done, whether it is retried or repeated without duplicating, and who is told>.
 
-<!-- If the order between components is not obvious, a sequenceDiagram (skill documentation-conventions, «Diagrams») with the same names. -->
-
-## ERD
-
-<!-- Only if there is a database; otherwise delete this section and use «State files». Only entities, keys and relationships: each block carries only its PK and FK columns, no other attributes; those live in the code or in a linked data document. Syntax: https://mermaid.js.org/syntax/entityRelationshipDiagram.html -->
-
-```mermaid
-erDiagram
-    CUSTOMER ||--o{ ORDER : places
-    CUSTOMER {
-        string id PK
-    }
-    ORDER {
-        string id PK
-        string customer_id FK
-    }
-```
-
-Attributes and types: <link to `data-model.md`, or to the code or schema if there is none>.
+<!-- If the order between components is not obvious, a sequenceDiagram (skill diagram-conventions, «Diagrams») with the same names. -->
 
 ## State files
 
-<!-- Only if there is no database, instead of the ERD. -->
+<!-- Only if there is no database. With one, the ERD opens `data-model.md` and the index links it; do not draw it here. -->
 
 | State file | What it stores | Who writes it and when |
 |---|---|---|
@@ -59,7 +40,7 @@ Attributes and types: <link to `data-model.md`, or to the code or schema if ther
 
 ## Architecture
 
-<!-- Optional. Only the link; the content lives in `architecture.md` (skill `documentation-conventions`, «Architecture»). -->
+<!-- Optional. Only the link; the content lives in `architecture.md` (skill `technical-design-conventions`, «Architecture»). -->
 
 See [architecture](architecture.md). Decision: <link to the ADR>.
 

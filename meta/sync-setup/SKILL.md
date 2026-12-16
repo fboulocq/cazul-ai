@@ -8,6 +8,7 @@ description: Bring `.cazul/` up to date with the kit templates. Use when the hoo
 ## Steps
 
 1. **Read the versions.** The installed one, in the kit's `.claude-plugin/plugin.json` (two folders above this skill), and the recorded one, in the `Kit` line of `.cazul/project.md`. With no record, warn that what changed cannot be narrowed down.
+   - **Published one.** Find the kit's marketplace (`cazul-ai@<marketplace>`) in `~/.claude/plugins/known_marketplaces.json`. If its source is a local directory, skip this check: the kit is read in place. Otherwise run `claude plugin marketplace update <marketplace>` and read `version` in `.claude-plugin/plugin.json` under its `installLocation`. If it is newer than the installed one, stop before step 2: give the human `claude plugin update cazul-ai@<marketplace>` and tell them to run `sync-setup` in a new session, since skills and hooks load at start. If the update fails (no network), say so and go on with the installed one.
 2. **Compare each file with its current template.** Show the diff of each one and what is added, changed or left over.
 
    | File | Template (owner skill) |
@@ -28,20 +29,23 @@ description: Bring `.cazul/` up to date with the kit templates. Use when the hoo
 3. **Ask for confirmation per file** (the missing-line questions, `Backlog` included, go together in the one for `project.md`) and apply only what is confirmed. At the end, write the installed version in the `Kit` line of `project.md`.
 4. **Remind about autocompact** (optional). It is set in `/config`, plugin options «Compact the conversation» and «Where the autocompact setting is saved» (values and how the hook applies them: `docs/guides/configuration.md`, «Autocompact»), from the next session. `/context` shows the active threshold; `CLAUDE_CODE_AUTO_COMPACT_WINDOW` or `DISABLE_AUTO_COMPACT`, if defined, override the option. `sync-setup` never writes or changes it on its own.
 5. **Plugins.** Each repo enables only the plugins it uses; it trims context.
-   1. Read, without writing: installed plugins (`claude plugin list`, or `~/.claude/plugins/installed_plugins.json`, keys `plugin@marketplace`) and user-scope MCP servers (`mcpServers` in `~/.claude.json`).
+   1. Read, without writing: installed plugins (`claude plugin list`, or `~/.claude/plugins/installed_plugins.json`, keys `plugin@marketplace`), user-scope MCP servers (`mcpServers` in `~/.claude.json`) and the project `.mcp.json`.
    2. Propose which ones this repo uses: always `cazul-ai`; the stack's plugins (per `.cazul/project.md`); an MCP a kit skill needs here (for example Playwright if there is a web UI for `verify-running-app`, or the stack's docs MCP).
    3. Ask the human once, with the proposal. With the yes:
       - Merge `"enabledPlugins": {"<plugin>@<marketplace>": false}` for each unused plugin into `.claude/settings.local.json`, keeping its other keys; create it if missing and check it is git-ignored (the repo's or the global ignore).
       - For unused user-scope MCP servers, tell the human to turn them off in `/mcp` (stored per project by the app).
+      - For servers of the project `.mcp.json` used only now and then, merge `"disabledMcpjsonServers": ["<server>"]` into the same file, keeping its other keys (same git-ignore check). `/mcp` cannot turn it back on: to use it again, remove it from that list ([MCP](https://code.claude.com/docs/en/mcp)).
+      - If the claude.ai connectors are unused here, merge `"disableClaudeAiConnectors": true` into the same file, keeping its other keys (same git-ignore check). In the desktop app's local sessions it may not apply; check `/mcp` in the next session and report what you saw.
       - Remind `/reload-plugins`; MCP changes apply in the next session.
       - In the same question, propose denying `AskUserQuestion` here, on by default (the human can decline): questions then come in prose with options, recommendation first and its consequence (skill `interview-decisions`), and a bare tool name in `permissions.deny` removes the tool from the context ([permissions](https://code.claude.com/docs/en/permissions)). With the yes, merge `"permissions": {"deny": ["AskUserQuestion"]}` into the same file, keeping its other keys and existing deny entries (same git-ignore check). Already denied: report it up to date and do not ask.
-   4. **Add as needed.** When a skill needs a plugin or MCP that is disabled here, stop, propose enabling it (remove its `false`) and act on the yes.
+   4. **Add as needed.** When a skill needs a plugin or MCP that is disabled here, stop, propose enabling it (remove its `false`, or its entry in `disabledMcpjsonServers`) and act on the yes.
    - Skills synced from claude.ai, Claude Code built-ins and personal skills in `~/.claude/skills` cannot be turned off per project.
-6. **Report** each check of step 2 and the plugins step (the `AskUserQuestion` deny included) as up to date, applied, pending or not applicable, with the reason; the test `allow` rule always appears.
+6. **Report** the published version check, each check of step 2 and the plugins step (the disabled `.mcp.json` servers, the claude.ai connectors and the `AskUserQuestion` deny included) as up to date, applied, pending or not applicable, with the reason; the test `allow` rule always appears.
 
 ## Constraints
 
 - Write nothing without confirmation per file.
+- Never install or update the plugin; the human does it.
 - Do not touch `~/.claude/settings.json` or other configuration of the human.
 - Never disable `cazul-ai`; never touch `~/.claude.json` (the app rewrites it while running). Touch `.claude/settings.json` (shared) only to add the test `allow` rule with the human's yes (`coordinator`, «Permission to run the tests»), nothing else in it.
 - Do not create `AGENTS.md`.

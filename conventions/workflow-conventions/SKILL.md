@@ -159,7 +159,8 @@ The agent advances approved plans without the human present. This section owns t
   - a model, data or contract change;
   - real sessions (quota);
   - deleting data;
-  - a branch switch with uncommitted changes.
+  - a branch switch with uncommitted changes;
+  - an unclear goal: the outcome question is the human's (skill `interview-decisions`, «Outcome first»).
 - **Provisional, not a stop:** a criterion or scope change, the polish task.
 - **Checked when switching it on, never at night:** permission rules, `sync-setup`, first-run memory questions.
 - **At a stop:**

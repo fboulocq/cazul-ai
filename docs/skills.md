@@ -72,7 +72,8 @@ Rules the other skills consult.
 | `datetime-conventions` | Rules for code that reads the clock, converts zones, stores dates or schedules by clock time: injectable clock, explicit zone, what is stored and how it is tested | another skill |
 | `dependency-conventions` | Decides, records, updates and removes the project's external dependencies with the human's approval, in `docs/dependencies.md` | another skill |
 | `design-principles` | Decides how much design is worth it and where each piece goes per the project structure | another skill |
-| `documentation-conventions` | Chooses, writes and maintains documentation: README, analysis, ADR, Technical Design, guides and diagrams | both |
+| `diagram-conventions` | Chooses the format and view of a diagram by where it is read and the question it answers | both |
+| `documentation-conventions` | Chooses, writes and maintains documentation: README, analysis, ADR, guides and backlog | both |
 | `domain-modeling-conventions` | Places business rules in the model that owns them and keeps model, validation and persistence consistent | another skill |
 | `git-conventions` | The kit's Git rules: branches, commits, staging, push and PRs | another skill |
 | `ground-rules` | Common quality and safety floor for every kit agent, delegated ones included | another skill |
@@ -81,6 +82,7 @@ Rules the other skills consult.
 | `plan-conventions` | Contract of the plan and its files: mode, tasks, estimates, log, review, summary and templates | another skill |
 | `resilience-recovery` | Designs or reviews how an operation with persistent effects recovers from interruptions, unknown results and repeats | another skill |
 | `security-baseline` | Minimum security every app ships with, by surface, with each control's exposure and the negative test that proves it | another skill |
+| `technical-design-conventions` | Writes and maintains the domain glossary, Technical Design, architecture, data model, contracts and rules | both |
 | `testing-conventions` | Writes or reviews readable, isolated unit tests | another skill |
 | `workflow-conventions` | Contract of the flow: change types, risk, statuses, adversarial review, glossary and plan checker | another skill |
 

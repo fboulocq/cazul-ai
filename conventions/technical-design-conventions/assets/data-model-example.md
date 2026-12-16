@@ -3,7 +3,26 @@
 
 > **Status:** Example, not approved.
 
-Logical model with neutral types, valid for any stack. Keys and relationships are drawn in the ERD of the Technical Design.
+Logical model with neutral types, valid for any stack. The ERD draws keys and relationships; each entity's table, its fields.
+
+## ERD
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ ORDER : places
+    ORDER ||--|{ ORDER_LINE : contains
+    CUSTOMER {
+        id id PK
+    }
+    ORDER {
+        id id PK
+        id customer_id FK
+    }
+    ORDER_LINE {
+        id id PK
+        id order_id FK
+    }
+```
 
 Types: `text(n)`, `integer`, `decimal(p,s)`, `boolean`, `date`, `datetime`, `id`, `enum(a, b)`.
 

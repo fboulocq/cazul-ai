@@ -29,7 +29,7 @@ Describes the architecture the project has and the one it aims at. The accepted 
 
 ## Dependency direction
 
-<!-- What may depend on what; a Mermaid `flowchart` if it clarifies (skill `documentation-conventions`, «Diagrams»). -->
+<!-- What may depend on what; a Mermaid `flowchart` if it clarifies (skill `diagram-conventions`, «Diagrams»). -->
 
 - <outer part> depends on <inner part>; never the reverse.
 
