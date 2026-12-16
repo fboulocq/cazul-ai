@@ -27,6 +27,7 @@ Choose the view by the question:
 | Who talks to whom and in what order | `sequenceDiagram` |
 | Which decisions change the path | `flowchart TD` |
 | Which states something goes through | `stateDiagram-v2` |
+| What runs at the same time and what it shares | `flowchart` with one `subgraph` per process around the shared resource, or `sequenceDiagram` with `par` |
 
 - For a defect, show the expected path and where it deviates.
 - Only relevant participants, with the same names as the text. Mark what is a proposal.

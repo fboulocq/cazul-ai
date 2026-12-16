@@ -20,13 +20,18 @@ The question: **how can the application do the same thing faster and with fewer 
    Ask 1 to 3 questions, only if they change the scope.
 2. **Get context.** Real versions (runtime, ORM, database, drivers), environment, hardware, SLO if any and available metrics. If there are no numbers, note «baseline pending»; do not call a time «slow» without context or a target.
 3. **Trace the flow:** entry → domain → database or ORM → I/O, HTTP or broker → output. Count queries, roundtrips, materializations and transaction boundaries when the code shows them. Note how many times it repeats (1, 1,000, 100,000) and with what concurrency. If the flow crosses components, delegate the trace to the researcher (skill `delegate-work`, «Research»).
+
+   If the flow shares data or resources with other processes, add a «What runs at the same time» table, drawn with the concurrency view (skill `diagram-conventions`); «load pending» where there is no data:
+
+   | Process | Trigger | Frequency or peak | Reads | Writes | What protects it |
+   |---|---|---|---|---|---|
 4. **Review each surface** the flow touches:
 
    | Surface | Signals | Evidence to look for | Caution |
    |---|---|---|---|
    | Database and ORM | N+1, full query, missing index, high tracking, one save per row | Generated SQL, execution plan, roundtrips, batch size | Changing batches or transactions changes partial failures; disabling tracking does not always preserve semantics |
    | CPU and memory | Allocations, large objects, GC, hotspots | Counters, traces, profiler | Seeing a `Select` does not prove where the CPU goes |
-   | Concurrency | Locks, thread pool, queues, synchronous blocking | Measured contention, timings, configuration | Parallelizing can saturate the database or the broker |
+   | Concurrency | Locks, thread pool, queues, synchronous blocking | Step 3 «What runs at the same time», measured contention, timings, configuration | Parallelizing can saturate the database or the broker |
    | HTTP and messaging | External latency, retries, timeouts, ack | Metrics per dependency, correlation | Do not alter idempotency or delivery guarantees (skill `resilience-recovery`) |
    | Serialization | Large payloads, double passes, copies | Approximate size, memory and CPU | Do not change the contract or an observable order |
 
