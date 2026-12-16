@@ -23,7 +23,7 @@
 ## Implemented
 
 - **Executor:** Claude Code · sonnet
-- **Commit:** this commit
+- **Commit:** `f2982e5`
 - **Tokens:** 40k
 - **Locations:** 0 outside
 

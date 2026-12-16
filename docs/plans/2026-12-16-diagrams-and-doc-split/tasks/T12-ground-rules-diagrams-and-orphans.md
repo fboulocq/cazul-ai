@@ -25,7 +25,7 @@
 ## Implemented
 
 - **Executor:** Claude Code · sonnet
-- **Commit:** this commit
+- **Commit:** `7e3eaff`
 - **Tokens:** 40k
 - **Locations:** 0 outside; diagram-conventions opening already pointed to «Brevity»
 

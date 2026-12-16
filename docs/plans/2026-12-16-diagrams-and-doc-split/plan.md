@@ -113,8 +113,8 @@ The human approved the design of a whole data model without ever seeing a diagra
   When a change leaves imports, variables or functions unused → The system must remove them → And flag dead code that was already there without removing it.
   Tested in the `ground-rules` text
 
-- [ ] [T12 — ground-rules owns diagrams and orphans](tasks/T12-ground-rules-diagrams-and-orphans.md)
-- [ ] [T13 — Hook brevity line names diagrams](tasks/T13-hook-brevity-line.md)
+- [x] [T12 — ground-rules owns diagrams and orphans](tasks/T12-ground-rules-diagrams-and-orphans.md) · 40k / 60-75k
+- [x] [T13 — Hook brevity line names diagrams](tasks/T13-hook-brevity-line.md) · 30k / 70-90k
 
 ### S05 — An unclear goal is asked first
 
@@ -124,7 +124,7 @@ The human approved the design of a whole data model without ever seeing a diagra
   If the human wants something but the goal is unclear → The system must ask what they want to reach before scoping or interviewing → And stop there in unattended mode.
   Tested in the `interview-decisions`, `scope-change` and `coordinator` text
 
-- [ ] [T14 — Outcome question in interview-decisions](tasks/T14-outcome-question.md)
+- [x] [T14 — Outcome question in interview-decisions](tasks/T14-outcome-question.md) · 40k / 60-80k
 
 ### S06 — sync-setup trims what subagents load
 
@@ -133,7 +133,7 @@ The human approved the design of a whole data model without ever seeing a diagra
   When `sync-setup` reviews plugins → The system must also propose turning off project MCP servers used only now and then (`disabledMcpjsonServers` in `.claude/settings.local.json`) → And `ENABLE_CLAUDEAI_MCP_SERVERS=false` when the claude.ai connectors are unused.
   Tested in the `sync-setup` text and `tests/sessions/sync-setup` expected
 
-- [ ] [T15 — sync-setup trims MCP servers and connectors](tasks/T15-sync-setup-trims-mcp.md)
+- [x] [T15 — sync-setup trims MCP servers and connectors](tasks/T15-sync-setup-trims-mcp.md) · 40k / 60-80k
 
 ## Size
 
