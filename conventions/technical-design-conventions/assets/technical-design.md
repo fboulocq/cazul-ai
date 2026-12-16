@@ -25,7 +25,7 @@
   2. <step>
 - **If it fails:** <what happens at each step that can fail, what stays done, whether it is retried or repeated without duplicating, and who is told>.
 
-<!-- If the order between components is not obvious, a sequenceDiagram (skill documentation-conventions, «Diagrams») with the same names. -->
+<!-- If the order between components is not obvious, a sequenceDiagram (skill diagram-conventions, «Diagrams») with the same names. -->
 
 ## ERD
 
@@ -59,7 +59,7 @@ Attributes and types: <link to `data-model.md`, or to the code or schema if ther
 
 ## Architecture
 
-<!-- Optional. Only the link; the content lives in `architecture.md` (skill `documentation-conventions`, «Architecture»). -->
+<!-- Optional. Only the link; the content lives in `architecture.md` (skill `technical-design-conventions`, «Architecture»). -->
 
 See [architecture](architecture.md). Decision: <link to the ADR>.
 

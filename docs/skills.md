@@ -81,6 +81,7 @@ Rules the other skills consult.
 | `plan-conventions` | Contract of the plan and its files: mode, tasks, estimates, log, review, summary and templates | another skill |
 | `resilience-recovery` | Designs or reviews how an operation with persistent effects recovers from interruptions, unknown results and repeats | another skill |
 | `security-baseline` | Minimum security every app ships with, by surface, with each control's exposure and the negative test that proves it | another skill |
+| `technical-design-conventions` | Writes and maintains the domain glossary, Technical Design, architecture, data model, contracts and rules | another skill |
 | `testing-conventions` | Writes or reviews readable, isolated unit tests | another skill |
 | `workflow-conventions` | Contract of the flow: change types, risk, statuses, adversarial review, glossary and plan checker | another skill |
 

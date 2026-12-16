@@ -44,6 +44,7 @@
     "./conventions/plan-conventions",
     "./conventions/resilience-recovery",
     "./conventions/security-baseline",
+    "./conventions/technical-design-conventions",
     "./conventions/testing-conventions",
     "./conventions/workflow-conventions",
     "./flow/close-task",
