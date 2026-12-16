@@ -20,7 +20,10 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · opus
+- **Commit:** this commit
+- **Tokens:** 10k
+- **Locations:** 0 outside
 
 ## Notes
 
