@@ -57,7 +57,7 @@ Architecture: hexagonal — source: `docs/technical-design/architecture.md` (ADR
 - Official documentation, by component and version: `services/api` (Python 3.12, FastAPI) → fastapi.tiangolo.com; `web/` (Angular 19) → angular.dev
 - Plans: `docs/plans/`
 - Dependencies: `docs/dependencies.md` (skill `dependency-conventions`) | none yet
-- Technical Design: `docs/technical-design/index.md` | no Technical Design (declined YYYY-MM-DD)
+- Technical Design: `docs/technical-design/index.md` | later (BL-NN, YYYY-MM-DD) | no Technical Design (declined YYYY-MM-DD)
 
 ## Conventions
 

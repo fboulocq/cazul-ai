@@ -19,12 +19,16 @@ The domain language, the same in conversation, documents and code.
 
 ## Technical Design
 
-It explains the solution and its reasoning, not the classes. It is always offered and never created without the human's yes. The offer is a separate question, not answered with assumptions or with your recommendation, even if the human asked not to be asked. In the design stage (skill `design-solution`), the human approving the data piece counts as that yes; with `design_stage` `off`, or the stage skipped for one change (skill `design-solution`), it is offered as above. A refusal is noted with the date in «Where to look» of `.cazul/project.md` and not offered again.
+It explains the solution and its reasoning, not the classes. It is always offered and never created without the human's yes. The offer is a separate question, not answered with assumptions or with your recommendation, even if the human asked not to be asked. In the design stage (skill `design-solution`), the human approving the data piece counts as that yes; with `design_stage` `off`, or the stage skipped for one change (skill `design-solution`), it is offered as above. The answer is yes, not now or never; the last two are noted in «Where to look» of `.cazul/project.md`:
+
+- **Not now:** `later (BL-NN, YYYY-MM-DD)`, with a backlog item (skill `documentation-conventions`, «Backlog») if the project keeps one; otherwise `later (YYYY-MM-DD)`. It is offered again when that item is taken or a later plan touches a process or persistence.
+- **Never** (also «do not offer it again», even with «not now»): `no Technical Design (declined YYYY-MM-DD)`; not offered again.
 
 - **One template, one file:** `docs/technical-design/index.md`, up to ~300 lines. A section of more than ~80 lines moves to its own file in `docs/technical-design/` and leaves a summary and the link in the index.
 - **Mandatory:**
   - **Processes:** for each one, what triggers it, its steps and what happens if it fails.
   - **ERD, only if there is a database:** it opens the [data model](#data-model-and-contracts), and the index links it instead of drawing its own. Without a database there is no ERD: in its place goes «State files», a table of which file stores what and who writes it.
+- **Partial, in an existing project:** it may start with only the sections the change touches and grow with the sections each later change touches; «Mandatory» applies to the sections that exist.
 - **Only if they apply:** context and scope, architecture, integrations, observability, operation, risks and assumptions. No filler «Not applicable».
 - **Link, do not copy:** what the repo already documents ([architecture](#architecture), data model) and the OpenAPI/AsyncAPI contracts. It also carries no user stories, test cases or code.
 - Copy only what is inside the outer fence of the [template](assets/technical-design.md); the [example](assets/technical-design-example.md) shows the expected level.
