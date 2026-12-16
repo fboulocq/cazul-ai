@@ -19,6 +19,7 @@ Engineering skills kit, published as the Claude Code plugin `cazul-ai`. How to i
 ## Versions
 
 - The kit version lives in `.claude-plugin/plugin.json` and in the `CHANGELOG.md` section (skill `changelog-conventions`): when preparing a version, bump it in both.
+- After the release PR is merged: tag `vX.Y.Z` (annotated) on its merge commit and publish a GitHub Release from it, titled `cazul-ai X.Y.Z`, with that version's `CHANGELOG.md` section as notes; every tag has its release (human, 2026-12-16).
 - With a local folder marketplace, changes are picked up in place with `/reload-plugins`; the version lets the `SessionStart` hook warn the projects that fell behind.
 
 ## Kit coherence
