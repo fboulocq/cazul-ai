@@ -24,7 +24,7 @@ It explains the solution and its reasoning, not the classes. It is always offere
 - **One template, one file:** `docs/technical-design/index.md`, up to ~300 lines. A section of more than ~80 lines moves to its own file in `docs/technical-design/` and leaves a summary and the link in the index.
 - **Mandatory:**
   - **Processes:** for each one, what triggers it, its steps and what happens if it fails.
-  - **ERD, only if there is a database:** Mermaid `erDiagram` with only entities, keys and relationships: each block carries only its PK and FK columns, no other attributes; those live in the [data model](#data-model-and-contracts). Without a database there is no ERD: in its place goes «State files», a table of which file stores what and who writes it.
+  - **ERD, only if there is a database:** it opens the [data model](#data-model-and-contracts), and the index links it instead of drawing its own. Without a database there is no ERD: in its place goes «State files», a table of which file stores what and who writes it.
 - **Only if they apply:** context and scope, architecture, integrations, observability, operation, risks and assumptions. No filler «Not applicable».
 - **Link, do not copy:** what the repo already documents ([architecture](#architecture), data model) and the OpenAPI/AsyncAPI contracts. It also carries no user stories, test cases or code.
 - Copy only what is inside the outer fence of the [template](assets/technical-design.md); the [example](assets/technical-design-example.md) shows the expected level.
@@ -44,7 +44,7 @@ It explains the solution and its reasoning, not the classes. It is always offere
 
 Written by the design stage (skill `design-solution`) or on request; the Technical Design links them.
 
-- **Data model:** `docs/technical-design/data-model.md`, linked from the index of the Technical Design ([template](assets/data-model.md), [example](assets/data-model-example.md)). One section per entity, a table per field with neutral, precise types (length, decimals, nullable, unique, default), plus indexes and relations. No product-specific types. The ERD keeps only keys.
+- **Data model:** `docs/technical-design/data-model.md`, linked from the index of the Technical Design ([template](assets/data-model.md), [example](assets/data-model-example.md)). It opens with the ERD: a Mermaid `erDiagram` with only entities, keys and relationships, each block with only its PK and FK columns and no other attributes. Then one section per entity, a table per field with neutral, precise types (length, decimals, nullable, unique, default), plus indexes and relations. No product-specific types.
 - **Contracts:** `docs/contracts/`, one file per interface in its standard format: OpenAPI for HTTP, AsyncAPI for messages, JSON Schema for files or payloads. Approved by the human before the code; one generated from the code afterwards must match it. Templates: [HTTP](assets/contract-http.md) and [messages](assets/contract-message.md), on the glossary example's domain; they cite the OpenAPI and AsyncAPI versions to use.
 - Updated in place, in the same commit as the change that alters them (skill `implement-task`).
 

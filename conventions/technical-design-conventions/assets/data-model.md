@@ -4,7 +4,23 @@
 
 > **Status:** <proposed / approved / implemented>. Approval: <real source and date>.
 
-Logical model with neutral types, valid for any stack. Keys and relationships are drawn in the [ERD](index.md#erd).
+Logical model with neutral types, valid for any stack. The ERD draws keys and relationships; each entity's table, its fields.
+
+## ERD
+
+<!-- Only if there is a database. Keys only: skill `technical-design-conventions`, «Data model and contracts». Syntax: https://mermaid.js.org/syntax/entityRelationshipDiagram.html -->
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ ORDER : places
+    CUSTOMER {
+        id id PK
+    }
+    ORDER {
+        id id PK
+        id customer_id FK
+    }
+```
 
 Types: `text(n)`, `integer`, `decimal(p,s)`, `boolean`, `date`, `datetime`, `id`, `enum(a, b)`.
 
