@@ -27,7 +27,10 @@
 
 ## Implemented
 
-—
+- **Executor:** Claude Code · opus
+- **Commit:** this commit (hash in the delivery)
+- **Tokens:** ~20k
+- **Locations:** 0 outside, 0 wrong; split rows: `close-task:32` (README/guides vs Technical Design), `implement-task:43` (two rows), `review-changes:63` (both skills named); Backlog/ADR/analysis references in `flow/` stay in `documentation-conventions`
 
 ## Notes
 

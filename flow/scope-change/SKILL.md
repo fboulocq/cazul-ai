@@ -37,7 +37,7 @@ Types, risk, statuses and plan checker: skill `workflow-conventions`; plan forma
      - If the plan takes a backlog item, note its ID in the plan so `close-task` deletes it (skill `documentation-conventions`, «Backlog»).
      - Run the plan checker (skill `workflow-conventions`) and ask for approval of the scope, showing the task list with each task's size (`Estimate`) and the total. Do it only after steps 11 and 12: the same request carries the ADR proposal and the Technical Design offer when they apply.
 11. **ADR if applicable.** Propose it when the skill `documentation-conventions` («ADR») calls for one. Present impact and recommendation before writing it. Alternatives and trade-offs live only in the ADR; the plan links it.
-12. **Offer the Technical Design.** If the repo has no `docs/technical-design/` nor a refusal noted in `.cazul/project.md`, and the plan touches a process or persistence, offer it as a separate question in the approval request, following the skill `documentation-conventions` («Technical Design»): it says when the design stage's approval counts as the yes, that it is always offered otherwise, and how a refusal is noted. If they accept, creating it is a task in the plan.
+12. **Offer the Technical Design.** If the repo has no `docs/technical-design/` nor a refusal noted in `.cazul/project.md`, and the plan touches a process or persistence, offer it as a separate question in the approval request, following the skill `technical-design-conventions` («Technical Design»): it says when the design stage's approval counts as the yes, that it is always offered otherwise, and how a refusal is noted. If they accept, creating it is a task in the plan.
 
 ## Constraints
 

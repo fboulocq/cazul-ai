@@ -49,9 +49,9 @@ Two phases: **discover** (no code) and **create the base** (only with approval).
    - **Design:** before the plan, use the skill `design-solution` for the whole first delivery (glossary, data model and contracts); it decides whether the stage runs (its step 1). Link what it agrees from the plan.
    - **Prototype:** if the app has a user interface, the prototype of `scope-change`, step 6, goes before the proposal is approved.
    - **Plan** with the template of the skill `plan-conventions`. All known stages, ordered by dependencies; the first is the runnable base. The controls of `security-baseline` and of `observability-baseline` that apply to the exposure go in as criteria. Detail only the next one; the others, one line each.
-   - **Architecture:** approving the proposals is the yes to write `docs/technical-design/architecture.md` (skill `documentation-conventions`, «Architecture»). `## Structure` in `.cazul/project.md` summarizes it, in the same commit.
+   - **Architecture:** approving the proposals is the yes to write `docs/technical-design/architecture.md` (skill `technical-design-conventions`, «Architecture»). `## Structure` in `.cazul/project.md` summarizes it, in the same commit.
    - **ADR** for the architecture and whatever is hard to reverse (skill `documentation-conventions`), in state `Proposed`; `architecture.md` links it.
-   - **Technical Design:** load skill `documentation-conventions` (Skill tool) and follow its offer rule («Technical Design»).
+   - **Technical Design:** load skill `technical-design-conventions` (Skill tool) and follow its offer rule («Technical Design»).
    - **Base stage:** what is created, which dependencies (each one decided with skill `dependency-conventions`), which commands and what is *not* created yet; it includes the controls of `security-baseline` and of `observability-baseline` that apply to the base.
 
    Approving the design does not authorize creating code: the base stage must be approved too (it can be in the same answer).

@@ -40,7 +40,8 @@ If you orchestrate and an implementer is configured, delegate this skill to it (
    | A dependency added, updated or removed (manifest, lock file) | `dependency-conventions` (only one the plan or the human approved, otherwise stop and ask; its row in `docs/dependencies.md` in the same commit) |
    | Code that logs (messages, fields, levels, correlation) | `logging-conventions` (what and how to log, and the tests) |
    | A surface of `security-baseline` (for example authentication, permissions, forms, public endpoints or files) | `security-baseline` (the controls that apply and their negative tests) |
-   | Affected documentation; a process or an entity in a repo with `docs/technical-design/` | `documentation-conventions` (the Technical Design is updated in the same commit, and so are `architecture.md` and `## Structure` when the task creates a component or changes a boundary; a task that changes the model also updates glossary, data model, contracts and rules in that commit) |
+   | Affected documentation (README, guides) | `documentation-conventions` |
+   | A process or an entity in a repo with `docs/technical-design/` | `technical-design-conventions` (the Technical Design is updated in the same commit, and so are `architecture.md` and `## Structure` when the task creates a component or changes a boundary; a task that changes the model also updates glossary, data model, contracts and rules in that commit) |
 
 4. **Test** with the skill `testing-conventions`. Read the test strategy: `${user_config.test_strategy}`. It applies as stated; only if `${user_config.…}` is still visible (the tool did not substitute it), use `tdd`.
 
