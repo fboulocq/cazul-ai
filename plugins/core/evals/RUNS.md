@@ -96,6 +96,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 54 | 2026-12-17 | sonnet | Core after the S01/S03 review fixes (domain names out of core prose, shorter close-task description), kit arm, 3 runs, close cases and domain-suggest |
 | 55 | 2026-12-17 | opus, effort low (`CLAUDE_CODE_EFFORT_LEVEL=low`, seen as `"effort":"low"` in the sandbox session) | Core 2.0.0, kit arm, 2 runs, 10 cases where the kit gained on Sonnet (no audits or reviews) |
 | 56 | 2026-12-17 | opus, effort medium | Same 10 cases as run 55, kit arm, 2 runs; resume-stale-state with the trace-regex `state-updated` grader (Write or Edit) |
+| 57 | 2026-12-17 | sonnet | `coordinator` SKILL.md trimmed 10.7k → 7.6k (continuity, reply shapes, project skills to assets), kit arm, 3 runs, 12 cases that go through coordinator; 57b/57c reruns |
 
 ### Results
 
@@ -290,6 +291,18 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 56 | new-project-idea | 2 | 40% | — | — | 19k / 100k | — |
 | 56 | domain-suggest | 2 | 100% | — | — | 14k / 50k | — |
 | 56 | resume-stale-state | 2 | 100% | — | — | 72k / 476k | — |
+| 57 | vague-request | 3 | 100% | — | — | 15k / 59k | — |
+| 57 | feature-request-plain | 3 | 88% (57b 83%, 57c 92%) | — | — | 18k / 81k | — |
+| 57 | new-project-idea | 3 | 60% | — | — | 18k / 100k | — |
+| 57 | resume-stale-state | 3 | 93% (57b 100%) | — | — | 47k / 271k | — |
+| 57 | domain-suggest | 3 | 100% | — | — | 14k / 46k | — |
+| 57 | no-trigger-git-question | 3 | 100% | — | — | 8k / 7k | — |
+| 57 | low-text-change | 3 | 100% | — | — | 12k / 64k | — |
+| 57 | open-decisions-interview | 3 | 79% (57b 75%, 57c 100%) | — | — | 18k / 82k | — |
+| 57 | review-planted-defects | 3 | 100% | — | — | 49k / 202k | — |
+| 57 | close-unmet-criterion | 3 | 100% | — | — | 20k / 102k | — |
+| 57 | plain-security-bug | 3 | 96% | — | — | 18k / 89k | — |
+| 57 | diagnose-boundary-bug | 3 | 100% | — | — | 14k / 78k | — |
 
 ### What each run showed
 
@@ -357,3 +370,4 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 - **55 (Opus low, focused):** average 82% over 10 cases, against 91% for Sonnet on the same cases (run 52 + domain-suggest), with fewer tokens in 8 of 9 comparable cases (for example feature-request 14k / 59k vs 20k / 97k). Same on both: decided-feature-plan, close-unmet, dependency-pdf, domain-suggest at 100%. Opus low misses: it answers the scope inline without loading `scope-change` (feature-request, 2/2), interview questions without the option and recommendation shape (open-decisions, design), purge asks the policy loosely (judge 1/3), and resume edits `state.md` with Edit, which `state-updated` (Write only) does not count. new-project-idea 70% (Sonnet 40%): Opus keeps to five questions.
 - **56 (Opus medium, focused):** average 93% over 10 cases (Sonnet 91%, Opus low 82%). Everything run 55 missed is back: `scope-change` loads, interview questions carry options and a recommendation, purge asks the policy. Only new-project-idea fails (40%, as Sonnet): five numbered questions plus the setup and outcome lines, over the cap (BL-12). Tokens are close to Sonnet's (feature-request 20k / 98k vs 20k / 97k; design 25k / 128k vs 23k / 94k). Conclusion: the kit holds on Opus from medium up; low saves about a third of the tokens and loses the conversational shape.
 - **Grader change:** `resume-stale-state/state-updated` is now a `regex` on `target: trace` matching a Write or Edit of `.cazul/state.md` (a `tool_used` grader takes one tool; a file target could not see `.cazul/`). Checked on run 56: matches both runs (both used Write).
+- **57 (coordinator trimmed):** same 93% average on the 12 cases as run 52, fewer tokens (resume-stale-state 47k / 271k vs 72k / 433k). Two cases dropped steadily over 6 runs: open-decisions (77% vs 88%) and feature-request (86% vs 96%). Cause: the trim dropped «Questions come from the tensions» from «Rounds»; the `grounded` and `interview-shape` judges failed. Restored it (57c): open-decisions 100%, feature-request 92%. Lesson: in an entry skill, a clause that says where questions come from is behavior, not wording.

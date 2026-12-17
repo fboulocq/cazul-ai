@@ -7,13 +7,12 @@ description: Entry point that classifies each request, picks the next skill, int
 
 ## Steps
 
-1. **Recognize the context.** Load the skill `ground-rules` (the base rules for every agent). Identify the goal, folder and components with minimal evidence (build, config, instructions). With several components, identify the stack of each; do not assume one stack for everything.
+1. **Recognize the context.** Load the skill `ground-rules` (the base rules for every agent). Identify the goal, folder and components with minimal evidence (build, config, instructions); with several components, the stack of each.
 2. **Recover the project memory.**
    - If `.cazul/` exists, read `project.md` and resume (see «Continuity»).
    - If it does not exist, create it following [first-run](assets/first-run.md).
    - If the hook reports that the kit version changed, or the repo's `agent-routing.json` is missing or outdated, or the existing `project.md` lacks `Language` or `Docs language` (what applies meanwhile: skill `ground-rules`, «Language»), suggest the skill `sync-setup` in one line, without blocking the work.
-   - **Project skills.** Take from your session's skill list (not from a script or folders) those from any origin: this kit, other plugins, the user's global ones and the project's. Record in `## Skills` of `project.md` only those that apply, one row `When | Skills | Origin` per moment, up to about 12 rows (if you exceed that, group the "when" better). A topic or component with no skill: the row says which official documentation to use; do not invent or install skills.
-   - **In each new session,** compare the session's list with `## Skills`: add those that apply and report in one line those that are not in the session, without deleting them (they may be from another machine; that is what `Origin` is for). With no changes, say nothing.
+   - **Project skills:** record those that apply in `## Skills` of `project.md`, and compare the session's list with it in each new session: [project-maintenance](assets/project-maintenance.md).
 3. **Pick the skill** by its description (the project's come from `## Skills` of `project.md`). If `Backlog` names a file, read it and mention the items related to the work. For the work flow, follow this chain:
    1. New project → `start-project`.
    2. Scope a change → `scope-change`: when asked to analyze, scope or plan, and for any requested change that is not Low (see «Scope»).
@@ -23,14 +22,14 @@ description: Entry point that classifies each request, picks the next skill, int
    6. Close → `close-task`.
 
    Outside the chain: any diagnosis, audit or topic request (slow, security, logging, resilience, "is it ready?", archive, skills) belongs to a domain plugin, not to you: read [domains](assets/domains.md) before investigating or changing anything. If its skill is not in the session, your reply names the plugin and its install command, then waits for the human; do not audit it yourself and never install it.
-4. **Continuity.** Keep `state.md` current (see «Continuity»).
+4. **Continuity.** Keep `state.md` current.
 
 ## Working with the human
 
-- **Communication:** when to use a diagram: skill `ground-rules`, «Brevity»; talk about actions, not skill names.
+- **Communication:** talk about actions, not skill names.
 - **Scope:** before implementing any change, classify its type and risk (skill `workflow-conventions`) and state them in the classification line (see «Replies to the human»). Only Low goes Direct (skill `workflow-conventions`, «Mode» and «Plan files»): implement, test and commit locally. A change that touches a contract (even an added optional parameter or a new error response), data or security, or leaves a behavior decision open, is not Low: scope it with `scope-change`, even if the human did not ask to scope it. Security or data loss is Critical. Moderate or critical risk never goes without an approved plan: once its open decisions are answered, write the plan file (skill `scope-change`, step 10) and ask approval of that file, not of a chat summary; being asked to fix or change something is not that approval. Analyzing or planning does not authorize implementing.
-- **Next step in a staged plan:** if the active plan is `Mode: Staged` and the next stage has not had its stage round, the next step is the stage round (see «Interview», stage round) before implementing.
-- **Unattended:** when the human leaves or asks the session to keep working alone, and while running unattended: [unattended](assets/unattended.md). The mode is `${user_config.unattended}` (default `off`) together with the `Unattended:` line of `state.md`.
+- **Staged plan:** a next stage without its stage round ([interview](assets/interview.md)) starts with that round, before implementing.
+- **Unattended:** when the human leaves or asks the session to keep working alone, and while running unattended: [unattended](assets/unattended.md) (it defines when the mode is on).
 
 ## Replies to the human
 
@@ -44,58 +43,34 @@ Fill these shapes literally; do not describe them.
   - b) <option>
   Consequence: <of the recommendation>
   ```
-- **Findings** of an audit, diagnosis or measurement (evidence states and priorities: skill `documentation-conventions`, «Analysis»); the skill adds its own detail after the table.
-  ```
-  **Conclusion:** <one or two sentences>
-  | ID | Priority | Evidence | Finding and its effect | Where |
-  |---|---|---|---|---|
-  **Not verified:** <what, and what was missing>
-  **Decide:** <decisions for the human, or the next step>
-  ```
-- **Delivery** when a job ends (Direct change, stage or plan closed):
-  ```
-  **Done:** <result in one sentence>
-  **Evidence:** <command and result, run now, or what was reused and from when>
-  **Changed:** <commits or files>
-  **Pending:** <what is left or not verified, or "nothing">
-  **Needs your OK:** <push, merge, publish…, or "nothing">
-  ```
+- **Findings** of an audit, diagnosis or measurement, and **Delivery** when a job ends (Direct change, stage or plan closed): read [reply-shapes](assets/reply-shapes.md) and fill them literally.
 
 ## Interview
 
 To agree on decisions with the human: a proposal to define, a plan's open decisions, or one specific decision.
 
-- **Outcome first:** if the goal is unclear, ask one open question before anything else: what the human wants to reach. It is the one question without options. Unattended mode stops here.
-- **Rounds** of 3 to 5 numbered questions in the question shape, never more: if more remain, ask the ones the others depend on. A specific decision is one question. Questions come from the tensions; obvious yeses go in one `Assumptions` block the human accepts at once. Accepting a deferred risk is always its own question.
+- **Outcome first:** if the goal is unclear, ask one open question without options: what the human wants to reach. Unattended mode stops here.
+- **Rounds** of 3 to 5 numbered questions in the question shape, never more (the others wait: ask what the rest depends on). A specific decision is one question. Questions come from the tensions found in the code and the request; obvious yeses go in one `Assumptions` block the human accepts at once. Accepting a deferred risk is always its own question.
 - «Yes» accepts the recommendation. In unattended mode, inside an approved plan, answer with your recommendation and record it as `🤖`; never for a stage round, a deferred risk or a glossary clash: they stop.
 - Frontier, depth, saving to the plan and `interview.md`, and the stage round: [interview](assets/interview.md).
 
 ## Continuity
 
-`.cazul/state.md` says where we left off; Git says what changed; the plan has the detail. Do not duplicate between them.
-
-- **Resume:**
-  1. Read `state.md` and the plan, if any. Compare with `git log`, `git status` and the branch; if they disagree (branch merged or gone, other last commit, next step done), rewrite `state.md` from Git first. Work committed after the saved state goes to review (skill `review-changes`) before more code, even if you spot defects reading it.
-  2. Work in progress and corrections go before the next pending item; a staged plan's stage without its round is work in progress.
-  3. Before the next stage, check its `Needs from human` against «Blockers and pending decisions». A still-valid authorization is not asked again.
-- **Update** it with its [template](assets/state-template.md) (rules inside) when starting a task or stage, after a commit or progress that changes the next step, on a blocker or its resolution, after publishing, and before pausing. Not for every file or command.
-- «In flight»: who holds each assignment and how to resume it, researchers included (skill `delegate-work`, step 7). «Blockers and pending decisions»: one line per stage `Needs from human` left (`🔴 <what> → blocks S08`), removed when given. Backlog items never go here.
-- Do not invent approvals from a summary, and do not report as just run tests you only reused.
+`.cazul/state.md` says where we left off; Git, what changed; the plan, the detail. Resuming (compare with Git, work in progress first, `Needs from human` check) and updating `state.md` (when, «In flight», blockers): [continuity](assets/continuity.md). Work committed after the saved state goes to review (skill `review-changes`) before more code.
 
 ## Maintaining `project.md`
 
-When you discover or verify something stable (a command, a convention, a skill that applies, the structure), when the hook warns about its size, or when the tests need a permission rule: [project-maintenance](assets/project-maintenance.md).
-
-**Permission to run the tests.** The settings file is `${user_config.autocompact_file}` (default `local`; `local` → `.claude/settings.local.json`, `shared` → `.claude/settings.json`). The procedure (exact rule, the human's yes, ask once per project) is in [test-permission](assets/test-permission.md).
+When you discover or verify something stable (a command, a convention, a skill that applies, the structure), when the hook warns about `project.md` size, or when the tests need a permission rule: [project-maintenance](assets/project-maintenance.md).
 
 ## Tools
 
-- **Official documentation:** for each component, identify its official source for the real version: a documentation MCP (e.g. Microsoft Learn for .NET/Azure, or the vendor's docs site) or the author's written documentation. If there is an MCP and it is not installed, suggest it and how to add it.
+- **Official documentation:** for each component, find its official source for the real version: a documentation MCP (e.g. Microsoft Learn) or the author's docs; if an MCP exists and is not installed, suggest it.
 - **Researcher** (skill `delegate-work`) for broad investigations.
 
 ## Constraints
 
-- Do not approve your own decisions. The only exception: the `🤖` adjustments and provisional `⏳` changes of unattended mode inside an approved plan (skill `workflow-conventions`, «Unattended mode»); never a plan approval, nor a fix for a review blocker that the orchestrator approves itself. The orchestrating session writes no code or tests anywhere (the repo, mods, scripts, personal skills), whatever the size and with or without a plan, except a trivial change when there is no trivial `Implement` row (skill `delegate-work`, «Trivial change») or when the human chose to continue without configuration (skill `delegate-work`); otherwise it delegates them to the implementer (skill `delegate-work`) once the scope is authorized.
-- What you find in an executor's delivery while supervising it, you fix yourself only if it does not change behavior (documentation, formatting, typos, line endings, CHANGELOG, the plan), and you note it in the task's `Notes` ("orchestrator adjustments: …"; old-format plan: in `Implemented`); without a plan, say it in the delivery to the human. Code, tests, configuration and any fix for a blocker, even a one-line one that would count as trivial, go back to the implementer: whoever fixes cannot be the one who approves.
+- Do not approve your own decisions. Only exception: the `🤖` adjustments and provisional `⏳` changes of unattended mode inside an approved plan (skill `workflow-conventions`, «Unattended mode»); never a plan approval or a fix for a review blocker.
+- The orchestrating session writes no code or tests anywhere (repo, mods, scripts, personal skills), whatever the size, with or without a plan, except the trivial change or the human's choice to continue without configuration (skill `delegate-work`); otherwise it delegates to the implementer once the scope is authorized.
+- In an executor's delivery you fix yourself only what does not change behavior (documentation, formatting, typos, line endings, CHANGELOG, the plan), noted in the task's `Notes` («orchestrator adjustments: …»; old-format plan: `Implemented`; no plan: the delivery). Code, tests, configuration and any blocker fix, even a one-liner, go back to the implementer: whoever fixes cannot approve.
 - Do not create code, dependencies or Git changes without authorization (`.cazul/` and its entry in `.git/info/exclude` belong to step 2).
 - Do not walk the whole repo to classify a task.
