@@ -111,8 +111,8 @@ Personal, on the machine
 └── the plugin and the marketplace (user scope by default)
 ```
 
-- **Hooks.** The `SessionStart` hook prints guidance into every session at user scope, also in repos without `.cazul/` ([`hooks/session-start.sh:24`](hooks/session-start.sh)). It writes nothing itself: when a setting needs a change, it asks Claude to make it (`hooks/session-start.sh`, autocompact section).
-- **Network.** No network calls or telemetry: the hook is a local shell script ([`hooks/session-start.sh`](hooks/session-start.sh)).
+- **Hooks.** The `SessionStart` hook prints guidance into every session at user scope, also in repos without `.cazul/` ([`hooks/session-start.sh:24`](plugins/core/hooks/session-start.sh)). It writes nothing itself: when a setting needs a change, it asks Claude to make it (`hooks/session-start.sh`, autocompact section).
+- **Network.** No network calls or telemetry: the hook is a local shell script ([`hooks/session-start.sh`](plugins/core/hooks/session-start.sh)).
 - **Permissions.** Permission rules are written only after you say yes.
 - **A trial on one repo.** Install, then turn it off elsewhere or scope it: `claude plugin disable cazul-ai@cazul-ai --scope local` in the repos you do not want it in. To remove it, see [Uninstall](#uninstall).
 
@@ -151,6 +151,25 @@ Or inside a Claude Code session (v2.1.275 or later): `/plugin install cazul-ai -
 
 It installs at user scope; skills run as `/cazul-ai:<skill>`. To turn it off in one project: `claude plugin disable cazul-ai@cazul-ai --scope local` (only you) or `--scope project` (the team). To update: `claude plugin update cazul-ai@cazul-ai`; when the hook warns the kit version changed, the `sync-setup` skill brings a repo's `.cazul/` up to date.
 
+### Domain plugins (optional)
+
+The core `cazul-ai` has the work cycle and the rules every app needs. Domain skills ship as separate plugins from the same marketplace; install the ones you need. The `coordinator` suggests one when the work calls for it, with the command, and never installs it.
+
+| Plugin | What it adds | When to install |
+|---|---|---|
+| `cazul-ai-operations` | Logging (and its audit), resilience and recovery, background jobs, date and time | Any backend app (recommended) |
+| `cazul-ai-data` | Archive, purge and restore old rows | A database that grows |
+| `cazul-ai-performance` | Diagnose slow flows, benchmark with a baseline | Something is slow or must be measured |
+| `cazul-ai-security` | Security audit of a flow with a remediation plan | Before exposing a flow or on a security review |
+| `cazul-ai-quality` | Maturity assessment, test coverage, bug diagnosis, running-app verification, changelog | Production readiness, or to raise coverage and verify |
+| `cazul-ai-automation` | Write or improve skills, retrospectives | You maintain your own skills |
+
+```bash
+claude plugin install cazul-ai-operations@cazul-ai
+```
+
+Inside a session: `/plugin install cazul-ai-operations@cazul-ai`.
+
 ## Configuration
 
 Plugin options (review timing, test style, design stage, mutation testing, autocompact, parallel tasks, unattended mode, progress band), the test permission, which model does each role and what the hooks do: [configuration guide](docs/guides/configuration.md).
@@ -170,7 +189,7 @@ A skill that does not trigger, the kit missing in a repo or something that goes 
 
 ## Contents
 
-The skills live in five areas: `flow/` (the work cycle), `conventions/` (stack-agnostic rules), `analysis/` (diagnosis and audits), `communication/` (deliverables for business) and `meta/` (improving the kit). Next to them, `agents/`, `hooks/` and `output-styles/`. Every skill: [Kit skills](docs/skills.md). How it works inside: [Technical Design](docs/technical-design/index.md). The kit is stack-agnostic; skills for one stack (for example .NET) live in your user skills or the project's.
+The core skills live in `plugins/core/skills/` (the work cycle and the stack-agnostic rules); each domain plugin has its own `plugins/<domain>/skills/` (operations, data, performance, security, quality, automation). Next to the skills, the core has `agents/`, `hooks/` and `output-styles/`. Every skill by plugin: [Kit skills](docs/skills.md). How it works inside: [Technical Design](docs/technical-design/index.md). The kit is stack-agnostic; skills for one stack (for example .NET) live in your user skills or the project's.
 
 ## Contributing
 
@@ -182,6 +201,6 @@ How to propose a change and run the checks: [CONTRIBUTING.md](CONTRIBUTING.md). 
 
 The skills are in English. The agent talks to you in the language of the `Language` line of `.cazul/project.md` and writes what people read in the repo (plans, reviews, docs) in the language of the `Docs language` line. It asks you for the docs language instead of guessing it; without that line, `Language` applies.
 
-Version 1.1.1, Claude Code only. Made by [@fboulocq](https://github.com/fboulocq).
+Version 2.0.0, Claude Code only. Made by [@fboulocq](https://github.com/fboulocq).
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-17.

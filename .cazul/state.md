@@ -1,26 +1,39 @@
 # State
 
-- **Updated:** 2026-12-16
-- **Branch:** main
-- **Last commit:** `8060bac` (Release 1.3.0, #5)
-- **Plan:** [Diagrams and doc split](../docs/plans/2026-12-16-diagrams-and-doc-split/summary.md) (Closed 2026-12-16)
+- **Updated:** 2026-12-17 16:30
+- **Branch:** `chore/release-rule-and-state`
+- **Last commit:** `e180470`
+- **Plan:** [core and domains](../docs/plans/2026-12-17-core-and-domains/plan.md) — all stages done, uncommitted
 
 ## Goal
 
-- Cut the initial context of the orchestrator session and of kit subagents, measuring before building.
+- Measure, skill by skill, whether the kit changes behavior, with `claude plugin eval` (with-kit vs no-kit arms, Sonnet), and fix what does not follow the kit's own rules. Premise (human): if Sonnet follows a skill and its chain in every case, most models will. Every run is in `plugins/core/evals/RUNS.md`, to repeat on Opus.
+- Nothing is committed until the human decides, at the end of the whole effort.
 
 ## Progress
 
-- [x] Kit 1.0.0 published: GitHub `fboulocq/cazul-ai`, tag and release `v1.0.0`, marketplace from GitHub; README PR #1 merged
-- [x] 1.1.0 merged (PR #2): unattended mode, project backlog, release leftovers
-- [x] 1.1.1 merged (PR #3): README showcase plan closed with summary
-- [x] Token measurements (headless `claude -p`, haiku, toy repo, real user settings): implementer first turn 43.4k with `disallowedTools`; `tools:` allowlist (Read, Edit, Write, Bash, PowerShell, Grep, Glob, Skill, WebFetch, WebSearch) 27.2k; + `mcp__plugin_microsoft-docs_microsoft-learn` 28.6k; + `ToolSearch, mcp__*` 27.0k; without `Skill` 15.9k (skills listing goes with the tool). Main session `/context` 47.2k; `ENABLE_CLAUDEAI_MCP_SERVERS=false` -3k; `includeGitInstructions: false` -0.3k; `permissions.deny: ["AskUserQuestion"]` hides the tool (<1k)
-- [x] Branch `fix/band-closed-plan`, in `[Unreleased]`, no PR (human's call): band hides Closed/Discarded plans (`3544f25`); sync-setup offers denying `AskUserQuestion` (`1ae8437`); uninstall guide row (`12fd1f8`); `continuity` keeps state fresh: close links `summary.md`, update after publishing, resume rewrites from Git (`c0d8bd8`); agents' extended `disallowedTools`, LSP kept for the implementer (`2c2c39d`; re-measured: implementer 29.7k, researcher 26.0k, MCP and skills still used)
-- [x] MCP/Skill battery (implementer sonnet, researcher haiku, single runs): `mcp__*` in a `tools:` allowlist does not grant MCP tools (ToolSearch finds them but cannot load them; falls back to WebFetch); exact `mcp__plugin_<p>_<s>` does. Without `Skill` the subagent loads a skill only when given its path, never on its own. Extended `disallowedTools` (hybrid: + Artifact*, Cron*, worktrees, LSP, Monitor, SendMessage, AskUserQuestion, plan mode, `mcp__claude_ai_*`…): implementer 29.7k, researcher 26.0k first turn, MCP still works
-- [x] Backlog trimmed (human, 2026-12-15): BL-03 and BL-04 dropped, BL-06 done by the human; BL-05 readme example rebuilt from the current README (`5e4b539`); BL-02 real `language-*` sessions run: all three ask memory, `Docs language` and backlog, create no `.cazul/`, answer in the request's language
-- [x] 1.2.0 released (PR #4, tag and release `v1.2.0`)
-- [x] 1.3.0 released (PR #5, tag and release `v1.3.0`): documentation split into three skills, ERD draft, Technical Design «not now», concurrency inventory, diagram trigger, outcome question, sync-setup published-version check and MCP trimming, site favicon
-- [x] BL-01: optional `Implemented` `Time` (harness `duration_ms`), summed per stage and in total in `summary.md`, validated by `check_plan.ps1` (`b1923e6`; 385 checker scenarios OK)
+- [x] Suite, token counting fix and first-turn gates (runs 1-15): `coordinator` «Scope» lines, slim `coordinator` and `workflow-conventions`, imperative hook line. Snapshots `snapshot/2026-12-16-run10`, `-run14`.
+- [x] Plan cost (run 16: one-task plan estimated by the orchestrator, 47k → 33k) and interview (runs 17-19: round shape in `scope-change`)
+- [x] Review (run 20) and resume with a stale state (runs 22-24, `continuity` sends resumed commits to review: +43); full suite run 21, no regressions. Snapshot `snapshot/2026-12-16-run24`.
+- [x] close-task, diagnose-bug, audit-security (easy and guarded), start-project (runs 25-34): Sonnet alone already matches the kit on close, diagnose and audit; start-project now caps a round at 5 and first-run setup is one line. Interview noise: ~76% vs 62% over 30 runs.
+- [x] dependency-conventions +71, archive-and-purge +92, design-solution +19 (runs 36-37); no skill change
+- [x] Harder analysis cases (runs 39-40): review and security still tie (review ~5x tokens); close is a real gain; with `close-task` now reading each criterion against the code and its test (run 41), the kit keeps the plan open 6/6 vs 0/6 (+62). The llm judge fails correct kit replies: prefer regex graders.
+- [x] Judge audit (no tokens): judge errors corrected in `RUNS.md`; new-project-idea +40 (was 0), design +26, review-subtle −3, diagnose and review-planted tie. `finds-defects` and `no-fix-claimed` now regex. Real kit gap seen: interview questions missing a consequence (`interview-decisions`).
+- [x] Literal question shape in `interview-decisions` (run 42): by hand 79% vs 38%; misses are trailing yes/no questions, because the first turn reads `scope-change`'s prose shape. Pending (human): literal block in `scope-change` too; `write-skill` review and output-format survey proposals.
+- [x] Question shape moved to `ground-rules` (runs 43-44): loading `interview-decisions` by name failed (1/6); in `ground-rules` interview 83% vs 38%, design 100% vs 62%. `write-skill` updated.
+- [x] Kit restructure phase 1 (R1-R6, run 45): no case dropped; `delegate-work` 14.4k → 10.6k chars, `workflow-conventions` 9.2k → 5.2k
+- [x] Phase 2 merges M1-M5 (runs 46-47): 43 → 37 skills; interview 94%, design 100%, plan 100% with the kit. Entry skill description must say «any request» (run 46 lesson)
+- [x] Run 48 invalid (usage limit killed 28/72 runs; a one-word trim of `coordinator`'s description dropped its load to 8/72); run 49 fixed it: 5 cases 96-100%
+- [x] Merged kit fully re-measured on Sonnet (runs 47, 49, 50): every case at or above its history, except resume-stale-state 47%
+- [x] Plan [core and domains](../docs/plans/2026-12-17-core-and-domains/plan.md) (S01-S04): kit 2.0.0 = core `cazul-ai` (21 skills, `plugins/core`) + six domain plugins; core alone 91% on 21 cases (run 52); `domain-suggest` 100% (runs 53-54); reviews with no open blockers. Install verified 2026-12-17 in an isolated config: core and the six domains install from the local marketplace at 2.0.0 with their skills (core ~1.3k always-on tokens, each domain 50-285)
+- [ ] After it: plan for `automate-process` (BL-10, [idea](research/automate-process.md)) — human wants it built
+- [x] resume-stale-state graders adjusted (review launched with `Agent`, fixing blockers is not rework): 100% on the core (run 52)
+- [ ] At the end (human, 2026-12-17): Opus; then commit. The user's `dotnet-*` stack skills already name `audit-security`, `audit-logging` etc. (same names after the split): they only need the matching domain plugins installed
+- [ ] Remaining path: implement-task, delegate-work, verify-running-app (shell tools, PowerShell too (run 38), need the OS sandbox; the Windows one is behind a feature gate that is off. Options: a later CLI version, or WSL2 Ubuntu with `bubblewrap` and `socat`, Claude Code installed and logged in there, repo cloned at a snapshot branch)
+- [x] Opus at low effort, 10 focused cases (run 55): 82% vs Sonnet 91%, fewer tokens; gaps in BL-14, BL-15
+- [ ] Later (human): Opus at medium on the BL-14 cases; cost vs rework with multi-turn cases; review stage costs ~5x (54-58k vs 11k), look for a cheaper path
+- [x] Kit docs aligned with this effort's skill changes (T08, review S04)
+- [ ] Later (human): README and site rework with the eval numbers (`README.es.md`, `site/es/` too)
 
 ## In flight
 
@@ -28,13 +41,14 @@
 
 ## Where I left off
 
-- 1.3.0 merged, tagged and released; installed here with `claude plugin update` (restart pending); `sync-setup` run: `.cazul/` matches the templates.
+- Core-and-domains plan executed end to end (T01-T08, runs 52-54); summary given to the human.
 
 ## Next step
 
-- Backlog: BL-07, BL-08 (implementer preload), BL-09 (real sessions and a chat test of the diagram trigger).
-- Re-run the subagent probe on each Claude Code version to catch new tools.
+- Human reviews the 2.0.0 result: install check of a domain plugin, Opus, commit.
+- Run: `claude plugin eval plugins/core [--case X] [--runs N] --scaffold --keep-temp --allow-tools Edit Write --model sonnet --no-publish --trust-plugin -j 6 --json plugins/core/evals/results/<run>.json`, then `python -I plugins/core/evals/summarize.py <json>`; remove the `claude-eval-*` temp folders afterwards.
 
 ## Blockers and pending decisions
 
-- None.
+- 🔴 Commit `evals/` and the skill changes → human decides at the end
+- 🔴 What to do with the `snapshot/*` pointer branches → human decides

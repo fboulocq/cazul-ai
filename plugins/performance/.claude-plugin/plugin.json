@@ -1,0 +1,23 @@
+{
+  "name": "cazul-ai-performance",
+  "version": "2.0.0",
+  "description": "Performance skills: diagnose slow flows and benchmark changes with a baseline.",
+  "author": {
+    "name": "fboulocq",
+    "url": "https://github.com/fboulocq"
+  },
+  "homepage": "https://fboulocq.github.io/cazul-ai/",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "skills",
+    "performance",
+    "benchmark",
+    "profiling"
+  ],
+  "skills": [
+    "./skills/audit-performance",
+    "./skills/benchmark-performance"
+  ],
+  "repository": "https://github.com/fboulocq/cazul-ai"
+}

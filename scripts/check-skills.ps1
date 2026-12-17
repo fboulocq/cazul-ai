@@ -57,12 +57,12 @@ function Remove-Fences([string] $text) {
     return [regex]::Replace($withoutBlocks, '`[^`\r\n]+`', '')
 }
 
-# 1. Discover skills: <category>/<name>/SKILL.md
+# 1. Discover skills: plugins/<plugin>/skills/<name>/SKILL.md
 $skillFiles = @(
     Get-ChildItem -Path $Root -Filter 'SKILL.md' -Recurse -File |
-        Where-Object { (Get-Relative $_.FullName) -match '^[^/.][^/]*/[^/]+/SKILL\.md$' }
+        Where-Object { (Get-Relative $_.FullName) -match '^plugins/[^/]+/skills/[^/]+/SKILL\.md$' }
 )
-if ($skillFiles.Count -eq 0) { $problems.Add('no skill found with the shape <category>/<name>/SKILL.md') }
+if ($skillFiles.Count -eq 0) { $problems.Add('no skill found with the shape plugins/<plugin>/skills/<name>/SKILL.md') }
 
 # Claude Code cuts long descriptions in the skill list
 $MaxDescriptionLength = 200
@@ -113,14 +113,42 @@ foreach ($file in $skillFiles) {
     }
 }
 
-# 6. plugin.json lists exactly the skills that exist
-$manifest = Join-Path $Root '.claude-plugin/plugin.json'
-if (-not (Test-Path $manifest)) { $problems.Add('.claude-plugin/plugin.json: does not exist') }
-else {
-    $declared = @((Get-Content -Raw -Encoding utf8 $manifest | ConvertFrom-Json).skills | ForEach-Object { $_.TrimStart('.', '/') })
-    $found = @($skillFiles | ForEach-Object { (Get-Relative $_.Directory.FullName) })
-    foreach ($missing in $found | Where-Object { $_ -notin $declared }) { $problems.Add("plugin.json: missing skill ./$missing") }
-    foreach ($stale in $declared | Where-Object { $_ -notin $found }) { $problems.Add("plugin.json: lists ./$stale, which does not exist") }
+# 6. Each plugin.json lists exactly the skills of its plugin. Core is required; a domain has one once it is registered.
+function Test-Manifest([string] $pluginName) {
+    $manifest = Join-Path $Root "plugins/$pluginName/.claude-plugin/plugin.json"
+    $label = "plugins/$pluginName/.claude-plugin/plugin.json"
+    if (-not (Test-Path $manifest)) { return }
+    $declared = @((Get-Content -Raw -Encoding utf8 $manifest | ConvertFrom-Json).skills | ForEach-Object { "plugins/$pluginName/" + $_.TrimStart('.', '/') })
+    $found = @($skillFiles | ForEach-Object { (Get-Relative $_.Directory.FullName) } | Where-Object { $_ -like "plugins/$pluginName/skills/*" })
+    foreach ($missing in $found | Where-Object { $_ -notin $declared }) { $problems.Add("${label}: missing skill ./$missing") }
+    foreach ($stale in $declared | Where-Object { $_ -notin $found }) { $problems.Add("${label}: lists ./$stale, which does not exist") }
+}
+if (-not (Test-Path (Join-Path $Root 'plugins/core/.claude-plugin/plugin.json'))) { $problems.Add('plugins/core/.claude-plugin/plugin.json: does not exist') }
+foreach ($pluginDir in Get-ChildItem -Path (Join-Path $Root 'plugins') -Directory) { Test-Manifest $pluginDir.Name }
+
+# 6b. The marketplace sources exist
+$marketplace = Join-Path $Root '.claude-plugin/marketplace.json'
+if (Test-Path $marketplace) {
+    foreach ($entry in @((Get-Content -Raw -Encoding utf8 $marketplace | ConvertFrom-Json).plugins)) {
+        $source = [string] $entry.source
+        if (-not (Test-Path (Join-Path $Root $source))) { $problems.Add(".claude-plugin/marketplace.json: source $source of «$($entry.name)» does not exist") }
+    }
+}
+
+# 6c. A core skill does not name a skill that lives outside core (only the skill-to-skill maps may).
+$outsideNames = @($skillFiles | Where-Object { (Get-Relative $_.FullName) -notlike 'plugins/core/*' } | ForEach-Object { $_.Directory.Name })
+$coreMapFiles = @('plugins/core/skills/ground-rules/assets/skills-by-touch.md', 'plugins/core/skills/coordinator/assets/domains.md')
+$domainFolders = @(Get-ChildItem -Path (Join-Path $Root 'plugins') -Directory | Where-Object { $_.Name -ne 'core' } | ForEach-Object { $_.Name })
+foreach ($file in Get-ChildItem -Path (Join-Path $Root 'plugins/core') -Recurse -File -Include '*.md', '*.sh', '*.json', '*.ps1', '*.tsx') {
+    $fileRel = Get-Relative $file.FullName
+    if ($fileRel -in $coreMapFiles -or $fileRel -like 'plugins/core/evals/*') { continue }
+    $fileText = Get-Content -Raw -Encoding utf8 $file.FullName
+    foreach ($outside in $outsideNames) {
+        if ($fileText -match ('skills? `' + [regex]::Escape($outside) + '`')) { $problems.Add("${fileRel}: core names the skill «$outside», which is outside core; move the pointer to skills-by-touch.md or the coordinator domain map") }
+    }
+    foreach ($domain in $domainFolders) {
+        if ($fileText -match ('\.\./\.\./\.\./' + [regex]::Escape($domain) + '/')) { $problems.Add("${fileRel}: core links into the domain «$domain»") }
+    }
 }
 
 # 7. Old terms in the kit's live Markdown.
@@ -134,11 +162,11 @@ foreach ($file in $markdown) {
     }
 }
 
-# 8. Models named in what agents load: skills (SKILL.md and assets) and role agents (agents/).
+# 8. Models named in what agents load: skills (SKILL.md and assets) and role agents (plugins/core/agents/).
 #    The README, the records (plans, .cazul, CHANGELOG) and the agent-routing template, which carries the
 #    default models of the personal configuration, may name them.
-$routingTemplate = Join-Path $Root 'flow/delegate-work/assets/agent-routing-template.json'
-$agentFolders = @($skillFiles | ForEach-Object { $_.Directory.FullName }) + @(Join-Path $Root 'agents' | Where-Object { Test-Path $_ })
+$routingTemplate = Join-Path $Root 'plugins/core/skills/delegate-work/assets/agent-routing-template.json'
+$agentFolders = @($skillFiles | ForEach-Object { $_.Directory.FullName }) + @(Join-Path $Root 'plugins/core/agents' | Where-Object { Test-Path $_ })
 $agentFiles = $agentFolders |
     ForEach-Object { Get-ChildItem -Path $_ -Recurse -File } |
     Where-Object { $_.FullName -ne [System.IO.Path]::GetFullPath($routingTemplate) }
@@ -150,7 +178,7 @@ foreach ($file in $agentFiles) {
 }
 
 # 9. The agent-routing template is valid JSON, with the claude-code list, criteria and the required fields of each row.
-$routingName = 'flow/delegate-work/assets/agent-routing-template.json'
+$routingName = 'plugins/core/skills/delegate-work/assets/agent-routing-template.json'
 if (-not (Test-Path -LiteralPath $routingTemplate)) { $problems.Add("${routingName}: does not exist; the kit needs it") }
 else {
     $routing = $null
@@ -220,8 +248,10 @@ else {
 # 11. Plugin manifests
 if (-not $SkipPluginValidate) {
     if (Get-Command claude -ErrorAction SilentlyContinue) {
-        $output = & claude plugin validate $Root 2>&1
-        if ($LASTEXITCODE -ne 0) { $problems.Add("claude plugin validate failed:`n$($output -join "`n")") }
+        foreach ($pluginDir in Get-ChildItem -Path (Join-Path $Root 'plugins') -Directory | Where-Object { Test-Path (Join-Path $_.FullName '.claude-plugin/plugin.json') }) {
+            $output = & claude plugin validate $pluginDir.FullName 2>&1
+            if ($LASTEXITCODE -ne 0) { $problems.Add("claude plugin validate $($pluginDir.Name) failed:`n$($output -join "`n")") }
+        }
     }
     else {
         Write-Warning 'claude is not installed: the plugin manifests were not validated.'

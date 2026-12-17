@@ -8,8 +8,38 @@
   "plugins": [
     {
       "name": "cazul-ai",
-      "source": "./",
+      "source": "./plugins/core",
       "description": "cazul-ai (Costa Azul AI): a Claude Code plugin that makes the agent agree on the scope and acceptance criteria with you, delegate the work, get it checked by a separate agent review, and close each criterion with evidence. It keeps project memory between sessions."
+    },
+    {
+      "name": "cazul-ai-operations",
+      "source": "./plugins/operations",
+      "description": "Operational skills for backend apps: logging, resilience and recovery, background jobs, date and time handling."
+    },
+    {
+      "name": "cazul-ai-data",
+      "source": "./plugins/data",
+      "description": "Data lifecycle skills: archive, purge and restore old rows in transactional tables."
+    },
+    {
+      "name": "cazul-ai-performance",
+      "source": "./plugins/performance",
+      "description": "Performance skills: diagnose slow flows and benchmark changes with a baseline."
+    },
+    {
+      "name": "cazul-ai-security",
+      "source": "./plugins/security",
+      "description": "Security skills: audit a flow and build a remediation plan."
+    },
+    {
+      "name": "cazul-ai-quality",
+      "source": "./plugins/quality",
+      "description": "Quality skills: maturity assessment, test coverage, bug diagnosis, running-app verification and changelog."
+    },
+    {
+      "name": "cazul-ai-automation",
+      "source": "./plugins/automation",
+      "description": "Automation skills: turn work processes into skills, write or improve skills, run retrospectives."
     }
   ]
 }

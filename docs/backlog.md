@@ -1,8 +1,14 @@
 <!-- Labels in English; the text of each item in the `Docs language` (skill `ground-rules`, «Language»). One line per item: `- BL-01 — <what> — <why it was left / risk> — origin: <link> — YYYY-MM-DD`. Take the ID from `Next ID` and raise it; never reuse one. Delete an item when it is done or dropped. An audit finding links the analysis path, not only its ID. Rules: skill `documentation-conventions`, «Backlog». -->
 # Backlog
 
-Next ID: BL-10
+Next ID: BL-17
 
 - BL-07 — Evaluate taking the kit to other agents (beyond Claude Code) — kit is tied to Claude Code today; the human does not rule out expanding — origin: chat — 2026-12-15
 - BL-08 — The implementer preloads only the executor part of `implement-task` — saves ~1-1.5k per implementer against 60-80k plus review — origin: [plan](plans/2026-12-16-diagrams-and-doc-split/plan.md#out-of-scope) — 2026-12-16
 - BL-09 — Run the real `design-new-project`, `design-decline` and `sync-setup` sessions, and try the diagram trigger in a chat — the split, the `later` answer and the MCP trimming are proven only by text and offline tests; the real sessions use quota — origin: [summary](plans/2026-12-16-diagrams-and-doc-split/summary.md#accepted-limits) — 2026-12-16
+- BL-10 — Skill `automate-process` in a domain plugin `cazul-ai-automation`: interviews a person on a repetitive work process, marks risky steps, decides one or several skills and writes them with `write-skill` and assets — the human already automates job processes this way and no other kit offers it; needs its own plan — origin: [idea](../.cazul/research/automate-process.md) — 2026-12-17
+- BL-11 — Eval cost keeps growing (a full Sonnet suite is about 23M cache-read tokens): cheaper protocol (kit-only arm with stored baselines, fewer cases per change, watch spend per batch) — origin: chat — 2026-12-17
+- BL-12 — Interview round: count the outcome question inside the 3-5 cap, or let the eval allow outcome plus five — new-project-idea fails on six questions with the core kit (run 52) — origin: [RUNS.md](../plugins/core/evals/RUNS.md) — 2026-12-17
+- BL-13 — Split `technical-design-conventions` (9.9k characters, over the 6k cap) after folding diagrams into it — origin: [T02](plans/2026-12-17-core-and-domains/tasks/T02-fold-diagram-and-git-conventions.md) — 2026-12-17
+- BL-14 — Opus at low effort answers scope and interview inline without loading `scope-change` and drops the option-and-recommendation shape (82%); at medium it is 93% (run 56) — document medium as the minimum effort for the orchestrator — origin: [RUNS.md](../plugins/core/evals/RUNS.md) runs 55-56 — 2026-12-17
+- BL-16 — `coordinator` SKILL.md is 10.7k characters (cap 6k) after adding the domain pointer; and no eval covers a session with a domain installed (the skill loads instead of the suggestion) — origin: [T07](plans/2026-12-17-core-and-domains/tasks/T07-coordinator-domain-map-and-suggest-case.md) — 2026-12-17

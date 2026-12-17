@@ -1,0 +1,27 @@
+{
+  "name": "cazul-ai-quality",
+  "version": "2.0.0",
+  "description": "Quality skills: maturity assessment, test coverage, bug diagnosis, running-app verification and changelog.",
+  "author": {
+    "name": "fboulocq",
+    "url": "https://github.com/fboulocq"
+  },
+  "homepage": "https://fboulocq.github.io/cazul-ai/",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "skills",
+    "quality",
+    "testing",
+    "coverage",
+    "changelog"
+  ],
+  "skills": [
+    "./skills/assess-application-maturity",
+    "./skills/changelog-conventions",
+    "./skills/diagnose-bug",
+    "./skills/improve-test-coverage",
+    "./skills/verify-running-app"
+  ],
+  "repository": "https://github.com/fboulocq/cazul-ai"
+}

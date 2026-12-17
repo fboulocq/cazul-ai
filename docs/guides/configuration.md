@@ -27,7 +27,7 @@ Change them in `/plugin` → Installed → `cazul-ai` → Configure options, or 
 | Unattended mode | `off` (never), `local` (the agent advances approved plans while you are away and commits locally), `branch` (the same, and it may also push the plan branch and open a PR, never touching `main`). It is on only when you also set `Unattended:` in `.cazul/state.md`; the agent never writes that line. It decides adjustments and provisional changes inside an approved plan and stops at model, data, contract or security changes, new dependencies, `main`, merge, tag and deploy (full list in `workflow-conventions`, «Unattended mode»). Rule: `workflow-conventions`, «Unattended mode» | `off` |
 | Progress band | on or off (line above the prompt with the agent that is working and the tokens it has used) | on |
 
-Parallel tasks: with `1`, the orchestrator hands out one task at a time in the same tree. With more, it hands out up to that many tasks at once that have no pending `Blocked by` and do not touch the same files. Worktrees, branches and the local merge are in the `git-conventions` skill.
+Parallel tasks: with `1`, the orchestrator hands out one task at a time in the same tree. With more, it hands out up to that many tasks at once that have no pending `Blocked by` and do not touch the same files. Worktrees, branches and the local merge are in the `ground-rules` skill.
 
 ## Autocompact
 
@@ -41,7 +41,7 @@ The same file holds the rule to run the tests. A plugin cannot ship approved per
 
 The session you open orchestrates; implementing, reviewing and researching are delegated to subagents. The skills do not name models: each person picks them in `<repo>/.cazul/agent-routing.json`, a personal file always kept out of Git (`.git/info/exclude`). Its format is in the `delegate-work` skill.
 
-- `coordinator` creates it from the [agent-routing template](../../flow/delegate-work/assets/agent-routing-template.json) when it is missing; it never overwrites an existing one.
+- `coordinator` creates it from the [agent-routing template](../../plugins/core/skills/delegate-work/assets/agent-routing-template.json) when it is missing; it never overwrites an existing one.
 - The template has `sonnet` implement, `opus` review and `haiku` research, plus `"size": "trivial"` rows: `haiku` implements and `sonnet` reviews trivial changes.
 - The reviewer is never the agent that implemented the work.
 - Subagents do not get tools they never use (artifacts, scheduling, worktrees, plan mode, asking the human, claude.ai connectors), which cuts their startup context; project MCP tools and skills stay available.

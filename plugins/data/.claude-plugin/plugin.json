@@ -1,0 +1,22 @@
+{
+  "name": "cazul-ai-data",
+  "version": "2.0.0",
+  "description": "Data lifecycle skills: archive, purge and restore old rows in transactional tables.",
+  "author": {
+    "name": "fboulocq",
+    "url": "https://github.com/fboulocq"
+  },
+  "homepage": "https://fboulocq.github.io/cazul-ai/",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "skills",
+    "archive",
+    "purge",
+    "data-retention"
+  ],
+  "skills": [
+    "./skills/archive-and-purge"
+  ],
+  "repository": "https://github.com/fboulocq/cazul-ai"
+}
