@@ -49,7 +49,7 @@ Fill these shapes literally; do not describe them.
 
 To agree on decisions with the human: a proposal to define, a plan's open decisions, or one specific decision.
 
-- **Outcome first:** if the goal is unclear, ask one open question without options: what the human wants to reach. Unattended mode stops here.
+- **Outcome first:** if the goal is unclear, ask one open question without options: what the human wants to reach. Asked together with a round, it is one of its 5 questions. Unattended mode stops here.
 - **Rounds** of 3 to 5 numbered questions in the question shape, never more (the others wait: ask what the rest depends on). A specific decision is one question. Questions come from the tensions found in the code and the request; obvious yeses go in one `Assumptions` block the human accepts at once. Accepting a deferred risk is always its own question.
 - «Yes» accepts the recommendation. In unattended mode, inside an approved plan, answer with your recommendation and record it as `🤖`; never for a stage round, a deferred risk or a glossary clash: they stop.
 - Frontier, depth, saving to the plan and `interview.md`, and the stage round: [interview](assets/interview.md).

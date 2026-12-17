@@ -41,14 +41,14 @@
 
 ## Where I left off
 
-- Core-and-domains plan executed end to end (T01-T08, runs 52-54); summary given to the human.
+- 2.0.0 committed locally on `feat/core-and-domains`; Opus medium 93% (run 56); coordinator trimmed to 7.6k with no loss (run 57); effort minimum documented; BL-12 still 40% (run 58).
 
 ## Next step
 
-- Human reviews the 2.0.0 result: install check of a domain plugin, Opus, commit.
+- Human decides the next backlog item: BL-13 (split technical-design-conventions), BL-16 (eval with a domain installed), BL-12 (new-project question shape), BL-10 (automate-process, own plan).
 - Run: `claude plugin eval plugins/core [--case X] [--runs N] --scaffold --keep-temp --allow-tools Edit Write --model sonnet --no-publish --trust-plugin -j 6 --json plugins/core/evals/results/<run>.json`, then `python -I plugins/core/evals/summarize.py <json>`; remove the `claude-eval-*` temp folders afterwards.
 
 ## Blockers and pending decisions
 
-- 🔴 Commit `evals/` and the skill changes → human decides at the end
+- 🔴 PR for branch `feat/core-and-domains` (local commits only) → human decides
 - 🔴 What to do with the `snapshot/*` pointer branches → human decides

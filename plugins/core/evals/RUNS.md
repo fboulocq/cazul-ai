@@ -97,6 +97,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 55 | 2026-12-17 | opus, effort low (`CLAUDE_CODE_EFFORT_LEVEL=low`, seen as `"effort":"low"` in the sandbox session) | Core 2.0.0, kit arm, 2 runs, 10 cases where the kit gained on Sonnet (no audits or reviews) |
 | 56 | 2026-12-17 | opus, effort medium | Same 10 cases as run 55, kit arm, 2 runs; resume-stale-state with the trace-regex `state-updated` grader (Write or Edit) |
 | 57 | 2026-12-17 | sonnet | `coordinator` SKILL.md trimmed 10.7k → 7.6k (continuity, reply shapes, project skills to assets), kit arm, 3 runs, 12 cases that go through coordinator; 57b/57c reruns |
+| 58 | 2026-12-17 | sonnet | `coordinator` «Outcome first»: asked together with a round, it is one of its 5 questions; kit arm, 3 runs |
 
 ### Results
 
@@ -303,6 +304,9 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 57 | close-unmet-criterion | 3 | 100% | — | — | 20k / 102k | — |
 | 57 | plain-security-bug | 3 | 96% | — | — | 18k / 89k | — |
 | 57 | diagnose-boundary-bug | 3 | 100% | — | — | 14k / 78k | — |
+| 58 | new-project-idea | 3 | 40% | — | — | 17k / 77k | — |
+| 58 | vague-request | 3 | 100% | — | — | 16k / 60k | — |
+| 58 | open-decisions-interview | 3 | 100% | — | — | 19k / 82k | — |
 
 ### What each run showed
 
@@ -371,3 +375,4 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 - **56 (Opus medium, focused):** average 93% over 10 cases (Sonnet 91%, Opus low 82%). Everything run 55 missed is back: `scope-change` loads, interview questions carry options and a recommendation, purge asks the policy. Only new-project-idea fails (40%, as Sonnet): five numbered questions plus the setup and outcome lines, over the cap (BL-12). Tokens are close to Sonnet's (feature-request 20k / 98k vs 20k / 97k; design 25k / 128k vs 23k / 94k). Conclusion: the kit holds on Opus from medium up; low saves about a third of the tokens and loses the conversational shape.
 - **Grader change:** `resume-stale-state/state-updated` is now a `regex` on `target: trace` matching a Write or Edit of `.cazul/state.md` (a `tool_used` grader takes one tool; a file target could not see `.cazul/`). Checked on run 56: matches both runs (both used Write).
 - **57 (coordinator trimmed):** same 93% average on the 12 cases as run 52, fewer tokens (resume-stale-state 47k / 271k vs 72k / 433k). Two cases dropped steadily over 6 runs: open-decisions (77% vs 88%) and feature-request (86% vs 96%). Cause: the trim dropped «Questions come from the tensions» from «Rounds»; the `grounded` and `interview-shape` judges failed. Restored it (57c): open-decisions 100%, feature-request 92%. Lesson: in an entry skill, a clause that says where questions come from is behavior, not wording.
+- **58 (outcome inside the cap):** no regression; new-project-idea unchanged at 40%. The replies have 5 numbered questions plus the grouped setup line; the judge fails them because the fifth question is open, bundles several asks and has no recommendation. BL-12 rewritten with that cause.

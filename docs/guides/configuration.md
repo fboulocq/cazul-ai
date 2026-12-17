@@ -44,6 +44,7 @@ The session you open orchestrates; implementing, reviewing and researching are d
 - `coordinator` creates it from the [agent-routing template](../../plugins/core/skills/delegate-work/assets/agent-routing-template.json) when it is missing; it never overwrites an existing one.
 - The template has `sonnet` implement, `opus` review and `haiku` research, plus `"size": "trivial"` rows: `haiku` implements and `sonnet` reviews trivial changes.
 - The reviewer is never the agent that implemented the work.
+- Effort of the session you open (the orchestrator): `medium` or higher. Measured on Opus over 10 cases (`plugins/core/evals/RUNS.md`, runs 55-56): at `low` it skips `scope-change` and drops the question shape (82%); at `medium` it reaches 93%, above Sonnet's 91%.
 - Subagents do not get tools they never use (artifacts, scheduling, worktrees, plan mode, asking the human, claude.ai connectors), which cuts their startup context; project MCP tools and skills stay available.
 
 ## Hooks, style and progress band

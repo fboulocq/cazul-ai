@@ -32,6 +32,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 ### Added
 
 - Six domain plugins registered in `.claude-plugin/marketplace.json`: `cazul-ai-operations`, `cazul-ai-data`, `cazul-ai-performance`, `cazul-ai-security`, `cazul-ai-quality`, `cazul-ai-automation`. `cazul-ai-operations` is recommended for any backend app.
+- Configuration guide: the orchestrating session needs effort `medium` or higher (measured on Opus: `low` skips scoping and the question shape).
 - Domain map in `coordinator` (`assets/domains.md`): which topic belongs to which plugin. When the plugin is missing, `coordinator` suggests `/plugin install cazul-ai-<domain>@cazul-ai` and never installs it.
 - Real-session eval case `domain-suggest`: a slowness request with no domain plugin installed must end in the suggestion, not in the agent auditing it itself.
 - Validator rules (`scripts/check-skills.ps1`) for the multi-plugin layout: a core file may not name a skill outside the core except in the domain map and the skills-by-touch table; each plugin's manifest lists exactly its skill folders; every marketplace source exists.
@@ -42,7 +43,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 - `scope-change` triggers on any requested change (add, change or fix), not only when asked to scope or plan it, so type, risk and the open decisions are settled before code.
 - `coordinator` classifies type and risk before implementing any change; only Low goes Direct, and a change that touches a contract, data or security, or leaves a decision open, goes through `scope-change` even if not asked to scope it. A security or data-loss issue is Critical, and a request to fix or change something does not approve its plan. An added optional parameter or error response counts as a contract change, and the plan file is written before asking for approval.
 - The start hook tells the session to load `coordinator` before the first action on any request, no longer repeats the delegation rule, and groups its setup warnings (version, sizes, unattended mode, compaction settings) under one header: raised once in a work reply, never appended to an unrelated answer.
-- `coordinator` is shorter: the first-run memory setup, unattended mode and `project.md` maintenance moved to files it opens only when needed, so every request reads less.
+- `coordinator` is shorter (10.7k → 7.6k characters): the first-run memory setup, unattended mode, `project.md` maintenance, resuming from `state.md`, the findings and delivery shapes and project skills moved to files it opens only when needed, so every request reads less. The outcome question, asked with a round, counts within its 5 questions.
 - `workflow-conventions` is shorter: its plan-vocabulary glossary moved to a file read only when writing or showing a plan, so classifying a change's risk reads half as much.
 - `scope-change` lets the orchestrator estimate a one-task plan with no open decisions itself (same fields and history reads); larger drafts still go to the researcher.
 - `continuity`: on resuming, work committed after the saved state goes to review (`review-changes`) before any more code.
