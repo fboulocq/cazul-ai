@@ -8,6 +8,10 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Fixed
+
+- The start hook failed on Linux, where `sh` is dash: the stack-plugin check used bash arrays and process substitution, so the hook stopped with a syntax error and printed nothing after it (setup notices, language, state after a compaction). It is POSIX sh again, and the hook tests check that both hooks parse under dash.
+
 ## [2.0.0] - 2026-12-17
 
 ### Breaking
