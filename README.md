@@ -1,12 +1,10 @@
-# cazul-ai (Costa Azul AI)
+![cazul-ai, a Claude Code plugin: agree, delegate, review, evidence. One core and six optional domains.](docs/assets/readme-banner.png)
 
-A Claude Code plugin that makes the agent work like a careful teammate: it agrees the scope with you before touching code, delegates the work, has another agent review it, and closes each promise with evidence. It remembers where you left off between sessions.
+# cazul-ai
 
-Install the core, then add only the domains your app needs.
+Makes the agent work like a careful teammate: it agrees the scope with you before touching code, delegates the work, has another agent review it, and closes each promise with evidence. It remembers where you left off between sessions.
 
-[Install](#install) · [Domains](#domains) · [How it works](#how-it-works) · [Español](README.es.md)
-
-![cazul-ai: agree → delegate → review → evidence. A Claude Code plugin · Costa Azul AI](docs/assets/wordmark.png)
+[Install](#install) · [Domains](#domains) · [How it works](#how-it-works) · [Measured](#measured) · [Español](README.es.md)
 
 ## Install
 
@@ -17,37 +15,25 @@ claude plugin marketplace add fboulocq/cazul-ai
 claude plugin install cazul-ai@cazul-ai
 ```
 
-Inside a session: `/plugin install cazul-ai --marketplace fboulocq/cazul-ai`. Then open your repo and say what you want; the agent starts with the `coordinator` skill.
+It installs for your user; add `--scope local` to try it in one repo first. Inside a session (Claude Code v2.1.275 or later): `/plugin install cazul-ai --marketplace fboulocq/cazul-ai`. Then open your repo and say what you want.
+
+Update with `claude plugin update cazul-ai@cazul-ai`; when the kit warns that its version changed, the `sync-setup` skill brings the repo up to date. Turn it off in one repo with `claude plugin disable cazul-ai@cazul-ai --scope local`.
 
 ## Domains
 
-The core has the work cycle and the rules every app needs. Everything else is a domain plugin from the same marketplace. You do not need to guess: when a request touches a domain you lack, the agent names the plugin and its command, and waits. It never installs anything.
+![The core holds the work cycle and the rules every app needs. Six optional domains: operations for any backend app, data for a database that grows, performance when something is slow, security before exposing a flow, quality when getting ready for production, automation when you repeat a process.](docs/assets/readme-domains.png)
 
-| Plugin | Adds | Install when |
-|---|---|---|
-| `cazul-ai-operations` | Logging and its audit, retries and recovery, background jobs, dates and time zones | Any backend app (recommended) |
-| `cazul-ai-data` | Archive, purge and restore old rows | A database that grows |
-| `cazul-ai-performance` | Find why a flow is slow, benchmark with a baseline | Something is slow or must be measured |
-| `cazul-ai-security` | Security audit of a flow with a fix plan | Before exposing a flow, or on a security review |
-| `cazul-ai-quality` | Production readiness, test coverage, bug diagnosis, checks in the running app, changelog | Getting ready for production |
-| `cazul-ai-automation` | Turn a process you do by hand into tested skills, write skills, retrospectives | You repeat a process, or maintain your own skills |
+Install only what your app needs. When a request touches a domain you lack, the agent names the plugin and its command, and waits; it never installs anything.
 
 ```bash
 claude plugin install cazul-ai-operations@cazul-ai
 ```
 
+Then `/reload-plugins` in an open session. The others: `cazul-ai-data`, `cazul-ai-performance`, `cazul-ai-security`, `cazul-ai-quality`, `cazul-ai-automation`. What each skill does: [every skill](docs/skills.md).
+
 ## How it works
 
-```mermaid
-flowchart LR
-    A(["You ask"]) --> B(["You agree the scope"])
-    B --> C["Plan with criteria"]
-    C --> D["Built task by task"]
-    D --> E["Another agent reviews"]
-    E --> F(["Closed with evidence"])
-```
-
-Rounded boxes are yours: you agree the scope, approve the plan when the risk is moderate or critical, and allow any push or PR. A small, low-risk change skips the plan and stays in the chat.
+![You ask and agree the scope; for moderate or critical risk you approve the plan, while low risk skips it. Agents build task by task with tests, a separate agent reviews until no blockers are left, and each criterion closes with its evidence and commit. Pushing or opening a PR always needs your permission.](docs/assets/readme-flow.png)
 
 | You write | What happens |
 |---|---|
@@ -57,24 +43,21 @@ Rounded boxes are yours: you agree the scope, approve the plan when the risk is 
 | `continue` | It resumes from `.cazul/state.md`, also in a new session |
 | `close it` | It checks the evidence and closes the plan |
 
-## What we measured
+## Measured
 
-The kit is measured with `claude plugin eval` on 23 real cases (scoping, interviews, reviews, audits, resuming work), Sonnet as the yardstick:
+![Security audits on Claude Sonnet: core alone 36, 29 and 25 percent; with the security domain 79, 100 and 100. Claude Opus over 10 cases: 82 percent at low effort, 93 at medium. New-project case: 40 to 100 percent once each question asked one decision.](docs/assets/readme-measured.png)
 
-- **91-93% average** on the core with 2.0.0, against 90% for the old single plugin ([eval log](plugins/core/evals/RUNS.md)).
-- **Effort matters:** Opus at `medium` scored 93%, at `low` 82%. Give the orchestrator `medium` or higher ([configuration](docs/guides/configuration.md)).
-- **Questions shape the result:** asking one decision per question, with options and a recommendation, took the new-project case from 40% to 100%.
-- **It costs more than one session.** Plans and a separate review buy auditability, not speed.
+Every change to the kit is measured with `claude plugin eval` on fixture repos, Claude Sonnet as the yardstick: the 2.0.0 core scored 91% over 21 cases, against 90% for the old single plugin ([eval log](plugins/core/evals/RUNS.md), runs 52-64). Give the orchestrator effort `medium` or higher ([configuration](docs/guides/configuration.md)). Implementation itself cannot be measured in the eval sandbox, and plans plus a separate review cost more than one session: they buy auditability, not speed.
 
 ## What it writes
 
-- `.cazul/` in your repo: commands, decisions and where you left off. You choose whether to version it.
+- `.cazul/` in your repo: commands, decisions and where you left off. You choose whether to version it; if not, one line in `.git/info/exclude`.
 - `docs/plans/` for changes that need a plan.
-- Settings and permission rules in `.claude/settings.local.json`, only after you say yes.
-- No network calls or telemetry: the hooks are local shell scripts.
+- Autocompact and permission settings in `.claude/settings.local.json`, only after you say yes.
+- The kit's hooks are local shell scripts: no network calls, no telemetry.
 
 ## More
 
-[Configuration](docs/guides/configuration.md) · [Every skill](docs/skills.md) · [Uninstall](docs/guides/uninstall.md) · [Troubleshooting](docs/guides/troubleshooting.md) · [Technical Design](docs/technical-design/index.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [License: MIT](LICENSE)
+[Configuration](docs/guides/configuration.md) · [Uninstall](docs/guides/uninstall.md) · [Troubleshooting](docs/guides/troubleshooting.md) · [Technical Design](docs/technical-design/index.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [License: MIT](LICENSE)
 
-The skills are in English; the agent talks to you and writes docs in the languages set in `.cazul/project.md`. Named after Costa Azul, a coastal town in Buenos Aires, Argentina, where the author lives. Version 2.0.0, Claude Code only. Made by [@fboulocq](https://github.com/fboulocq).
+The skills are in English; the agent talks to you and writes docs in the languages set in `.cazul/project.md`. Named after Costa Azul, a coastal town in Buenos Aires, Argentina, where the author lives. Made by [@fboulocq](https://github.com/fboulocq).

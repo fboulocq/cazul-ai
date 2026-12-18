@@ -70,7 +70,7 @@ Installation, use and contents: [README](../../README.md). Options, roles and ho
 | Component | Responsibility | Depends on |
 |---|---|---|
 | `plugins/core/skills/` | The flow (coordinate, scope, implement, review, close, delegate) and the rules the other skills consult (workflow, Git, documentation, tests, readability, security, observability) | `workflow-conventions` for the plan contract |
-| `plugins/operations/`, `data/`, `performance/`, `quality/`, `automation/`, `unlisted/` | Domain skills (logging, resilience, archiving, benchmarks, audits, kit maintenance, presentations); not registered yet | `plugins/core/skills/` |
+| `plugins/operations/`, `data/`, `performance/`, `security/`, `quality/`, `automation/` | The six domain plugins, installed on demand next to the core (logging, resilience, archiving, benchmarks, audits, process automation, kit maintenance); `plugins/unlisted/` holds skills no plugin registers | `plugins/core/skills/` |
 | `plugins/core/agents/` | The Claude Code executors `implementer`, `reviewer` and `researcher`, with their permissions | The flow skills |
 | `plugins/core/hooks/` | Start the session, keep the state when compacting and draw the progress band | `sh`; the band, Claude Code's plugin module (`plugins/core/hooks/plan-progress.tsx`) |
 | `scripts/` | Validate the skills and run scenarios in a real session | PowerShell 7 (`pwsh`) |
