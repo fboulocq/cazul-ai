@@ -1,7 +1,7 @@
 <!-- Labels in English; the text of each item in the `Docs language` (skill `ground-rules`, «Language»). One line per item: `- BL-01 — <what> — <why it was left / risk> — origin: <link> — YYYY-MM-DD`. Take the ID from `Next ID` and raise it; never reuse one. Delete an item when it is done or dropped. An audit finding links the analysis path, not only its ID. Rules: skill `documentation-conventions`, «Backlog». -->
 # Backlog
 
-Next ID: BL-19
+Next ID: BL-20
 
 - BL-07 — Evaluate taking the kit to other agents (beyond Claude Code) — kit is tied to Claude Code today; the human does not rule out expanding — origin: chat — 2026-12-15
 - BL-08 — The implementer preloads only the executor part of `implement-task` — saves ~1-1.5k per implementer against 60-80k plus review — origin: [plan](plans/2026-12-16-diagrams-and-doc-split/plan.md#out-of-scope) — 2026-12-16
@@ -11,3 +11,4 @@ Next ID: BL-19
 - BL-16 — `coordinator` is 7.6k characters after the trim (run 57), still over the 6k cap; the next cuts touch lines evals depend on — origin: [RUNS.md](../plugins/core/evals/RUNS.md) run 57 — 2026-12-17
 - BL-17 — The agent should suggest the tools that would make its work better (plugins, MCPs, official docs), not only kit domains: e.g. a front-end redesign where it proposed design and UI/UX plugins on request; generalize the domain-suggest rule to any tool, named with why and how to install, never installed — origin: human, Turnearte session — 2026-12-17
 - BL-18 — Make the stack-plugin offer reliable: with the start hook notice the agent offers `cazul-ai-dotnet` in 3 of 6 runs (dotnet-suggest), forgetting it after a delegated task; with the plugin installed it is 100% — not blocking: the work is done either way — origin: [RUNS.md](../plugins/core/evals/RUNS.md) runs 66-66d — 2026-12-18
+- BL-19 — Shrink the by-touch loads in implementers (code-readability, testing-conventions, security-baseline load about 2,000 times in 29 sessions): the real token cost of the kit — origin: [plan](plans/2026-12-17-core-and-domains/plan.md#out-of-scope) — 2026-12-18
