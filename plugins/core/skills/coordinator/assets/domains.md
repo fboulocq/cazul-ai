@@ -1,6 +1,6 @@
 # Domain plugins
 
-Part of skill `coordinator`, step 3. Domain skills live in separate plugins; core names them only here.
+Part of skill `coordinator`, steps 1 (stack) and 3 (topic). Domain skills live in separate plugins; core names them only here.
 
 | Request or touch | Domain plugin | Skills |
 |---|---|---|

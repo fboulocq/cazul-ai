@@ -7,7 +7,7 @@ description: Entry point that classifies each request, picks the next skill, int
 
 ## Steps
 
-1. **Recognize the context.** Load the skill `ground-rules` (the base rules for every agent). Identify the goal, folder and components with minimal evidence (build, config, instructions); with several components, the stack of each.
+1. **Recognize the context.** Load the skill `ground-rules` (the base rules for every agent). Identify the goal, folder and components with minimal evidence (build, config, instructions); with several components, the stack of each. If a stack has a plugin in [domains](assets/domains.md) that is not in the session, offer it in one line and note the answer in `## Skills` of `project.md` so it is offered once; never install it.
 2. **Recover the project memory.**
    - If `.cazul/` exists, read `project.md` and resume (see «Continuity»).
    - If it does not exist, create it following [first-run](assets/first-run.md).
