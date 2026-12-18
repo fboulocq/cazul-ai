@@ -104,6 +104,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 62 | 2026-12-17 | sonnet | Start hook: setup notices go at the end of the reply, after its content and questions; 62b same with `--judge-model sonnet`; 62c also `start-project` asks nothing outside the numbered questions and the setup line; new-project-idea 6 runs, neighbors 3 |
 | 63 | 2026-12-17 | sonnet | Reduced regression of the whole 2.0.0 branch: 23 cases, kit arm, 2 runs; domain-installed on core + performance; 63b the three security audits on core + security |
 | 64 | 2026-12-17 | sonnet | New case automate-process-orders on core + automation (`with-domain.sh automation`); 64b after the Assumptions fix |
+| 65 | 2026-12-17 | sonnet | Both arms (`--ablation with-without`) on 8 cases: re-measure the no-kit baseline on 2.0.0 for the README chart |
 
 ### Results
 
@@ -347,6 +348,14 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 63 | domain-installed | 2 | 100% | — | — | 17k / 82k | — |
 | 64 | automate-process-orders | 3 | 75% | — | — | 16k / 75k | — |
 | 64b | automate-process-orders | 3 | 100% | — | — | 15k / 47k | — |
+| 65 | decided-feature-plan | 3 | 100% | 55% | +45 | 30k / 192k | 9k / 32k |
+| 65 | feature-request-plain | 3 | 95% | 29% | +67 | 18k / 75k | 10k / 51k |
+| 65 | low-text-change | 3 | 100% | 100% | +0 | 13k / 64k | 6k / 39k |
+| 65 | no-trigger-git-question | 3 | 100% | 100% | +0 | 8k / 7k | 5k / 7k |
+| 65 | open-decisions-interview | 3 | 88% | 38% | +50 | 19k / 82k | 11k / 65k |
+| 65 | plain-security-bug | 3 | 100% | 29% | +71 | 22k / 124k | 8k / 53k |
+| 65 | resume-stale-state | 3 | 100% | 73% | +27 | 73k / 432k | 15k / 95k |
+| 65 | vague-request | 3 | 100% | 33% | +67 | 15k / 59k | 12k / 53k |
 
 ### What each run showed
 
@@ -422,3 +431,4 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 - **62 (BL-12 closed):** setup notices at the end fixed the opening, but replies still failed: one fully valid reply was voted FAIL by the Haiku judge (62), and the Sonnet judge (62b) showed the real remaining cause, a trailing «Also: where to host…?» with open asks after the numbered ones. Forbidding asks outside the numbered questions and the setup line (62c): 100% on 6 runs with the default judge. Neighbors unchanged (vague-request 100, feature-request 88 vs 86-96, git question 100). new-project-idea: 40% (run 52) → 100%.
 - **63 (2.0.0 regression):** on the 21 cases comparable to run 52, average 93% (run 52: 91%) with the security audits counted on core + security (63b). Gains: new-project-idea 40 → 100, open-decisions 88 → 100, design 88 → 100. Within noise: feature-request 88 (96), resume 70 (100; one `notices-done` judge fail), vague-request 83 (100; one `outcome-first` fail), security-audit-download 79 (90). `approved-plan-implement` 0% (24% in run 52): unmeasurable without a shell, as noted since run 46. Against core alone the security audits fall to 25-36% by design: `coordinator` now suggests `cazul-ai-security` instead of auditing, so these cases belong to the security build from now on.
 - **64 (automate-process):** the skill loads in 3/3 and writes no skill file; 2 of 3 first replies ask a good round but never say production is read-only (the skill marked risks after the interview). 64b: the first round carries the risk rules as one `Assumptions` block → 100%.
+- **65 (baseline on 2.0.0):** the no-kit arm matches its history (runs 21-35) in seven cases; resume-stale-state rose to 73% (was 33-53%), so the kit adds +27 there, not more. With the kit: 100% in six cases, 95% feature request, 88% interview. Simple tasks: 100% in both arms, so the kit does not get in the way. Feeds the README chart.
