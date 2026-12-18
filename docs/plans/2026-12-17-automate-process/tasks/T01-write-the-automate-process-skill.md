@@ -25,8 +25,12 @@
 
 ## Implemented
 
-—
+- **Executor:** cazul-ai:implementer · sonnet
+- **Commit:** `uncommitted`
+- **Tokens:** 50k
+- **Time:** 48s
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 
-—
+- The implementer added the `docs/skills.md` row (the validator requires it).

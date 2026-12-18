@@ -41,11 +41,11 @@
 
 ## Where I left off
 
-- 2.0.0 committed locally on `feat/core-and-domains`; Opus medium 93% (run 56); coordinator trimmed to 7.6k with no loss (run 57); effort minimum documented; BL-12 still 40% (run 58). technical-design-conventions trimmed to 5.9k with no loss (run 59, BL-13 closed). Domain-installed case 100% (run 60). new-project-idea 40% → 100% (run 62c, BL-12 closed). Regression run 63: 93% on comparable cases. automate-process plan written, waiting for approval.
+- 2.0.0 committed locally on `feat/core-and-domains`; Opus medium 93% (run 56); coordinator trimmed to 7.6k with no loss (run 57); effort minimum documented; BL-12 still 40% (run 58). technical-design-conventions trimmed to 5.9k with no loss (run 59, BL-13 closed). Domain-installed case 100% (run 60). new-project-idea 40% → 100% (run 62c, BL-12 closed). Regression run 63: 93% on comparable cases. automate-process built (plan approved 2026-12-17), eval 100% (run 64b); review pending. Next: README rethink for approval.
 
 ## Next step
 
-- Human decides the next backlog item: BL-10 (automate-process, own plan).
+- README rethink (installer + domains) for the human's approval, then site, then PR + release 2.0.0 with approval.
 - Run: `claude plugin eval plugins/core [--case X] [--runs N] --scaffold --keep-temp --allow-tools Edit Write --model sonnet --no-publish --trust-plugin -j 6 --json plugins/core/evals/results/<run>.json`, then `python -I plugins/core/evals/summarize.py <json>`; remove the `claude-eval-*` temp folders afterwards.
 
 ## Blockers and pending decisions

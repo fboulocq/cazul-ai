@@ -23,7 +23,10 @@
 
 ## Implemented
 
-—
+- **Executor:** orchestrator · opus
+- **Commit:** `uncommitted`
+- **Tokens:** 5k
+- **Locations:** 0 outside, 0 wrong
 
 ## Notes
 

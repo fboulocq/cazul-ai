@@ -2,9 +2,9 @@
 
 ## Status
 
-- **Status:** Ready for approval
+- **Status:** In progress
 - **Type · Risk · Mode:** FEATURE · Moderate · One pass
-- **Created · Approved · Closed · Updated:** 2026-12-17 · — · — · 2026-12-17
+- **Created · Approved · Closed · Updated:** 2026-12-17 · 2026-12-17 — chat · — · 2026-12-17
 - **Origin:** [automate-process idea](../../../.cazul/research/automate-process.md)
 - **Summary:** —
 
@@ -43,21 +43,21 @@ People automate repetitive work processes by explaining them to `write-skill` by
 
 - **Review:** pending
 
-- [ ] **AC01 — Interview and split before writing**
+- [x] **AC01 — Interview and split before writing**
   When a person describes a work process to automate → The system must ask about steps, inputs, outputs, systems and frequency, mark the risky steps and propose the skill split with the closing check and the output template → And it must write no skill before the person agrees.
-  Tested in eval case `automate-process-orders` (plugins/automation/evals)
+  Tested in eval case `automate-process-orders` (`plugins/core/evals`, run on core + automation) · Evidence: run 64b 100% (3/3), run 64 75% before the Assumptions fix · commit `uncommitted`
 
 - [ ] **AC02 — Writing and trial**
   When the person approves the split → The system must write the skills with `write-skill` in `~/.claude/skills/` unless the person picks another place → And run them once with the person, in development or dry, before calling them done.
   Tested in reading the skill against its steps (no eval: it writes outside the sandbox)
 
-- [ ] **AC03 — Discoverable**
+- [x] **AC03 — Discoverable**
   When a reader looks at the automation domain → The system must list `automate-process` in the plugin manifest, `docs/skills.md` and `CHANGELOG.md` → And `coordinator`'s domain map routes «automate a process» to `cazul-ai-automation`.
-  Tested in `scripts/check-skills.ps1`
+  Tested in `scripts/check-skills.ps1` · Evidence: «✔ 39 skills without problems», rows in `docs/skills.md`, `domains.md`, CHANGELOG · commit `uncommitted`
 
-- [ ] [T01 — Write the automate-process skill](tasks/T01-write-the-automate-process-skill.md)
-- [ ] [T02 — Eval case for automate-process](tasks/T02-eval-case-for-automate-process.md)
-- [ ] [T03 — Register and document it](tasks/T03-register-and-document-it.md)
+- [x] [T01 — Write the automate-process skill](tasks/T01-write-the-automate-process-skill.md) · 50k / 60-100k
+- [x] [T02 — Eval case for automate-process](tasks/T02-eval-case-for-automate-process.md) · 25k / 30-50k
+- [x] [T03 — Register and document it](tasks/T03-register-and-document-it.md) · 5k / 30-50k
 
 ## Size
 

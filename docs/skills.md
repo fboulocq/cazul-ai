@@ -124,6 +124,7 @@ Installed with `/plugin install cazul-ai@cazul-ai`. The work cycle and the rules
 
 | Skill | What it is for | Called by |
 |---|---|---|
+| `automate-process` | Interviews a person about a repetitive work process, marks risky steps, proposes the skill split and tries the result with them | the human |
 | `retrospective` | Analyzes the latest sessions or closed plans and proposes improvements to the environment | the human |
 | `write-skill` | Creates a new skill or simplifies an existing one so it is short and modular | the human |
 

@@ -20,8 +20,12 @@
 
 ## Implemented
 
-—
+- **Executor:** orchestrator · opus
+- **Commit:** `uncommitted`
+- **Tokens:** 25k
+- **Locations:** 1 outside, 0 wrong
 
 ## Notes
 
-—
+- The case lives in `plugins/core/evals/automate-process-orders` (shared fixtures and runner) and runs on core + automation via `with-domain.sh`, not in `plugins/automation/evals`.
+- Lesson: run 64 gave 75%; 2 of 3 first replies never stated production read-only because the risks came after the interview. Fix: the first round carries the risk rules as one `Assumptions` block → 100% (run 64b).

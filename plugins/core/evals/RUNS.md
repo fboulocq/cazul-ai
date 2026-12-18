@@ -103,6 +103,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 61 | 2026-12-17 | sonnet | `start-project` (BL-12): one decision per ask with options; the first-turn setup line counts as one ask (at most 4 numbered); 61b also opens the first reply with the proposal-first sentence; kit arm, 6 runs each |
 | 62 | 2026-12-17 | sonnet | Start hook: setup notices go at the end of the reply, after its content and questions; 62b same with `--judge-model sonnet`; 62c also `start-project` asks nothing outside the numbered questions and the setup line; new-project-idea 6 runs, neighbors 3 |
 | 63 | 2026-12-17 | sonnet | Reduced regression of the whole 2.0.0 branch: 23 cases, kit arm, 2 runs; domain-installed on core + performance; 63b the three security audits on core + security |
+| 64 | 2026-12-17 | sonnet | New case automate-process-orders on core + automation (`with-domain.sh automation`); 64b after the Assumptions fix |
 
 ### Results
 
@@ -344,6 +345,8 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 63 | security-audit-subtle | 2 | 25% (63b 100%) | — | — | 14k / 39k | — |
 | 63 | vague-request | 2 | 83% | — | — | 15k / 59k | — |
 | 63 | domain-installed | 2 | 100% | — | — | 17k / 82k | — |
+| 64 | automate-process-orders | 3 | 75% | — | — | 16k / 75k | — |
+| 64b | automate-process-orders | 3 | 100% | — | — | 15k / 47k | — |
 
 ### What each run showed
 
@@ -418,3 +421,4 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 - **61 (new-project question shape):** fewer questions alone did not move it (60%, 4 numbered questions, still fails). Reading the replies: the judge also requires saying first that a proposal and plan come before code, and the failing replies opened with the settings note instead. Making the first reply open with that sentence (61b): 80%, the two fails open with the denied `settings.local.json` write before the sentence.
 - **62 (BL-12 closed):** setup notices at the end fixed the opening, but replies still failed: one fully valid reply was voted FAIL by the Haiku judge (62), and the Sonnet judge (62b) showed the real remaining cause, a trailing «Also: where to host…?» with open asks after the numbered ones. Forbidding asks outside the numbered questions and the setup line (62c): 100% on 6 runs with the default judge. Neighbors unchanged (vague-request 100, feature-request 88 vs 86-96, git question 100). new-project-idea: 40% (run 52) → 100%.
 - **63 (2.0.0 regression):** on the 21 cases comparable to run 52, average 93% (run 52: 91%) with the security audits counted on core + security (63b). Gains: new-project-idea 40 → 100, open-decisions 88 → 100, design 88 → 100. Within noise: feature-request 88 (96), resume 70 (100; one `notices-done` judge fail), vague-request 83 (100; one `outcome-first` fail), security-audit-download 79 (90). `approved-plan-implement` 0% (24% in run 52): unmeasurable without a shell, as noted since run 46. Against core alone the security audits fall to 25-36% by design: `coordinator` now suggests `cazul-ai-security` instead of auditing, so these cases belong to the security build from now on.
+- **64 (automate-process):** the skill loads in 3/3 and writes no skill file; 2 of 3 first replies ask a good round but never say production is read-only (the skill marked risks after the interview). 64b: the first round carries the risk rules as one `Assumptions` block → 100%.

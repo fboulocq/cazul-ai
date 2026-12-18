@@ -16,6 +16,7 @@
     "retrospective"
   ],
   "skills": [
+    "./skills/automate-process",
     "./skills/retrospective",
     "./skills/write-skill"
   ],
