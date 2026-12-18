@@ -5,12 +5,12 @@ description: Define a new application, compare architectures, build the plan and
 
 # Start project
 
-Two phases: **discover** (no code) and **create the base** (only with approval). Tell the human: "first I prepare the proposal and the plan; with your approval I generate the base".
+Two phases: **discover** (no code) and **create the base** (only with approval). The first reply opens, before any question or setup note, with: "first I prepare the proposal and the plan; with your approval I generate the base".
 
 ## Phase 1 — Discover
 
 1. **Recognize.** Review the folder: code, contracts, CI, technology already chosen. If an app already exists, this is not a new project: use `scope-change` (a new component or boundary in a change is designed by `design-solution`). One exception: an app with no architecture or with drift. Propose a target and a gradual migration (skill `design-principles`, «Structure»), without regenerating anything, and fill «Current state and migration» in `architecture.md`; run steps 3 and 5 only for that, then the architecture and ADR items of step 6; skip the rest.
-2. **Interview** with the interview (skill `coordinator`, «Interview»), at most 5 questions per round, each with your recommendation or a marked hypothesis: first the topics the others depend on (usually Value, Users, Data), the rest in later rounds. Topics for a new app:
+2. **Interview** with the interview (skill `coordinator`, «Interview»), at most 5 asks per round, each one decision with options and your recommendation (never an open question bundling several asks); on the first turn the memory-setup line and any settings note count as one ask, so at most 4 numbered questions: first the topics the others depend on (usually Value, Users, Data), the rest in later rounds. Topics for a new app:
 
    | Topic | Question | What it decides |
    |---|---|---|

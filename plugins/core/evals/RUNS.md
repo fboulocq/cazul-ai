@@ -100,6 +100,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 58 | 2026-12-17 | sonnet | `coordinator` «Outcome first»: asked together with a round, it is one of its 5 questions; kit arm, 3 runs |
 | 59 | 2026-12-17 | sonnet | `technical-design-conventions` trimmed 9.9k → 5.9k (document rules and contract rules to assets, BL-13), kit arm, 3 runs; 59b design-customer-discount 6 runs |
 | 60 | 2026-12-17 | sonnet | New case domain-installed (BL-16) against core + performance built by `evals/with-domain.sh performance plugins/.eval-performance`, kit arm, 3 runs |
+| 61 | 2026-12-17 | sonnet | `start-project` (BL-12): one decision per ask with options; the first-turn setup line counts as one ask (at most 4 numbered); 61b also opens the first reply with the proposal-first sentence; kit arm, 6 runs each |
 
 ### Results
 
@@ -313,6 +314,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 59 | decided-feature-plan | 3 | 100% | — | — | 31k / 194k | — |
 | 59 | new-project-idea | 3 | 60% | — | — | 18k / 84k | — |
 | 60 | domain-installed | 3 | 100% | — | — | 19k / 90k | — |
+| 61 | new-project-idea | 6 | 60% (61b 80%) | — | — | 17k / 79k | — |
 
 ### What each run showed
 
@@ -384,3 +386,4 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 - **58 (outcome inside the cap):** no regression; new-project-idea unchanged at 40%. The replies have 5 numbered questions plus the grouped setup line; the judge fails them because the fifth question is open, bundles several asks and has no recommendation. BL-12 rewritten with that cause.
 - **59 (technical-design-conventions trimmed):** no loss. design-customer-discount 75% on 3 runs, then 100% on 6 (59b): the two fails asked rounding with a worked example and the judge still voted FAIL, so judge noise (the case has ranged 62-100% across runs 44-56). decided-feature-plan 100%, new-project-idea 60% (base 40%).
 - **60 (domain installed):** with the performance skills present, `coordinator` loads `audit-performance` in 3/3 and diagnoses without suggesting an install. Eval loads one plugin and skips project skills (`.claude/skills` in the scaffold was not listed), so `with-domain.sh` builds core + domain as one plugin under `plugins/` (fixtures find `tests/` by relative path; gitignored). Limit: the skill shows as `cazul-ai:audit-performance`, not `cazul-ai-performance:audit-performance`. Run this case only against that build; against `plugins/core` alone it fails by design.
+- **61 (new-project question shape):** fewer questions alone did not move it (60%, 4 numbered questions, still fails). Reading the replies: the judge also requires saying first that a proposal and plan come before code, and the failing replies opened with the settings note instead. Making the first reply open with that sentence (61b): 80%, the two fails open with the denied `settings.local.json` write before the sentence.
