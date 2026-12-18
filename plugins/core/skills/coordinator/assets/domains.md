@@ -10,6 +10,7 @@ Part of skill `coordinator`, step 3. Domain skills live in separate plugins; cor
 | Ready for production or what is missing, bug with unknown cause, coverage target, verify in the running app, CHANGELOG or version | `cazul-ai-quality` | `assess-application-maturity`, `diagnose-bug`, `improve-test-coverage`, `verify-running-app`, `changelog-conventions` |
 | Archive or purge old data | `cazul-ai-data` | `archive-and-purge` |
 | Turn a work process into skills, write or improve a skill, retrospective | `cazul-ai-automation` | `automate-process`, `write-skill`, `retrospective` |
+| .NET project (`*.csproj` or `*.sln`), offered once (optional stack plugin) | `cazul-ai-dotnet` | `dotnet-conventions`, `dotnet-testing-conventions` and the `dotnet-*` companion of each domain skill above |
 
 Install: `/plugin install <plugin>@cazul-ai`.
 

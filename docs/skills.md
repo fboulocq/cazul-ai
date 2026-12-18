@@ -14,6 +14,7 @@ Skills are grouped by plugin: the core `cazul-ai` and the domain plugins, each i
 - [Domain: cazul-ai-security](#domain-cazul-ai-security)
 - [Domain: cazul-ai-quality](#domain-cazul-ai-quality)
 - [Domain: cazul-ai-automation](#domain-cazul-ai-automation)
+- [Stack: cazul-ai-dotnet](#stack-cazul-ai-dotnet)
 - [Unlisted](#unlisted)
 
 ## The flow
@@ -127,6 +128,23 @@ Installed with `/plugin install cazul-ai@cazul-ai`. The work cycle and the rules
 | `automate-process` | Interviews a person about a repetitive work process, marks risky steps, proposes the skill split and tries the result with them | the human |
 | `retrospective` | Analyzes the latest sessions or closed plans and proposes improvements to the environment | the human |
 | `write-skill` | Creates a new skill or simplifies an existing one so it is short and modular | the human |
+
+## Stack: cazul-ai-dotnet
+
+`/plugin install cazul-ai-dotnet@cazul-ai`. Optional .NET stack pack; each companion is used together with its base skill.
+
+| Skill | What it is for | Called by |
+|---|---|---|
+| `dotnet-archive-and-purge` | .NET companion to `archive-and-purge` (EF Core, SQL Server) | both |
+| `dotnet-audit-logging` | .NET companion to `audit-logging` (ILogger, Serilog) | both |
+| `dotnet-audit-security` | .NET companion to `audit-security` (ASP.NET Core, EF Core, Secret Manager) | both |
+| `dotnet-background-services` | .NET companion to `background-jobs-conventions` (BackgroundService, PeriodicTimer, Channel) | both |
+| `dotnet-benchmark-performance` | .NET companion to `benchmark-performance` (BenchmarkDotNet or a BCL harness) | both |
+| `dotnet-conventions` | The author's opinionated C#/.NET conventions (explicit types, vertical layout, sealed, versioning, EF Core) | both |
+| `dotnet-datetime-conventions` | .NET companion to `datetime-conventions` (TimeProvider, DateTimeOffset, datetime2) | both |
+| `dotnet-improve-test-coverage` | .NET companion to `improve-test-coverage` (coverlet, Cobertura) | both |
+| `dotnet-logging-conventions` | .NET companion to `logging-conventions` (ILogger, Serilog) | both |
+| `dotnet-testing-conventions` | .NET companion to `testing-conventions` for xUnit and Moq | both |
 
 ## Unlisted
 

@@ -40,6 +40,11 @@
       "name": "cazul-ai-automation",
       "source": "./plugins/automation",
       "description": "Automation skills: turn work processes into skills, write or improve skills, run retrospectives."
+    },
+    {
+      "name": "cazul-ai-dotnet",
+      "source": "./plugins/dotnet",
+      "description": ".NET stack pack: C#, EF Core, ASP.NET Core, logging, background services, date and time, tests, coverage, benchmarks, security and data purge."
     }
   ]
 }
