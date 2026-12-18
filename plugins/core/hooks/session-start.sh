@@ -44,6 +44,34 @@ if [ -n "$installed_version" ] && [ -f "$project_file" ]; then
   fi
 fi
 
+# Stack plugins (optional): the `Stack:` rows of the coordinator domain map name file patterns, a plugin and its
+# first skill. Offer once when the project matches, the plugin is not installed (merged into this plugin or next
+# to it in the marketplace cache) and `project.md` does not name it.
+domain_map="$plugin_root/skills/coordinator/assets/domains.md"
+if [ -f "$domain_map" ]; then
+  # One line per Stack row: plugin, first skill, then the file patterns, tab-separated.
+  while IFS=$'\t' read -r stack_plugin stack_skill stack_globs; do
+    [ -d "$plugin_root/skills/$stack_skill" ] && continue
+    [ -d "$plugin_root/../../$stack_plugin" ] && continue
+    [ -f "$project_file" ] && grep -q "$stack_plugin" "$project_file" && continue
+    find_args=()
+    set -f
+    for glob in $stack_globs; do
+      [ ${#find_args[@]} -gt 0 ] && find_args+=(-o)
+      find_args+=(-name "$glob")
+    done
+    set +f
+    if [ -n "$(find "$project_dir" -maxdepth 3 \( "${find_args[@]}" \) -not -path '*/node_modules/*' -print -quit 2>/dev/null)" ]; then
+      add_notice "cazul-ai: this project's stack has the optional plugin \`$stack_plugin\`, not installed. Offer it in one line (\`/plugin install $stack_plugin@cazul-ai\`), never install it, and note the human's answer in \`## Skills\` of \`.cazul/project.md\` so it is offered once."
+    fi
+  done < <(awk -F'|' '/^\| Stack:/ {
+      globs = ""; s = $2
+      while (match(s, /`[^`]+`/)) { globs = globs " " substr(s, RSTART + 1, RLENGTH - 2); s = substr(s, RSTART + RLENGTH) }
+      match($3, /`[^`]+`/); plugin = substr($3, RSTART + 1, RLENGTH - 2)
+      match($4, /`[^`]+`/); skill = substr($4, RSTART + 1, RLENGTH - 2)
+      if (globs != "" && plugin != "") printf "%s\t%s\t%s\n", plugin, skill, globs }' "$domain_map")
+fi
+
 # Language and Docs language: the session reads them even if it does not load `ground-rules` (e.g. when it
 # enters through `sync-setup`). Docs language falls back to Language; alone, it counts as no language declared.
 language=""

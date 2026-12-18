@@ -10,7 +10,9 @@ Part of skill `coordinator`, steps 1 (stack) and 3 (topic). Domain skills live i
 | Ready for production or what is missing, bug with unknown cause, coverage target, verify in the running app, CHANGELOG or version | `cazul-ai-quality` | `assess-application-maturity`, `diagnose-bug`, `improve-test-coverage`, `verify-running-app`, `changelog-conventions` |
 | Archive or purge old data | `cazul-ai-data` | `archive-and-purge` |
 | Turn a work process into skills, write or improve a skill, retrospective | `cazul-ai-automation` | `automate-process`, `write-skill`, `retrospective` |
-| .NET project (`*.csproj` or `*.sln`), offered once (optional stack plugin) | `cazul-ai-dotnet` | `dotnet-conventions`, `dotnet-testing-conventions` and the `dotnet-*` companion of each domain skill above |
+| Stack: `*.csproj`, `*.sln` (.NET) | `cazul-ai-dotnet` | `dotnet-conventions`, `dotnet-testing-conventions` and the `dotnet-*` companion of each domain skill above |
+
+A `Stack:` row is an optional stack plugin: the start hook reads its file patterns, plugin and first skill, and asks to offer it once when the project matches. Keep that shape; a new stack is one more row.
 
 Install: `/plugin install <plugin>@cazul-ai`.
 

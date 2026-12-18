@@ -60,7 +60,7 @@ function Remove-Fences([string] $text) {
 # 1. Discover skills: plugins/<plugin>/skills/<name>/SKILL.md
 $skillFiles = @(
     Get-ChildItem -Path $Root -Filter 'SKILL.md' -Recurse -File |
-        Where-Object { (Get-Relative $_.FullName) -match '^plugins/[^/]+/skills/[^/]+/SKILL\.md$' }
+        Where-Object { (Get-Relative $_.FullName) -match '^plugins/[^/.][^/]*/skills/[^/]+/SKILL\.md$' }
 )
 if ($skillFiles.Count -eq 0) { $problems.Add('no skill found with the shape plugins/<plugin>/skills/<name>/SKILL.md') }
 
@@ -124,7 +124,7 @@ function Test-Manifest([string] $pluginName) {
     foreach ($stale in $declared | Where-Object { $_ -notin $found }) { $problems.Add("${label}: lists ./$stale, which does not exist") }
 }
 if (-not (Test-Path (Join-Path $Root 'plugins/core/.claude-plugin/plugin.json'))) { $problems.Add('plugins/core/.claude-plugin/plugin.json: does not exist') }
-foreach ($pluginDir in Get-ChildItem -Path (Join-Path $Root 'plugins') -Directory) { Test-Manifest $pluginDir.Name }
+foreach ($pluginDir in Get-ChildItem -Path (Join-Path $Root 'plugins') -Directory | Where-Object { $_.Name -notlike '.*' }) { Test-Manifest $pluginDir.Name }
 
 # 6b. The marketplace sources exist
 $marketplace = Join-Path $Root '.claude-plugin/marketplace.json'
@@ -138,7 +138,7 @@ if (Test-Path $marketplace) {
 # 6c. A core skill does not name a skill that lives outside core (only the skill-to-skill maps may).
 $outsideNames = @($skillFiles | Where-Object { (Get-Relative $_.FullName) -notlike 'plugins/core/*' } | ForEach-Object { $_.Directory.Name })
 $coreMapFiles = @('plugins/core/skills/ground-rules/assets/skills-by-touch.md', 'plugins/core/skills/coordinator/assets/domains.md')
-$domainFolders = @(Get-ChildItem -Path (Join-Path $Root 'plugins') -Directory | Where-Object { $_.Name -ne 'core' } | ForEach-Object { $_.Name })
+$domainFolders = @(Get-ChildItem -Path (Join-Path $Root 'plugins') -Directory | Where-Object { $_.Name -ne 'core' -and $_.Name -notlike '.*' } | ForEach-Object { $_.Name })
 foreach ($file in Get-ChildItem -Path (Join-Path $Root 'plugins/core') -Recurse -File -Include '*.md', '*.sh', '*.json', '*.ps1', '*.tsx') {
     $fileRel = Get-Relative $file.FullName
     if ($fileRel -in $coreMapFiles -or $fileRel -like 'plugins/core/evals/*') { continue }
@@ -148,6 +148,22 @@ foreach ($file in Get-ChildItem -Path (Join-Path $Root 'plugins/core') -Recurse 
     }
     foreach ($domain in $domainFolders) {
         if ($fileText -match ('\.\./\.\./\.\./' + [regex]::Escape($domain) + '/')) { $problems.Add("${fileRel}: core links into the domain «$domain»") }
+    }
+}
+
+# 6d. Each `Stack:` row of the domain map (read by the start hook) has file patterns, a marketplace plugin and one of its skills.
+$domainMap = Join-Path $Root 'plugins/core/skills/coordinator/assets/domains.md'
+if ((Test-Path $domainMap) -and (Test-Path $marketplace)) {
+    $sources = @{}
+    foreach ($entry in @((Get-Content -Raw -Encoding utf8 $marketplace | ConvertFrom-Json).plugins)) { $sources[[string] $entry.name] = [string] $entry.source }
+    foreach ($row in @(Get-Content -Encoding utf8 $domainMap | Where-Object { $_ -like '| Stack:*' })) {
+        $cells = $row.Split('|')
+        $globs = @([regex]::Matches($cells[1], '`([^`]+)`') | ForEach-Object { $_.Groups[1].Value })
+        $plugin = @([regex]::Matches($cells[2], '`([^`]+)`') | ForEach-Object { $_.Groups[1].Value }) | Select-Object -First 1
+        $skill = @([regex]::Matches($cells[3], '`([^`]+)`') | ForEach-Object { $_.Groups[1].Value }) | Select-Object -First 1
+        if ($globs.Count -eq 0) { $problems.Add("plugins/core/skills/coordinator/assets/domains.md: Stack row without file patterns: $row"); continue }
+        if (-not $plugin -or -not $sources.ContainsKey($plugin)) { $problems.Add("plugins/core/skills/coordinator/assets/domains.md: Stack row plugin «$plugin» is not in the marketplace"); continue }
+        if (-not $skill -or -not (Test-Path (Join-Path $Root (Join-Path $sources[$plugin] "skills/$skill/SKILL.md")))) { $problems.Add("plugins/core/skills/coordinator/assets/domains.md: Stack row skill «$skill» is not in plugin «$plugin»") }
     }
 }
 
@@ -248,7 +264,7 @@ else {
 # 11. Plugin manifests
 if (-not $SkipPluginValidate) {
     if (Get-Command claude -ErrorAction SilentlyContinue) {
-        foreach ($pluginDir in Get-ChildItem -Path (Join-Path $Root 'plugins') -Directory | Where-Object { Test-Path (Join-Path $_.FullName '.claude-plugin/plugin.json') }) {
+        foreach ($pluginDir in Get-ChildItem -Path (Join-Path $Root 'plugins') -Directory | Where-Object { $_.Name -notlike '.*' -and (Test-Path (Join-Path $_.FullName '.claude-plugin/plugin.json')) }) {
             $output = & claude plugin validate $pluginDir.FullName 2>&1
             if ($LASTEXITCODE -ne 0) { $problems.Add("claude plugin validate $($pluginDir.Name) failed:`n$($output -join "`n")") }
         }
