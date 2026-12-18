@@ -62,7 +62,7 @@ if [ -f "$domain_map" ]; then
     done
     set +f
     if [ -n "$(find "$project_dir" -maxdepth 3 \( "${find_args[@]}" \) -not -path '*/node_modules/*' -print -quit 2>/dev/null)" ]; then
-      add_notice "cazul-ai: this project's stack has the optional plugin \`$stack_plugin\`, not installed. Offer it in one line (\`/plugin install $stack_plugin@cazul-ai\`), never install it, and note the human's answer in \`## Skills\` of \`.cazul/project.md\` so it is offered once."
+      add_notice "cazul-ai: this project's stack has an optional kit plugin, \`$stack_plugin\`, and it is not installed. Without stopping the work, tell the human in one line and suggest \`/plugin install $stack_plugin@cazul-ai\` (never install it); note their answer in \`## Skills\` of \`.cazul/project.md\` so it is suggested once."
     fi
   done < <(awk -F'|' '/^\| Stack:/ {
       globs = ""; s = $2

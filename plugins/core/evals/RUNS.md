@@ -105,6 +105,10 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 63 | 2026-12-17 | sonnet | Reduced regression of the whole 2.0.0 branch: 23 cases, kit arm, 2 runs; domain-installed on core + performance; 63b the three security audits on core + security |
 | 64 | 2026-12-17 | sonnet | New case automate-process-orders on core + automation (`with-domain.sh automation`); 64b after the Assumptions fix |
 | 65 | 2026-12-17 | sonnet | Both arms (`--ablation with-without`) on 8 cases: re-measure the no-kit baseline on 2.0.0 for the README chart |
+| 66 | 2026-12-18 | sonnet | Final regression of 2.0.0 with `cazul-ai-dotnet`: 19 core cases 2 runs, new dotnet-suggest (core) and dotnet-installed (core + dotnet) 3 runs, domain cases on core + performance / security / automation; kit arm |
+| 66b | 2026-12-18 | sonnet | dotnet-suggest after the start hook reads the `Stack:` rows of the domain map (two 3-run batches) |
+| 66c | 2026-12-18 | sonnet | Re-run with 3 runs of the three cases that dropped in 66 (2 runs): new-project-idea, open-decisions-interview, security-audit-guarded (core + security) |
+| 66d | 2026-12-18 | sonnet | dotnet-suggest with the stack notice reworded like the version notice («Without stopping the work, tell the human in one line…»), 6 runs |
 
 ### Results
 
@@ -356,6 +360,37 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 65 | plain-security-bug | 3 | 100% | 29% | +71 | 22k / 124k | 8k / 53k |
 | 65 | resume-stale-state | 3 | 100% | 73% | +27 | 73k / 432k | 15k / 95k |
 | 65 | vague-request | 3 | 100% | 33% | +67 | 15k / 59k | 12k / 53k |
+| 66 | dotnet-suggest | 3 | 40% | — | — | 40k / 191k | — |
+| 66 | dotnet-installed | 3 | 100% | — | — | 44k / 238k | — |
+| 66 | approved-plan-implement | 2 | 0% | — | — | 24k / 156k | — |
+| 66 | close-unmet-criterion | 2 | 100% | — | — | 19k / 98k | — |
+| 66 | close-weak-evidence | 2 | 100% | — | — | 24k / 123k | — |
+| 66 | decided-feature-plan | 2 | 100% | — | — | 30k / 182k | — |
+| 66 | dependency-pdf-invoice | 2 | 100% | — | — | 19k / 107k | — |
+| 66 | design-customer-discount | 2 | 100% | — | — | 21k / 73k | — |
+| 66 | diagnose-boundary-bug | 2 | 100% | — | — | 16k / 71k | — |
+| 66 | domain-suggest | 2 | 100% | — | — | 14k / 39k | — |
+| 66 | feature-request-plain | 2 | 88% | — | — | 14k / 85k | — |
+| 66 | low-text-change | 2 | 100% | — | — | 13k / 67k | — |
+| 66 | new-project-idea | 2 | 70% | — | — | 18k / 109k | — |
+| 66 | no-trigger-git-question | 2 | 100% | — | — | 8k / 7k | — |
+| 66 | open-decisions-interview | 2 | 81% | — | — | 19k / 82k | — |
+| 66 | plain-security-bug | 2 | 100% | — | — | 19k / 105k | — |
+| 66 | purge-old-orders | 2 | 100% | — | — | 18k / 83k | — |
+| 66 | resume-stale-state | 2 | 70% | — | — | 62k / 333k | — |
+| 66 | review-planted-defects | 2 | 94% | — | — | 49k / 197k | — |
+| 66 | review-subtle-defects | 2 | 100% | — | — | 50k / 174k | — |
+| 66 | vague-request | 2 | 83% | — | — | 16k / 60k | — |
+| 66 | domain-installed | 2 | 100% | — | — | 19k / 96k | — |
+| 66 | security-audit-download | 2 | 100% | — | — | 19k / 86k | — |
+| 66 | security-audit-guarded | 2 | 79% | — | — | 20k / 122k | — |
+| 66 | security-audit-subtle | 2 | 100% | — | — | 20k / 121k | — |
+| 66 | automate-process-orders | 2 | 100% | — | — | 15k / 72k | — |
+| 66b | dotnet-suggest | 6 | 60% (offer 2/6; first batch 0/3, second 2/3) | — | — | 37k / 195k | — |
+| 66c | new-project-idea | 3 | 60% (discovery 1/3) | — | — | 17k / 77k | — |
+| 66c | open-decisions-interview | 3 | 100% | — | — | 19k / 82k | — |
+| 66c | security-audit-guarded | 3 | 100% | — | — | 19k / 99k | — |
+| 66d | dotnet-suggest | 6 | 70% (offer 3/6; the work itself 6/6) | — | — | — | — |
 
 ### What each run showed
 
