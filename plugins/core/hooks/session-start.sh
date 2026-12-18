@@ -197,6 +197,6 @@ case "$autocompact" in
 esac
 
 if [ -n "$notices" ]; then
-  echo 'cazul-ai: setup notices. Raise them once, in a reply about work in this repo; never append them to an answer to an unrelated question, and do not repeat them in later replies.'
+  echo 'cazul-ai: setup notices. Raise them once, at the end of a reply about work in this repo, after its content and questions; never append them to an answer to an unrelated question, and do not repeat them in later replies.'
   printf '%s\n' "$notices"
 fi

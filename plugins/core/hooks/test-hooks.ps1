@@ -16,7 +16,7 @@ if (-not (Test-Path -LiteralPath $shell)) { throw 'Cannot find `sh` (install Git
 $coordinatorLine = 'cazul-ai is active in this project: before the first action on any request in this repo, load skill `coordinator`; a delegated task follows its assignment instead.'
 
 # Setup notices go last, after this header, which is printed only when there is at least one notice.
-$noticeHeader = 'cazul-ai: setup notices. Raise them once, in a reply about work in this repo; never append them to an answer to an unrelated question, and do not repeat them in later replies.'
+$noticeHeader = 'cazul-ai: setup notices. Raise them once, at the end of a reply about work in this repo, after its content and questions; never append them to an answer to an unrelated question, and do not repeat them in later replies.'
 
 function Get-SyncLine {
     param([string] $RegisteredVersion)

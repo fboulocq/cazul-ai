@@ -101,6 +101,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 59 | 2026-12-17 | sonnet | `technical-design-conventions` trimmed 9.9k → 5.9k (document rules and contract rules to assets, BL-13), kit arm, 3 runs; 59b design-customer-discount 6 runs |
 | 60 | 2026-12-17 | sonnet | New case domain-installed (BL-16) against core + performance built by `evals/with-domain.sh performance plugins/.eval-performance`, kit arm, 3 runs |
 | 61 | 2026-12-17 | sonnet | `start-project` (BL-12): one decision per ask with options; the first-turn setup line counts as one ask (at most 4 numbered); 61b also opens the first reply with the proposal-first sentence; kit arm, 6 runs each |
+| 62 | 2026-12-17 | sonnet | Start hook: setup notices go at the end of the reply, after its content and questions; 62b same with `--judge-model sonnet`; 62c also `start-project` asks nothing outside the numbered questions and the setup line; new-project-idea 6 runs, neighbors 3 |
 
 ### Results
 
@@ -315,6 +316,10 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 59 | new-project-idea | 3 | 60% | — | — | 18k / 84k | — |
 | 60 | domain-installed | 3 | 100% | — | — | 19k / 90k | — |
 | 61 | new-project-idea | 6 | 60% (61b 80%) | — | — | 17k / 79k | — |
+| 62 | new-project-idea | 6 | 70% (62b sonnet judge 80%, 62c 100%) | — | — | 18k / 96k | — |
+| 62 | vague-request | 3 | 100% | — | — | 15k / 59k | — |
+| 62 | feature-request-plain | 3 | 88% | — | — | 17k / 74k | — |
+| 62 | no-trigger-git-question | 3 | 100% | — | — | 8k / 7k | — |
 
 ### What each run showed
 
@@ -387,3 +392,4 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 - **59 (technical-design-conventions trimmed):** no loss. design-customer-discount 75% on 3 runs, then 100% on 6 (59b): the two fails asked rounding with a worked example and the judge still voted FAIL, so judge noise (the case has ranged 62-100% across runs 44-56). decided-feature-plan 100%, new-project-idea 60% (base 40%).
 - **60 (domain installed):** with the performance skills present, `coordinator` loads `audit-performance` in 3/3 and diagnoses without suggesting an install. Eval loads one plugin and skips project skills (`.claude/skills` in the scaffold was not listed), so `with-domain.sh` builds core + domain as one plugin under `plugins/` (fixtures find `tests/` by relative path; gitignored). Limit: the skill shows as `cazul-ai:audit-performance`, not `cazul-ai-performance:audit-performance`. Run this case only against that build; against `plugins/core` alone it fails by design.
 - **61 (new-project question shape):** fewer questions alone did not move it (60%, 4 numbered questions, still fails). Reading the replies: the judge also requires saying first that a proposal and plan come before code, and the failing replies opened with the settings note instead. Making the first reply open with that sentence (61b): 80%, the two fails open with the denied `settings.local.json` write before the sentence.
+- **62 (BL-12 closed):** setup notices at the end fixed the opening, but replies still failed: one fully valid reply was voted FAIL by the Haiku judge (62), and the Sonnet judge (62b) showed the real remaining cause, a trailing «Also: where to host…?» with open asks after the numbered ones. Forbidding asks outside the numbered questions and the setup line (62c): 100% on 6 runs with the default judge. Neighbors unchanged (vague-request 100, feature-request 88 vs 86-96, git question 100). new-project-idea: 40% (run 52) → 100%.
