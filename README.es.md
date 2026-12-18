@@ -1,4 +1,4 @@
-![cazul-ai, un plugin de Claude Code: acordar, delegar, revisar, evidencia. Un core y seis dominios opcionales.](docs/assets/readme-banner-es.png)
+![cazul-ai, un plugin de Claude Code: acordar, delegar, revisar, evidencia. Un core, seis dominios opcionales y un pack de stack .NET.](docs/assets/readme-banner-es.png)
 
 # cazul-ai
 
@@ -8,9 +8,9 @@ Tu agente acuerda el alcance con vos, delega, lo hace revisar y cierra cada prom
 
 ## Dominios
 
-![El core tiene el ciclo de trabajo y las reglas que necesita toda app. Seis dominios opcionales: operations para cualquier app backend, data para una base que crece, performance cuando algo anda lento, security antes de exponer un flujo, quality al prepararte para producción, automation cuando repetís un proceso.](docs/assets/readme-domains-es.png)
+![El core tiene el ciclo de trabajo y las reglas que necesita toda app. Seis dominios opcionales: operations para cualquier app backend, data para una base que crece, performance cuando algo anda lento, security antes de exponer un flujo, quality al prepararte para producción, automation cuando repetís un proceso. Pack de stack .NET opcional.](docs/assets/readme-domains-es.png)
 
-Instalá solo lo que necesitás. El agente te avisa cuando falta un dominio; nunca lo instala. [Todas las skills](docs/skills.md) (en inglés).
+Instalá solo lo que necesitás. El agente te avisa cuando falta un dominio; nunca lo instala. Los packs de stack también son opcionales: `cazul-ai-dotnet` suma complementos C#/.NET y las convenciones C# del autor. [Todas las skills](docs/skills.md) (en inglés).
 
 ## Cómo funciona
 

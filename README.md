@@ -1,4 +1,4 @@
-![cazul-ai, a Claude Code plugin: agree, delegate, review, evidence. One core and six optional domains.](docs/assets/readme-banner.png)
+![cazul-ai, a Claude Code plugin: agree, delegate, review, evidence. One core, six optional domains and a .NET stack pack.](docs/assets/readme-banner.png)
 
 # cazul-ai
 
@@ -8,9 +8,9 @@ Your agent agrees the scope with you, delegates, gets it reviewed and closes eac
 
 ## Domains
 
-![The core holds the work cycle and the rules every app needs. Six optional domains: operations for any backend app, data for a database that grows, performance when something is slow, security before exposing a flow, quality when getting ready for production, automation when you repeat a process.](docs/assets/readme-domains.png)
+![The core holds the work cycle and the rules every app needs. Six optional domains: operations for any backend app, data for a database that grows, performance when something is slow, security before exposing a flow, quality when getting ready for production, automation when you repeat a process. Optional .NET stack pack.](docs/assets/readme-domains.png)
 
-Install only what you need. The agent tells you when a domain is missing; it never installs it. [Every skill](docs/skills.md).
+Install only what you need. The agent tells you when a domain is missing; it never installs it. Stack packs are optional too: `cazul-ai-dotnet` adds C#/.NET companions and the author's own C# conventions. [Every skill](docs/skills.md).
 
 ## How it works
 

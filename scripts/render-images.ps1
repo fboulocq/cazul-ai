@@ -40,11 +40,11 @@ $images = @(
         Height = 640
     }
     @{ Source = 'readme-banner.html'; Output = 'readme-banner.png'; Width = 1280; Height = 250 }
-    @{ Source = 'readme-domains.html'; Output = 'readme-domains.png'; Width = 1280; Height = 560 }
+    @{ Source = 'readme-domains.html'; Output = 'readme-domains.png'; Width = 1280; Height = 640 }
     @{ Source = 'readme-flow.html'; Output = 'readme-flow.png'; Width = 1280; Height = 440 }
     @{ Source = 'readme-measured.html'; Output = 'readme-measured.png'; Width = 1280; Height = 500 }
     @{ Source = 'readme-banner-es.html'; Output = 'readme-banner-es.png'; Width = 1280; Height = 250 }
-    @{ Source = 'readme-domains-es.html'; Output = 'readme-domains-es.png'; Width = 1280; Height = 560 }
+    @{ Source = 'readme-domains-es.html'; Output = 'readme-domains-es.png'; Width = 1280; Height = 640 }
     @{ Source = 'readme-flow-es.html'; Output = 'readme-flow-es.png'; Width = 1280; Height = 440 }
     @{ Source = 'readme-measured-es.html'; Output = 'readme-measured-es.png'; Width = 1280; Height = 500 }
 )
