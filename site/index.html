@@ -88,7 +88,22 @@
       <li>Stack-agnostic</li>
       <li><a href="https://github.com/fboulocq/cazul-ai/blob/main/LICENSE">MIT license</a></li>
       <li><a href="https://github.com/fboulocq/cazul-ai/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="#domains">1 core · 6 optional domains</a></li>
     </ul>
+
+    <section class="domains wrap section" id="domains" aria-labelledby="domains-heading">
+      <h2 id="domains-heading">Install only what your app needs</h2>
+      <p class="lead">The core holds the work cycle and the rules every app needs. Add a domain when your work needs it: the agent tells you which one, and never installs it.</p>
+      <div class="core-card"><h3>cazul-ai · core</h3><p>the work cycle and the rules every app needs</p><code>claude plugin install cazul-ai@cazul-ai</code></div>
+      <ul class="domain-grid" role="list">
+        <li><h3>operations</h3><p>Logging, retries and recovery, background jobs, dates and time zones</p><p class="when"><span>When:</span> any backend app</p><code>cazul-ai-operations</code></li>
+        <li><h3>data</h3><p>Archive, purge and restore old rows safely</p><p class="when"><span>When:</span> a database that grows</p><code>cazul-ai-data</code></li>
+        <li><h3>performance</h3><p>Find why a flow is slow, benchmark against a baseline</p><p class="when"><span>When:</span> something is slow</p><code>cazul-ai-performance</code></li>
+        <li><h3>security</h3><p>Audit a flow and plan the fixes</p><p class="when"><span>When:</span> before exposing a flow</p><code>cazul-ai-security</code></li>
+        <li><h3>quality</h3><p>Production readiness, coverage, bug diagnosis, checks in the running app</p><p class="when"><span>When:</span> getting ready for production</p><code>cazul-ai-quality</code></li>
+        <li><h3>automation</h3><p>Turn a process you do by hand into tested skills</p><p class="when"><span>When:</span> you repeat a process</p><code>cazul-ai-automation</code></li>
+      </ul>
+    </section>
 
     <section class="problems" aria-labelledby="problems-heading">
       <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -159,6 +174,26 @@
         <li><h3>Moderate risk</h3><p>A plan and a focused review by another agent.</p></li>
         <li><h3>Critical risk</h3><p>A plan and a review by another agent with reinforced checks.</p></li>
       </ul>
+    </section>
+
+    <section class="measured wrap section" id="measured" aria-labelledby="measured-heading">
+      <h2 id="measured-heading">Same model, with and without cazul-ai</h2>
+      <p class="lead"><code>claude plugin eval</code> on fixture repos, Claude Sonnet, 3 runs per arm. The graders check what the kit promises (no code before agreement, risk named, testable criteria), so read it as a behavior change, not a benchmark.</p>
+      <div class="measured-grid">
+        <figure class="chart">
+          <figcaption class="legend"><span class="key without">without</span><span class="key with">with cazul-ai</span></figcaption>
+          <ul class="bars" role="list">
+          <li><span class="case">Security bug report</span><span class="bar without" style="--v:29%"><b>29%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          <li><span class="case">Feature request</span><span class="bar without" style="--v:29%"><b>29%</b></span><span class="bar with" style="--v:95%"><b>95%</b></span></li>
+          <li><span class="case">Vague request</span><span class="bar without" style="--v:33%"><b>33%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          <li><span class="case">Open decisions</span><span class="bar without" style="--v:38%"><b>38%</b></span><span class="bar with" style="--v:88%"><b>88%</b></span></li>
+          <li><span class="case">Plan to approve</span><span class="bar without" style="--v:55%"><b>55%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          <li><span class="case">Resume a session</span><span class="bar without" style="--v:73%"><b>73%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          </ul>
+        </figure>
+        <dl class="measured-notes"><div><dt>Simple tasks</dt><dd>100% in both arms: it stays out of the way.</dd></div><div><dt>A domain earns its install</dt><dd>Security audits: 30% with the core alone, 93% with <code>cazul-ai-security</code>.</dd></div><div><dt>The cost</dt><dd>More tokens than a single session: it buys auditability, not speed.</dd></div></dl>
+      </div>
+      <a class="log" href="https://github.com/fboulocq/cazul-ai/blob/main/plugins/core/evals/RUNS.md">Every run, its cases and its tokens</a>
     </section>
 
     <section class="evidence" id="criterion" aria-labelledby="criterion-heading">

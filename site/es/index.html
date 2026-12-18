@@ -88,7 +88,22 @@
       <li>Agnóstico de stack</li>
       <li><a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/main/LICENSE">Licencia MIT <small>(en inglés)</small></a></li>
       <li><a hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/main/CHANGELOG.md">Cambios <small>(en inglés)</small></a></li>
+      <li><a href="#dominios">1 core · 6 dominios opcionales</a></li>
     </ul>
+
+    <section class="domains wrap section" id="dominios" aria-labelledby="domains-heading">
+      <h2 id="domains-heading">Instalá solo lo que necesita tu app</h2>
+      <p class="lead">El core tiene el ciclo de trabajo y las reglas que necesita toda app. Sumá un dominio cuando tu trabajo lo necesite: el agente te dice cuál y nunca lo instala.</p>
+      <div class="core-card"><h3>cazul-ai · core</h3><p>el ciclo de trabajo y las reglas que necesita toda app</p><code>claude plugin install cazul-ai@cazul-ai</code></div>
+      <ul class="domain-grid" role="list">
+        <li><h3>operations</h3><p>Logging, reintentos y recuperación, jobs en segundo plano, fechas y zonas horarias</p><p class="when"><span>Cuándo:</span> cualquier app backend</p><code>cazul-ai-operations</code></li>
+        <li><h3>data</h3><p>Archivar, purgar y restaurar filas viejas sin riesgo</p><p class="when"><span>Cuándo:</span> una base que crece</p><code>cazul-ai-data</code></li>
+        <li><h3>performance</h3><p>Encontrar por qué un flujo es lento, medir contra una línea de base</p><p class="when"><span>Cuándo:</span> algo anda lento</p><code>cazul-ai-performance</code></li>
+        <li><h3>security</h3><p>Auditar un flujo y planificar los arreglos</p><p class="when"><span>Cuándo:</span> antes de exponer un flujo</p><code>cazul-ai-security</code></li>
+        <li><h3>quality</h3><p>Preparación para producción, cobertura, diagnóstico de bugs, chequeos en la app andando</p><p class="when"><span>Cuándo:</span> al prepararte para producción</p><code>cazul-ai-quality</code></li>
+        <li><h3>automation</h3><p>Convertir un proceso que hacés a mano en skills probadas</p><p class="when"><span>Cuándo:</span> repetís un proceso</p><code>cazul-ai-automation</code></li>
+      </ul>
+    </section>
 
     <section class="problems" aria-labelledby="problems-heading">
       <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -159,6 +174,26 @@
         <li><h3>Riesgo moderado</h3><p>Un plan y una revisión enfocada de otro agente.</p></li>
         <li><h3>Riesgo crítico</h3><p>Un plan y una revisión de otro agente con comprobaciones reforzadas.</p></li>
       </ul>
+    </section>
+
+    <section class="measured wrap section" id="medido" aria-labelledby="measured-heading">
+      <h2 id="measured-heading">El mismo modelo, con y sin cazul-ai</h2>
+      <p class="lead"><code>claude plugin eval</code> sobre repos de prueba, Claude Sonnet, 3 corridas por brazo. Los graders chequean lo que el kit promete (nada de código antes de acordar, riesgo nombrado, criterios que se pueden probar): leelo como un cambio de comportamiento, no como un benchmark.</p>
+      <div class="measured-grid">
+        <figure class="chart">
+          <figcaption class="legend"><span class="key without">sin</span><span class="key with">con cazul-ai</span></figcaption>
+          <ul class="bars" role="list">
+          <li><span class="case">Reporte de bug de seguridad</span><span class="bar without" style="--v:29%"><b>29%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          <li><span class="case">Pedido de feature</span><span class="bar without" style="--v:29%"><b>29%</b></span><span class="bar with" style="--v:95%"><b>95%</b></span></li>
+          <li><span class="case">Pedido vago</span><span class="bar without" style="--v:33%"><b>33%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          <li><span class="case">Decisiones abiertas</span><span class="bar without" style="--v:38%"><b>38%</b></span><span class="bar with" style="--v:88%"><b>88%</b></span></li>
+          <li><span class="case">Plan para aprobar</span><span class="bar without" style="--v:55%"><b>55%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          <li><span class="case">Retomar una sesión</span><span class="bar without" style="--v:73%"><b>73%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          </ul>
+        </figure>
+        <dl class="measured-notes"><div><dt>Tareas simples</dt><dd>100% en ambos brazos: no estorba.</dd></div><div><dt>Un dominio se gana su instalación</dt><dd>Auditorías de seguridad: 30% solo con el core, 93% con <code>cazul-ai-security</code>.</dd></div><div><dt>El costo</dt><dd>Más tokens que una sola sesión: compra trazabilidad, no velocidad.</dd></div></dl>
+      </div>
+      <a class="log" hreflang="en" href="https://github.com/fboulocq/cazul-ai/blob/main/plugins/core/evals/RUNS.md">Cada corrida, sus casos y sus tokens <small>(en inglés)</small></a>
     </section>
 
     <section class="evidence" id="criterio" aria-labelledby="criterion-heading">
