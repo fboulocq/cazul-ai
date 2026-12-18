@@ -17,7 +17,7 @@ Thanks for wanting to improve the kit. Every change reaches `main` through a pul
 
 ## Make the change
 
-1. Fork the repo and create a branch from `main` named by the change type, for example `fix/plan-checker-empty-stage` or `feature/new-audit-skill` (skill `git-conventions`).
+1. Fork the repo and create a branch from `main` named by the change type, for example `fix/plan-checker-empty-stage` or `feature/new-audit-skill` (skill `ground-rules`, «Git»).
 2. Turn on the repo's Git hooks once:
 
    ```bash
@@ -28,7 +28,7 @@ Thanks for wanting to improve the kit. Every change reaches `main` through a pul
 4. Each rule lives in one skill; the others name it. Before adding a rule, search whether it already exists. If you change a term, format or status, search where else it is used.
 5. Add an entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md) with the effect a user notices (skill `changelog-conventions`). Renaming or deleting a skill is a MAJOR change.
 6. If you change something the README describes, update both [README.md](README.md) and [README.es.md](README.es.md).
-7. Commit in English with [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), for example `fix(plan-conventions): accept an empty locations line`, without attribution trailers (skill `git-conventions`).
+7. Commit in English with [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), for example `fix(workflow-conventions): accept an empty locations line`, without attribution trailers (skill `ground-rules`, «Git»).
 
 ## Run the checks
 
@@ -38,12 +38,12 @@ The scripts need PowerShell 7 (`pwsh`). The `pre-commit` hook runs the ones your
 |---|---|
 | Always | `pwsh -NoProfile -File scripts/check-skills.ps1` |
 | You touched `scripts/check-skills.ps1` or its test | `pwsh -NoProfile -File scripts/test-check-skills.ps1` |
-| You touched `hooks/` or `.claude-plugin/plugin.json` | `pwsh -NoProfile -File hooks/test-hooks.ps1` |
-| You touched `workflow-conventions`, `plan-conventions` or the plan checker | `pwsh -NoProfile -File conventions/workflow-conventions/assets/test_check_plan.ps1` |
+| You touched `plugins/core/hooks/` or `plugins/core/.claude-plugin/plugin.json` | `pwsh -NoProfile -File plugins/core/hooks/test-hooks.ps1` |
+| You touched `workflow-conventions` or the plan checker | `pwsh -NoProfile -File plugins/core/skills/workflow-conventions/assets/test_check_plan.ps1` |
 | You touched `scripts/run-session.ps1` or `tests/sessions/` | `pwsh -NoProfile -File scripts/test-run-session.ps1` |
-| You touched `.claude-plugin/` | `claude plugin validate .` |
+| You touched `.claude-plugin/` or `plugins/core/.claude-plugin/` | `claude plugin validate plugins/core` |
 
-Every pull request also runs these checks, plus `claude plugin test .`, in the `checks` job on GitHub Actions ([workflow](.github/workflows/checks.yml)).
+Every pull request also runs these checks, plus `claude plugin test plugins/core`, in the `checks` job on GitHub Actions ([workflow](.github/workflows/checks.yml)).
 
 To see how a skill behaves in a real session, use the [run-session guide](docs/guides/run-session.md).
 

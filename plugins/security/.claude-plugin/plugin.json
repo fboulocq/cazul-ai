@@ -1,0 +1,21 @@
+{
+  "name": "cazul-ai-security",
+  "version": "2.0.0",
+  "description": "Security skills: audit a flow and build a remediation plan.",
+  "author": {
+    "name": "fboulocq",
+    "url": "https://github.com/fboulocq"
+  },
+  "homepage": "https://fboulocq.github.io/cazul-ai/",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "skills",
+    "security",
+    "audit"
+  ],
+  "skills": [
+    "./skills/audit-security"
+  ],
+  "repository": "https://github.com/fboulocq/cazul-ai"
+}

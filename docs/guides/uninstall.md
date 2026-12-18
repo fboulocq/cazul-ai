@@ -15,7 +15,7 @@ How to remove the kit from your machine and what it leaves in each repo where yo
    claude plugin uninstall cazul-ai@cazul-ai
    ```
 
-   If you installed it at another scope, add `--scope project` or `--scope local`.
+   If you installed it at another scope, add `--scope project` or `--scope local`. Uninstall each domain plugin you added the same way, for example `claude plugin uninstall cazul-ai-operations@cazul-ai`.
 2. Remove the marketplace:
 
    ```bash

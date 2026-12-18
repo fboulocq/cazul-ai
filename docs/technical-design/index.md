@@ -37,13 +37,13 @@ The kit has no database: its artifacts are Markdown and JSON files, so there is 
 | State file | What it stores | Who writes it and when |
 |---|---|---|
 | `.cazul/project.md` | Commands, structure, applicable skills, conventions and kit version | `coordinator` when it recognizes the project and when it finds something stable; `sync-setup` when reconciling |
-| `.cazul/state.md` | Where the work stands, progress and next step | `continuity`, on every progress, blocker or pause |
-| `.cazul/agent-routing.json` | Which executor fills each role, with its model and effort | `coordinator` or `sync-setup` from the [template](../../flow/delegate-work/assets/agent-routing-template.json); afterwards, the human by hand |
+| `.cazul/state.md` | Where the work stands, progress and next step | `coordinator` («Continuity»), on every progress, blocker or pause |
+| `.cazul/agent-routing.json` | Which executor fills each role, with its model and effort | `coordinator` or `sync-setup` from the [template](../../plugins/core/skills/delegate-work/assets/agent-routing-template.json); afterwards, the human by hand |
 | `<plan>/plan.md` | Scope, decisions, stages with their criteria and evidence, and one index line per task (actual against estimate) | `scope-change` creates it; `implement-task` marks criteria and tasks; `close-task` marks stages and closes |
 | `<plan>/tasks/T01-<slug>.md` | One task: `Goal`, `Where` (locations), `Done when`, `Estimate` (the range), `Implemented` (`Executor`, `Commit`, `Tokens`, `Locations`, optional `Time`), notes and `Lesson:` | `scope-change` creates it with the goal, the locations and the `Estimate`; the orchestrator fills `Implemented`, the notes and `Lesson:` after supervising the delivery |
 | `<plan>/review.md` | One section per review round and the adversarial review | The orchestrator, when recording each review |
 | `<plan>/log.md` | Surprises, decisions with options, measurements and red runs | The orchestrator or the implementer, when something does not fit in one line of the plan |
-| `<plan>/interview.md` | Question rounds, recommendations and answers | `interview-decisions`, after each round |
+| `<plan>/interview.md` | Question rounds, recommendations and answers | `coordinator` («Interview»), after each round |
 | `<plan>/run.md` | Runs in the app | `verify-running-app` |
 | `<plan>/research/<topic>.md` | Each researcher's report, with its template | The orchestrator, as soon as the delivery arrives |
 | `<plan>/<area>-analysis.md` | The analysis of an area the plan asks for | The orchestrator, with the analysis template of `documentation-conventions` |
@@ -51,7 +51,7 @@ The kit has no database: its artifacts are Markdown and JSON files, so there is 
 | `docs/backlog.md` | Work left for later, one line per item with a stable `BL-NN` ID and a `Next ID` counter | `close-task` adds the pending items and deletes the resolved ones; `coordinator` offers the file once and records the answer in `project.md`; `scope-change` reads it |
 | `<plan>/summary.md` | What was done, what was decided and what it taught | `close-task`, when closing the whole plan, reading the task files |
 
-These paths are where the kit writes in each project that uses it; `<plan>` is the plan folder, `<date>-<topic>` inside the project's plans folder (skill `plan-conventions`). Templates and fields: skill [plan-conventions](../../conventions/plan-conventions/SKILL.md) (plan, task, review, log, summary), [continuity](../../flow/continuity/SKILL.md) (`state.md`) and [coordinator](../../flow/coordinator/SKILL.md) (`project.md`).
+These paths are where the kit writes in each project that uses it; `<plan>` is the plan folder, `<date>-<topic>` inside the project's plans folder (skill `workflow-conventions`). Templates and fields: skill [workflow-conventions](../../plugins/core/skills/workflow-conventions/SKILL.md) (plan, task, review, log, summary, interview) and [coordinator](../../plugins/core/skills/coordinator/SKILL.md) (`state.md`, `project.md`).
 
 ## Context and scope
 
@@ -60,7 +60,7 @@ The kit gives a coding agent a working method (scope, implement, review, close) 
 | Includes | Left out |
 |---|---|
 | Skills for Claude Code | Running or hosting agents |
-| Delegating roles to Claude Code executors (`agents/`) | Choosing models outside `agent-routing.json` |
+| Delegating roles to Claude Code executors (`plugins/core/agents/`) | Choosing models outside `agent-routing.json` |
 | `SessionStart` and `PreCompact` hooks and the progress band | Other agent tools |
 
 Installation, use and contents: [README](../../README.md). Options, roles and hooks: [configuration guide](../guides/configuration.md); problems: [troubleshooting guide](../guides/troubleshooting.md). Repo rules: [AGENTS.md](../../AGENTS.md). Tests in a real session: [run-session guide](../guides/run-session.md).
@@ -69,18 +69,18 @@ Installation, use and contents: [README](../../README.md). Options, roles and ho
 
 | Component | Responsibility | Depends on |
 |---|---|---|
-| `flow/` | The flow: coordinate, scope, implement, review, verify, close and delegate | `plan-conventions` for the plan contract |
-| `conventions/` | Rules the other skills consult (plan, Git, documentation, tests, readability) | Nothing |
-| `analysis/`, `communication/`, `meta/` | Audits and diagnosis, presentations and kit maintenance | `conventions/` |
-| `agents/` | The Claude Code executors `implementer`, `reviewer` and `researcher`, with their permissions | The flow skills |
-| `hooks/` | Start the session, keep the state when compacting and draw the progress band | `sh`; the band, Claude Code's plugin module (`hooks/plan-progress.tsx`) |
+| `plugins/core/skills/` | The flow (coordinate, scope, implement, review, close, delegate) and the rules the other skills consult (workflow, Git, documentation, tests, readability, security, observability) | `workflow-conventions` for the plan contract |
+| `plugins/operations/`, `data/`, `performance/`, `security/`, `quality/`, `automation/` | The six domain plugins, installed on demand next to the core (logging, resilience, archiving, benchmarks, audits, process automation, kit maintenance); `plugins/unlisted/` holds skills no plugin registers | `plugins/core/skills/` |
+| `plugins/dotnet/` | The optional .NET stack plugin: companions of core and domain skills, plus the author's own C# conventions | The core and domain skills it complements |
+| `plugins/core/agents/` | The Claude Code executors `implementer`, `reviewer` and `researcher`, with their permissions | The flow skills |
+| `plugins/core/hooks/` | Start the session, keep the state when compacting and draw the progress band | `sh`; the band, Claude Code's plugin module (`plugins/core/hooks/plan-progress.tsx`) |
 | `scripts/` | Validate the skills and run scenarios in a real session | PowerShell 7 (`pwsh`) |
 
 Reasoning: a rule lives in a single skill and the others name it, so changing it means touching a single place; the orchestrator delegates implementation and review to separate executors so that whoever fixes is not whoever approves.
 
 ## Sources and decisions
 
-- The skills in `flow/`, `analysis/diagnose-bug` and `conventions/workflow-conventions`, `hooks/hooks.json`, `hooks/session-start.sh` and `hooks/pre-compact.sh`, read on 2026-12-14.
+- The core skills in `plugins/core/skills/`, `plugins/quality/skills/diagnose-bug`, `plugins/core/hooks/hooks.json`, `plugins/core/hooks/session-start.sh` and `plugins/core/hooks/pre-compact.sh`, read on 2026-12-17.
 - There is no ADR of the kit in the repo; the reasons that are not in the skills stay pending.
 
 ---

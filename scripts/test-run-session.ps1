@@ -91,7 +91,7 @@ function New-SkillEvents([string] $skill, [string] $baseDirectory) {
 $mode = $env:FAKE_CLAUDE_TRANSCRIPT_MODE
 if ($mode -ne 'missing') {
     $kit = $env:FAKE_CLAUDE_KIT_DIR
-    $inKit = New-SkillEvents 'cazul-ai:implement-task' ([IO.Path]::Combine($kit, 'flow', 'implement-task'))
+    $inKit = New-SkillEvents 'cazul-ai:implement-task' ([IO.Path]::Combine($kit, 'plugins', 'core', 'skills', 'implement-task'))
     $events = switch ($mode) {
         'kit' { $inKit + (New-SkillEvents 'plugin-authoring' ([IO.Path]::Combine($env:FAKE_CLAUDE_OUTSIDE_DIR, 'bundled-skills', 'plugin-authoring'))) }
         'other' { $inKit + (New-SkillEvents 'cazul-ai:review-changes' ([IO.Path]::Combine($env:FAKE_CLAUDE_OUTSIDE_DIR, 'elsewhere', 'flow', 'review-changes'))) }
@@ -194,15 +194,16 @@ function Get-GitOutput([string] $folder, [string[]] $gitArgs) {
 # except the three always printed (entry point, declared language, brevity): any other line is a warning a scenario
 # must not trigger (kit version behind, autocompact request, no language declared, memory over its size cap...).
 function Get-HookWarnings([string] $projectDir) {
-    $env:CLAUDE_PLUGIN_ROOT = $kitRoot
+    $env:CLAUDE_PLUGIN_ROOT = (Join-Path $kitRoot 'plugins/core')
     foreach ($name in 'CLAUDE_PLUGIN_OPTION_AUTOCOMPACT', 'CLAUDE_PLUGIN_OPTION_AUTOCOMPACT_FILE', 'CLAUDE_CODE_AUTO_COMPACT_WINDOW', 'DISABLE_AUTO_COMPACT') { Remove-Item "Env:$name" -ErrorAction SilentlyContinue }
     $json = @{ cwd = $projectDir } | ConvertTo-Json -Compress
-    $lines = @($json | & $shell (Join-Path $kitRoot 'hooks/session-start.sh'))
+    $lines = @($json | & $shell (Join-Path $kitRoot 'plugins/core/hooks/session-start.sh'))
     return @($lines | Where-Object {
             $_.Trim() -and
-            $_ -notlike 'cazul-ai is active in this project; its entry point*' -and
+            $_ -notlike 'cazul-ai is active in this project*' -and
             $_ -notlike 'cazul-ai: talk to the human*' -and
-            $_ -notlike 'cazul-ai: be brief*'
+            $_ -notlike 'cazul-ai: be brief*' -and
+            $_ -notlike 'cazul-ai: setup notices*'
         })
 }
 
@@ -289,7 +290,7 @@ try {
         $sessionId = $first.Call.args[$sessionIdIndex + 1]
         $expectedArgs = @(
             '-p', '--output-format', 'stream-json', '--verbose', '--model', 'haiku',
-            '--plugin-dir', $kitRoot, '--setting-sources', 'project,local', '--add-dir', $kitRoot,
+            '--plugin-dir', (Join-Path $kitRoot 'plugins/core'), '--setting-sources', 'project,local', '--add-dir', $kitRoot,
             '--session-id', $sessionId,
             '--permission-mode', 'plan', '--allowedTools', 'Read', 'Grep'
         )
@@ -745,7 +746,7 @@ try {
         $run = Invoke-SessionCapturingOutput 'with-version' 'kit' '' @{ Keep = $true }
         if ($run.Failure) { return "failed: $($run.Failure)" }
         $copy = Get-CopyFromOutput $run.Output
-        $version = (Get-Content -Raw -Encoding utf8 (Join-Path $kitRoot '.claude-plugin/plugin.json') | ConvertFrom-Json).version
+        $version = (Get-Content -Raw -Encoding utf8 (Join-Path $kitRoot 'plugins/core/.claude-plugin/plugin.json') | ConvertFrom-Json).version
         $line = (Get-Content -Encoding utf8 (Join-Path $copy '.cazul/project.md'))[0]
         if ($line -ne "- **Kit:** cazul-ai $version") { return "line: «$line»" }
     }
@@ -771,7 +772,7 @@ try {
 
     # Any other hook line counts too: a project.md without Language and a state.md over its cap are warnings.
     Test-Case 'the hook check counts a missing language and an oversized state.md, and nothing on a project in order' {
-        $version = (Get-Content -Raw -Encoding utf8 (Join-Path $kitRoot '.claude-plugin/plugin.json') | ConvertFrom-Json).version
+        $version = (Get-Content -Raw -Encoding utf8 (Join-Path $kitRoot 'plugins/core/.claude-plugin/plugin.json') | ConvertFrom-Json).version
         $inOrder = Join-Path $workRoot 'hook-in-order'
         New-Item -ItemType Directory -Path "$inOrder/.cazul", "$inOrder/.claude" | Out-Null
         Set-Content -Path "$inOrder/.cazul/project.md" -Value "- **Kit:** cazul-ai $version`n- **Language:** en" -Encoding utf8

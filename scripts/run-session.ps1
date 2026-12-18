@@ -9,7 +9,7 @@
     A scenario has:
       initial/         files of the toy repo (initial commit).
                        With `.cazul/project.md`, the text {{kit-version}} is replaced with the kit version
-                       (the one in .claude-plugin/plugin.json), so the start hook does not warn that it fell behind.
+                       (the one in plugins/core/.claude-plugin/plugin.json), so the start hook does not warn that it fell behind.
       steps/NN-name/   optional; each step is copied on top and committed in order, with the step name as message.
       request.txt      what the session is asked.
       scenario.json    session options; fields the script does not know are ignored.
@@ -396,7 +396,7 @@ try {
         # The version is written here and not in each scenario: so it does not go stale with each kit version.
         $projectFile = Join-Path $copy '.cazul/project.md'
         if (Test-Path -LiteralPath $projectFile -PathType Leaf) {
-            $kitVersion = (Get-Content -Raw -Encoding utf8 (Join-Path $kitRoot '.claude-plugin/plugin.json') | ConvertFrom-Json).version
+            $kitVersion = (Get-Content -Raw -Encoding utf8 (Join-Path $kitRoot 'plugins/core/.claude-plugin/plugin.json') | ConvertFrom-Json).version
             $projectText = [IO.File]::ReadAllText($projectFile)
             [IO.File]::WriteAllText($projectFile, $projectText.Replace('{{kit-version}}', $kitVersion), [Text.UTF8Encoding]::new($false))
         }
@@ -422,7 +422,7 @@ try {
     $sessionArguments = if ($isResume) { @('--resume', $sessionId) } else { @('--session-id', $sessionId) }
     $claudeArgs = @(
         '-p', '--output-format', 'stream-json', '--verbose', '--model', $model,
-        '--plugin-dir', $kitRoot, '--setting-sources', 'project,local', '--add-dir', $kitRoot
+        '--plugin-dir', (Join-Path $kitRoot 'plugins/core'), '--setting-sources', 'project,local', '--add-dir', $kitRoot
     ) + $sessionArguments
     if ($settings.permissionMode) { $claudeArgs += @('--permission-mode', $settings.permissionMode) }
     # A single list for --allowedTools: `tools` and `allow` add up. The request goes through stdin, so the variadic list swallows nothing.

@@ -91,89 +91,105 @@ Test-Scenario 'current kit without problems' { param($k) } ''
 
 Test-Scenario 'name differs from the folder' {
     param($k)
-    Set-Text "$k/flow/close-task/SKILL.md" 'name: close-task' 'name: close-tasks'
+    Set-Text "$k/plugins/core/skills/close-task/SKILL.md" 'name: close-task' 'name: close-tasks'
 } 'differs from the folder'
 
 Test-Scenario 'description in quotes' {
     param($k)
-    Set-Text "$k/flow/close-task/SKILL.md" 'description: Close' 'description: "Close'
+    Set-Text "$k/plugins/core/skills/close-task/SKILL.md" 'description: Close' 'description: "Close'
 } 'description with double quotes'
 
 Test-Scenario 'description in single quotes' {
     param($k)
-    Set-Text "$k/flow/close-task/SKILL.md" 'description: Close' "description: 'Close"
+    Set-Text "$k/plugins/core/skills/close-task/SKILL.md" 'description: Close' "description: 'Close"
 } 'close-task/SKILL.md: description in single quotes'
 
 Test-Scenario 'description with double quotes in the middle' {
     param($k)
-    Set-Text "$k/flow/close-task/SKILL.md" 'Close a stage' 'Close "a" stage'
+    Set-Text "$k/plugins/core/skills/close-task/SKILL.md" 'Close a stage' 'Close "a" stage'
 } 'close-task/SKILL.md: description with double quotes'
 
 Test-Scenario 'description with a colon' {
     param($k)
-    Set-Text "$k/flow/close-task/SKILL.md" 'description: Close a stage' 'description: Close: a stage'
+    Set-Text "$k/plugins/core/skills/close-task/SKILL.md" 'description: Close a stage' 'description: Close: a stage'
 } 'breaks the YAML'
 
 Test-Scenario 'description without Use when' {
     param($k)
-    Set-Text "$k/meta/write-skill/SKILL.md" 'Use when' 'Good for when'
+    Set-Text "$k/plugins/automation/skills/write-skill/SKILL.md" 'Use when' 'Good for when'
 } 'without «Use when»'
 
 Test-Scenario 'description with Usar cuando' {
     param($k)
-    Set-Text "$k/meta/write-skill/SKILL.md" 'Use when' 'Usar cuando'
+    Set-Text "$k/plugins/automation/skills/write-skill/SKILL.md" 'Use when' 'Usar cuando'
 } 'without «Use when»'
 
 Test-Scenario 'description over 200 characters' {
     param($k)
-    Set-Text "$k/meta/write-skill/SKILL.md" 'Create a new skill' ('Create a new skill' + (' and very long' * 20))
+    Set-Text "$k/plugins/automation/skills/write-skill/SKILL.md" 'Create a skill' ('Create a skill' + (' and very long' * 20))
 } 'maximum 200'
 
 Test-Scenario 'name repeated in another category' {
     param($k)
-    Copy-Item -Recurse "$k/flow/close-task" "$k/meta/close-task"
+    Copy-Item -Recurse "$k/plugins/core/skills/close-task" "$k/plugins/automation/skills/close-task"
 } 'repeated'
 
 Test-Scenario 'file outside assets' {
     param($k)
-    Set-Content -Path "$k/flow/close-task/notes.md" -Value 'x'
+    Set-Content -Path "$k/plugins/core/skills/close-task/notes.md" -Value 'x'
 } 'out of place'
 
 Test-Scenario 'agents folder in a skill' {
     param($k)
-    New-Item -ItemType Directory -Path "$k/flow/close-task/agents" | Out-Null
-    Set-Content -Path "$k/flow/close-task/agents/reviewer.md" -Value 'x'
+    New-Item -ItemType Directory -Path "$k/plugins/core/skills/close-task/agents" | Out-Null
+    Set-Content -Path "$k/plugins/core/skills/close-task/agents/reviewer.md" -Value 'x'
 } 'close-task/agents: out of place'
 
 Test-Scenario 'broken link' {
     param($k)
-    Set-Text "$k/meta/write-skill/SKILL.md" '(assets/skill-template.md)' '(assets/missing.md)'
+    Set-Text "$k/plugins/automation/skills/write-skill/SKILL.md" '(assets/skill-template.md)' '(assets/missing.md)'
 } 'broken link'
 
 Test-Scenario 'link to another skill' {
     param($k)
-    Add-Content -Path "$k/flow/close-task/SKILL.md" -Value '[x](../scope-change/SKILL.md)'
+    Add-Content -Path "$k/plugins/core/skills/close-task/SKILL.md" -Value '[x](../scope-change/SKILL.md)'
 } 'another skill'
+
+Test-Scenario 'core skill naming a domain skill' {
+    param($k)
+    Add-Content -Path "$k/plugins/core/skills/close-task/SKILL.md" -Value 'Purge old rows (skill `archive-and-purge`).' -Encoding utf8
+} 'core names the skill «archive-and-purge»'
+
+Test-Scenario 'domain plugin.json missing a skill' {
+    param($k)
+    New-Item -ItemType Directory -Force "$k/plugins/data/.claude-plugin" | Out-Null
+    Set-Content -Path "$k/plugins/data/.claude-plugin/plugin.json" -Value '{"name":"x","skills":[]}' -Encoding utf8
+} 'archive-and-purge'
+
+Test-Scenario 'marketplace source that does not exist' {
+    param($k)
+    Set-Text "$k/.claude-plugin/marketplace.json" './plugins/core' './plugins/nope'
+} 'does not exist'
 
 Test-Scenario 'new skill not registered in plugin.json' {
     param($k)
-    Copy-Item -Recurse "$k/flow/close-task" "$k/flow/close-other"
-    Set-Text "$k/flow/close-other/SKILL.md" 'name: close-task' 'name: close-other'
-} 'missing skill ./flow/close-other'
+    Copy-Item -Recurse "$k/plugins/core/skills/close-task" "$k/plugins/core/skills/close-other"
+    Set-Text "$k/plugins/core/skills/close-other/SKILL.md" 'name: close-task' 'name: close-other'
+} 'missing skill ./plugins/core/skills/close-other'
 
 Test-Scenario 'deleted skill still in plugin.json' {
     param($k)
-    Remove-Item -Recurse "$k/flow/close-task"
+    Remove-Item -Recurse "$k/plugins/core/skills/close-task"
 } 'which does not exist'
 
 Test-Scenario 'old term' {
     param($k)
-    Add-Content -Path "$k/flow/close-task/SKILL.md" -Value 'See the TL;DR.'
+    Add-Content -Path "$k/plugins/core/skills/close-task/SKILL.md" -Value 'See the TL;DR.'
 } 'old term'
 
 Test-Scenario 'a skill named shape-change is an old term' {
     param($k)
-    Add-Content -Path "$k/flow/close-task/SKILL.md" -Value 'See skill shape-change.'
+    Add-Content -Path "$k/plugins/core/skills/close-task/SKILL.md" -Value 'See skill shape-change.'
 } 'old term «shape-change»'
 
 Test-Scenario 'an old plan may name an old term' {
@@ -202,18 +218,18 @@ Test-Scenario 'the project memory may name an old term' {
 
 Test-Scenario 'model named in a skill' {
     param($k)
-    Add-Content -Path "$k/flow/close-task/SKILL.md" -Value 'Implement with Sonnet.'
+    Add-Content -Path "$k/plugins/core/skills/close-task/SKILL.md" -Value 'Implement with Sonnet.'
 } 'names the model «Sonnet»'
 
 Test-Scenario 'model named in an asset' {
     param($k)
-    Add-Content -Path "$k/flow/coordinator/assets/project-template.md" -Value 'Reviewed by gpt-6.1-sol.'
+    Add-Content -Path "$k/plugins/core/skills/coordinator/assets/project-template.md" -Value 'Reviewed by gpt-6.1-sol.'
 } 'names the model «gpt-6'
 
 Test-Scenario 'model named in a role agent' {
     param($k)
-    Add-Content -Path "$k/agents/implementer.md" -Value 'Implement as Haiku.'
-} 'agents/implementer.md: names the model «Haiku»'
+    Add-Content -Path "$k/plugins/core/agents/implementer.md" -Value 'Implement as Haiku.'
+} 'plugins/core/agents/implementer.md: names the model «Haiku»'
 
 Test-Scenario 'the README may name models' {
     param($k)
@@ -222,22 +238,22 @@ Test-Scenario 'the README may name models' {
 
 Test-Scenario 'the agent-routing template may name models' {
     param($k)
-    Set-Text "$k/flow/delegate-work/assets/agent-routing-template.json" '"model": "sonnet"' '"model": "claude-sonnet-4-5"'
+    Set-Text "$k/plugins/core/skills/delegate-work/assets/agent-routing-template.json" '"model": "sonnet"' '"model": "claude-sonnet-4-5"'
 } ''
 
 Test-Scenario 'agent-routing template that is not JSON' {
     param($k)
-    Add-Content -Path "$k/flow/delegate-work/assets/agent-routing-template.json" -Value '## How it is invoked'
+    Add-Content -Path "$k/plugins/core/skills/delegate-work/assets/agent-routing-template.json" -Value '## How it is invoked'
 } 'agent-routing-template.json: is not valid JSON'
 
 Test-Scenario 'agent-routing template without criteria' {
     param($k)
-    Set-Text "$k/flow/delegate-work/assets/agent-routing-template.json" '"criteria"' '"criterios"'
+    Set-Text "$k/plugins/core/skills/delegate-work/assets/agent-routing-template.json" '"criteria"' '"criterios"'
 } 'agent-routing-template.json: missing key criteria'
 
 Test-Scenario 'agent-routing row without model' {
     param($k)
-    Set-Text "$k/flow/delegate-work/assets/agent-routing-template.json" '"model": "opus"' '"modelo": "opus"'
+    Set-Text "$k/plugins/core/skills/delegate-work/assets/agent-routing-template.json" '"model": "opus"' '"modelo": "opus"'
 } 'agent-routing-template.json: claude-code[1]: missing model'
 
 Test-Scenario 'docs/skills.md missing' {

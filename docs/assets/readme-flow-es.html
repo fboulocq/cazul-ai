@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- README "how it works", 1280x440, rendered to readme-flow-es.png by scripts/render-images.ps1. Two lanes: what the human decides and what the agents do. -->
+<html lang="es"><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}*{box-sizing:border-box}.card{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#FBF8F2;border:2px solid #0E2F57;font-family:"Segoe UI",system-ui,sans-serif;color:#0E2F57}
+html,body{width:1280px;height:440px}
+.lane{position:absolute;left:0;right:0}
+.lane.h{top:0;height:170px;background:#EEF4FB;border-bottom:2px dashed #9DB4CF}.lane.a{top:170px;bottom:52px}
+.lab{position:absolute;left:24px;font-size:15px;font-weight:700;letter-spacing:1.5px;color:#1F64B4;text-transform:uppercase}
+.n{position:absolute;width:210px;text-align:center;transform:translateX(-50%)}
+.dot{width:62px;height:62px;margin:0 auto;border-radius:50%;border:3px solid #0E2F57;display:flex;align-items:center;justify-content:center;background:#fff}
+.you .dot{background:#2B7BD6}
+.t{font-size:19px;font-weight:700;margin-top:8px}.w{font-size:14.5px;color:#4A5D73;line-height:1.25;margin-top:2px}
+svg.ar{position:absolute;inset:0}
+.ev{position:absolute;left:998px;top:208px;width:256px;background:#fff;border:2px solid #0E2F57;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.35}
+.ev .h{font-weight:700;font-size:15px}.ev code{font-family:Consolas,monospace;font-size:13px;color:#1F64B4}
+.ev .ok{display:inline-block;background:#1F64B4;color:#fff;border-radius:5px;padding:0 6px;font-size:12.5px;font-weight:700;margin-right:6px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:52px;background:#1F64B4;border-top:3px solid #0E2F57;color:#fff;display:flex;align-items:center;justify-content:center;gap:40px;font-size:17px}
+.foot span{color:#D6E6F7}
+</style></head><body><div class="card">
+<div class="lane h"><div class="lab" style="top:10px">Decidís vos</div></div>
+<div class="lane a"><div class="lab" style="top:10px">Trabajan los agentes</div></div>
+<svg class="ar" viewBox="0 0 1280 440"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2B7BD6"/></marker></defs>
+<g stroke="#2B7BD6" stroke-width="2.5" fill="none" marker-end="url(#m)">
+<path d="M190 69H325"/><path d="M410 69H545"/>
+<path d="M640 160L686 200"/>
+<path d="M370 166C370 215 560 236 664 236" stroke-dasharray="6 6"/>
+<path d="M738 231H862"/>
+<path d="M890 200C870 160 730 160 710 198"/>
+<path d="M938 231H992"/>
+<path d="M1130 208V104"/>
+</g>
+<text x="800" y="214" font-family="Segoe UI" font-size="13.5" fill="#4A5D73" text-anchor="middle">hasta 0 blockers</text>
+<text x="452" y="250" font-family="Segoe UI" font-size="14" fill="#4A5D73">riesgo bajo: sin plan</text>
+</svg>
+<div class="n you" style="left:150px;top:38px"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div class="t">Pedís</div><div class="w">una idea, un cambio, un bug</div></div>
+<div class="n you" style="left:370px;top:38px"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><div class="t">Acordás el alcance</div><div class="w">y cómo se va a probar</div></div>
+<div class="n you" style="left:590px;top:38px"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><div class="t">Aprobás el plan</div><div class="w">riesgo moderado o crítico</div></div>
+<div class="n you" style="left:1130px;top:38px"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div><div class="t">Autorizás push/PR</div><div class="w">nunca automático</div></div>
+<div class="n " style="left:700px;top:200px"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E2F57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><div class="t">Se construye</div><div class="w">tarea por tarea, con tests</div></div>
+<div class="n " style="left:900px;top:200px"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E2F57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div><div class="t">Se revisa</div><div class="w">por otro agente</div></div>
+<div class="ev"><div class="h"><span class="ok">AC03 ✓</span>Proyecto existente consultado una vez</div>Probado en una sesión real · Evidencia: <code>run.md</code> · commit <code>34976f2</code></div>
+<div class="foot"><span>memoria en .cazul/</span>decí «seguí» mañana y retoma donde quedaste</div>
+</div></body></html>

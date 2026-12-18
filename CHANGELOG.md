@@ -8,6 +8,60 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-17
+
+### Breaking
+
+- The kit is now a core plugin plus domain plugins from the same marketplace. Install the core with `/plugin install cazul-ai@cazul-ai`; a domain skill needs its plugin installed, otherwise `/cazul-ai:<skill>` no longer exists. The core is `plugins/core` (21 skills).
+- Merged skills (use the new place):
+  - `cazul-ai:continuity` and `cazul-ai:interview-decisions` → `cazul-ai:coordinator` («Continuity», «Interview»); the `state.md` template moved to `coordinator`, the interview template to `workflow-conventions`.
+  - `cazul-ai:plan-conventions` → `cazul-ai:workflow-conventions` («Mode», «Plan files»), with every plan template in its `assets/`.
+  - `cazul-ai:diagram-conventions` → `cazul-ai:technical-design-conventions` («Diagrams»).
+  - `cazul-ai:git-conventions` → `cazul-ai:ground-rules` («Git»).
+- Skills that moved to a domain plugin (same name, new plugin):
+  - `cazul-ai-operations`: `audit-logging`, `logging-conventions`, `resilience-recovery`, `background-jobs-conventions`, `datetime-conventions`.
+  - `cazul-ai-data`: `archive-and-purge`.
+  - `cazul-ai-performance`: `audit-performance`, `benchmark-performance`.
+  - `cazul-ai-security`: `audit-security`.
+  - `cazul-ai-quality`: `assess-application-maturity`, `changelog-conventions`, `diagnose-bug`, `improve-test-coverage`, `verify-running-app`.
+  - `cazul-ai-automation`: `retrospective`, `write-skill`.
+- `create-business-slides` is no longer in the marketplace (kept in `plugins/unlisted/`).
+- Finding IDs (`SEC-01`, `LOG-01`, `PERF-01`, `MAT-01`) do not change. Stack skills that name a merged skill must point to the new one.
+- To update: run `claude plugin update cazul-ai@cazul-ai`, install the domains you use, then `sync-setup`.
+
+### Added
+
+- Stack plugin `cazul-ai-dotnet`: ten optional .NET skills, nine companions of a core or domain skill (each names its base skill and plugin) plus `dotnet-conventions`, the author's opinionated C#/.NET view, to adopt, adapt or leave out. A `Stack:` row in the domain map lists it; the start hook reads those rows and asks to offer an uninstalled stack plugin once when the project matches (a new stack is one more row, no core code). The validator checks each `Stack:` row and ignores throwaway `plugins/.eval-*` builds.
+- Option «How the kit starts» (`start_mode`): `auto` (default, as before) or `manual`, where the start hook adds nothing and the human types `/coordinator` or any kit skill; after a compaction or resume both bring back the key sections of `state.md`, and in `manual` only in repos with `.cazul/` (the compaction hook is silent elsewhere). The README and site explain it with the three install scopes (`user`, `project`, `local`).
+- `write-skill`: a stack skill goes in that stack's plugin (`plugins/<stack>/`); core and domain skills never depend on a stack.
+- README and site rework: install and domains first, images for domains, flow and the with/without measurement (run 65), animated domain cards.
+- Six domain plugins registered in `.claude-plugin/marketplace.json`: `cazul-ai-operations`, `cazul-ai-data`, `cazul-ai-performance`, `cazul-ai-security`, `cazul-ai-quality`, `cazul-ai-automation`. `cazul-ai-operations` is recommended for any backend app.
+- `technical-design-conventions` is shorter (9.9k → 5.9k characters): what each document holds and the contract rules moved to files read when writing that document; the glossary and the Technical Design offer stay in the skill.
+- Configuration guide: the orchestrating session needs effort `medium` or higher (measured on Opus: `low` skips scoping and the question shape).
+- `automate-process` (`cazul-ai-automation`): turns a work process a person does by hand into skills. It interviews, marks risky steps (production read-only, confirm other writes, no credentials in skills), agrees a closing check and an output template, proposes the split, hands the writing to `write-skill` (default `~/.claude/skills/`) and tries the result with the person.
+- Domain map in `coordinator` (`assets/domains.md`): which topic belongs to which plugin. When the plugin is missing, `coordinator` suggests `/plugin install cazul-ai-<domain>@cazul-ai` and never installs it.
+- Real-session eval case `domain-suggest`: a slowness request with no domain plugin installed must end in the suggestion, not in the agent auditing it itself.
+- Validator rules (`scripts/check-skills.ps1`) for the multi-plugin layout: a core file may not name a skill outside the core except in the domain map and the skills-by-touch table; each plugin's manifest lists exactly its skill folders; every marketplace source exists.
+
+### Changed
+
+- `design-solution` designs a new component or a changed boundary inside a change, recording it in `architecture.md`; `start-project` no longer has that path and keeps only the app with no architecture or with drift.
+- `scope-change` triggers on any requested change (add, change or fix), not only when asked to scope or plan it, so type, risk and the open decisions are settled before code.
+- `coordinator` classifies type and risk before implementing any change; only Low goes Direct, and a change that touches a contract, data or security, or leaves a decision open, goes through `scope-change` even if not asked to scope it. A security or data-loss issue is Critical, and a request to fix or change something does not approve its plan. An added optional parameter or error response counts as a contract change, and the plan file is written before asking for approval.
+- The start hook tells the session to load `coordinator` before the first action on any request, no longer repeats the delegation rule, and groups its setup warnings (version, sizes, unattended mode, compaction settings) under one header: raised once in a work reply, never appended to an unrelated answer.
+- `coordinator` is shorter (10.7k → 7.6k characters): the first-run memory setup, unattended mode, `project.md` maintenance, resuming from `state.md`, the findings and delivery shapes and project skills moved to files it opens only when needed, so every request reads less. The outcome question, asked with a round, counts within its 5 questions.
+- `workflow-conventions` is shorter: its plan-vocabulary glossary moved to a file read only when writing or showing a plan, so classifying a change's risk reads half as much.
+- `scope-change` lets the orchestrator estimate a one-task plan with no open decisions itself (same fields and history reads); larger drafts still go to the researcher.
+- `continuity`: on resuming, work committed after the saved state goes to review (`review-changes`) before any more code.
+- `start-project` opens its first reply with «first I prepare the proposal and the plan», and each ask is one decision with options; on the first turn the setup line counts as one ask, leaving 4 numbered questions, and nothing else is asked. The start hook's setup notices go at the end of the reply, after its content and questions.
+- `start-project` asks at most 5 questions per round, the topics others depend on first, and the first-run setup questions (`coordinator`) go in one line instead of a numbered round.
+- `close-task` checks that each criterion's evidence proves it: it reads the criterion against the code and its test, and a case the code breaks or no test asserts leaves it unmet, even if ticked.
+- `coordinator` has literal shapes for what it shows the human: the classification line (type, risk, mode, reason), each question (title and problem, options with the recommended one first, a `Consequence:` line, a worked example for a calculation), findings of an audit or diagnosis, and the delivery when a job ends. `interview-decisions`, `scope-change` and the audits name them instead of describing them; `scope-change` no longer repeats the round shape.
+- Rules now live in a skill loaded when they are needed: the skills to load by what a change touches moved from `implement-task` to `ground-rules` (the reviewer has it too), the estimate history reads from `scope-change` to `research-question`, and the `${user_config}` fallback is one `ground-rules` rule instead of six copies.
+- Sections used only sometimes moved to files read when needed: implementation supervision, parallel implementers and the `agent-routing.json` format (`delegate-work`); plan checker detail and unattended mode (`workflow-conventions`); analysis and backlog rules (`documentation-conventions`); property-based tests and coverage and mutation (`testing-conventions`).
+- `write-skill` covers adding or changing a rule (search where it already lives, keep it in its owner), merging skills that always load together, a literal block for replies with fixed parts, rules needed at a fixed step in a skill already loaded then, rerunning the skill's evals, and a cap of about 6,000 characters per `SKILL.md`.
+- `audit` (phase 1-2 merge of the four audits) is split again into `audit-security`, `audit-logging`, `audit-performance` and `assess-application-maturity`, one per domain plugin.
+
 ## [1.3.0] - 2026-12-16
 
 ### Added

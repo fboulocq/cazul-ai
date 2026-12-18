@@ -19,7 +19,7 @@ A folder in `tests/sessions/<scenario>/` with:
 
 | File | What for |
 |---|---|
-| `initial/` | The files of the toy repo; they are copied and committed as the initial state. If it has `.cazul/project.md`, the text `{{kit-version}}` is replaced with the version in `.claude-plugin/plugin.json` (so the `Kit` line does not fall behind on each version) |
+| `initial/` | The files of the toy repo; they are copied and committed as the initial state. If it has `.cazul/project.md`, the text `{{kit-version}}` is replaced with the version in `plugins/core/.claude-plugin/plugin.json` (so the `Kit` line does not fall behind on each version) |
 | `steps/NN-name/` | Optional. Each step is copied on top, in order, and committed with its name |
 | `request.txt` | What the session is asked, written as the human would write it |
 | `scenario.json` | Session options (see below) |

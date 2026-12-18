@@ -2,30 +2,30 @@
 
 How to work on this project. Check here before looking for commands or documentation.
 
-- **Kit:** cazul-ai 1.3.0
+- **Kit:** cazul-ai 2.0.0
 - **Memory:** versioned
 - **Language:** es-AR
 - **Docs language:** en
 - **Backlog:** docs/backlog.md
 
-<!-- Kit: version of the kit's `.claude-plugin/plugin.json` this file was created or reconciled with. Memory: one option only. Language: language of the conversation with the human. Docs language: language of what is written for people in the repo (skill `ground-rules`, «Language»); if missing, Language applies. Both a standard tag (`es-AR`, `en`, `pt-BR`); `es-AR` implies voseo. One line each, in that format, so a script can read them. -->
+<!-- Kit: version of the kit's `plugins/core/.claude-plugin/plugin.json` this file was created or reconciled with. Memory: one option only. Language: language of the conversation with the human. Docs language: language of what is written for people in the repo (skill `ground-rules`, «Language»); if missing, Language applies. Both a standard tag (`es-AR`, `en`, `pt-BR`); `es-AR` implies voseo. One line each, in that format, so a script can read them. -->
 
 ## Components
 
 | Path | Stack and version | Version source |
 |---|---|---|
-| `flow/`, `conventions/`, `analysis/`, `communication/`, `meta/` | Skills in Markdown (`SKILL.md`) | `.claude-plugin/plugin.json` |
-| `hooks/` | Bash hooks, TSX progress band; tests in PowerShell 7 | `.claude-plugin/plugin.json` |
+| `plugins/<plugin>/skills/` | Skills in Markdown (`SKILL.md`) | `plugins/core/.claude-plugin/plugin.json` (the core; each domain plugin has its own `plugin.json`, same version) |
+| `plugins/core/hooks/` | Bash hooks, TSX progress band; tests in PowerShell 7 | `plugins/core/.claude-plugin/plugin.json` |
 | `scripts/` | PowerShell 7 (`pwsh`) | `CONTRIBUTING.md` |
 
 ## Skills
 
 | When | Skills | Origin |
 |---|---|---|
-| Creating or changing a skill or an agent | `write-skill` | `cazul-ai` |
-| Noting changes or preparing a version | `changelog-conventions` | `cazul-ai` |
+| Creating or changing a skill or an agent | `write-skill` | `cazul-ai-automation` |
+| Noting changes or preparing a version | `changelog-conventions` | `cazul-ai-quality` |
 | Plugin manifest, hooks, marketplace or output style | — no skill; use code.claude.com/docs | official documentation |
-| Scripts in `scripts/` and `hooks/` tests (PowerShell 7) | — no skill; use learn.microsoft.com/powershell | official documentation |
+| Scripts in `scripts/` and `plugins/core/hooks/` tests (PowerShell 7) | — no skill; use learn.microsoft.com/powershell | official documentation |
 
 ## Structure
 
@@ -33,10 +33,10 @@ Architecture: Claude Code plugin made of skills — source: `README.md`, `docs/t
 
 | What | Where |
 |---|---|
-| Skill | `<area>/<name>/SKILL.md`; areas `analysis`, `communication`, `conventions`, `flow`, `meta` |
-| Skill templates and long detail | `<area>/<name>/assets/` |
-| Agents, output style and types | `agents/`, `output-styles/`, `types/` |
-| Hooks and their tests | `hooks/` |
+| Skill | `plugins/<plugin>/skills/<name>/SKILL.md`; plugins `core`, `operations`, `data`, `performance`, `quality`, `automation`, `unlisted` |
+| Skill templates and long detail | `plugins/<plugin>/skills/<name>/assets/` |
+| Agents, output style and types | `plugins/core/agents/`, `plugins/core/output-styles/`, `plugins/core/types/` |
+| Hooks and their tests | `plugins/core/hooks/` |
 | Validators and their tests; real-session scenarios | `scripts/`; `tests/sessions/` |
 | Skill index, Technical Design, guides; plans | `docs/skills.md`, `docs/technical-design/`, `docs/guides/`; `docs/plans/` (created by the first plan) |
 
@@ -46,11 +46,11 @@ Architecture: Claude Code plugin made of skills — source: `README.md`, `docs/t
 |---|---|---|---|
 | Validate skills | `pwsh -NoProfile -File scripts/check-skills.ps1` | root | ✅ verified 2026-12-14 |
 | Test | `pwsh -NoProfile -File scripts/test-check-skills.ps1` | root | ✅ verified 2026-12-14 |
-| Test plan checker | `pwsh -NoProfile -File conventions/workflow-conventions/assets/test_check_plan.ps1` | root | ✅ verified 2026-12-14; 375 scenarios |
-| Test hooks | `pwsh -NoProfile -File hooks/test-hooks.ps1` | root | ✅ verified 2026-12-14; times each script (< 1 s), so a slow start can fail it: rerun |
+| Test plan checker | `pwsh -NoProfile -File plugins/core/skills/workflow-conventions/assets/test_check_plan.ps1` | root | ✅ verified 2026-12-14; 375 scenarios |
+| Test hooks | `pwsh -NoProfile -File plugins/core/hooks/test-hooks.ps1` | root | ✅ verified 2026-12-14; times each script (< 1 s), so a slow start can fail it: rerun |
 | Test run-session | `pwsh -NoProfile -File scripts/test-run-session.ps1` | root | ✅ verified 2026-12-14; ~30 s |
-| Validate plugin | `claude plugin validate .` | root | ✅ verified 2026-12-14; also without login (empty `CLAUDE_CONFIG_DIR`) |
-| Test progress band module | `claude plugin test .` | root | ✅ verified 2026-12-14; 11 tests, no login needed |
+| Validate plugin | `claude plugin validate plugins/core` | root | ✅ verified 2026-12-14; also without login (empty `CLAUDE_CONFIG_DIR`) |
+| Test progress band module | `claude plugin test plugins/core` | root | ✅ verified 2026-12-14; 11 tests, no login needed |
 | CI | `.github/workflows/checks.yml`, job `checks`, on pull requests and push to `main`: every check above but the real session | — | ✅ verified 2026-12-14 on ubuntu-latest (PR #1); ~1.5 min |
 | Real session | `pwsh -NoProfile -File scripts/run-session.ps1 -Scenario <scenario>` | root | ✅ verified 2026-12-14 with scope-change (sonnet); ~33 s, ~51k tokens; uses the human's plan quota, ask first |
 
@@ -69,7 +69,7 @@ Architecture: Claude Code plugin made of skills — source: `README.md`, `docs/t
 - Everything in English; only `README.es.md` and `ACKNOWLEDGMENTS.es.md` in Argentine Spanish with voseo, updated in the same commit as their English counterpart; skill and folder names in English, kebab-case — source: `AGENTS.md`.
 - Changes reach `main` only through pull requests — source: `AGENTS.md`, `CONTRIBUTING.md`.
 - The kit validator (`check-skills.ps1`) runs in the `pre-commit` hook (`.githooks/`) — source: `CONTRIBUTING.md`.
-- When touching a skill or an agent (`agents/`), always with the skill `write-skill`, also in delegated assignments — source: human, 2026-12-14.
+- When touching a skill or an agent (`plugins/core/agents/`), always with the skill `write-skill`, also in delegated assignments — source: human, 2026-12-14.
 - Examples for the human use things from the project itself; no texts in languages or alphabets the human does not understand — source: human, 2026-12-14.
 
 ## Learnings

@@ -18,7 +18,7 @@ labels: bug
 
 ## Environment
 
-- cazul-ai version (`.claude-plugin/plugin.json` or `/plugin`):
+- cazul-ai version (`plugins/core/.claude-plugin/plugin.json` or `/plugin`):
 - Claude Code version (`claude --version`):
 - OS:
 - Skill, hook or script involved:

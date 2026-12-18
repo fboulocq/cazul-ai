@@ -52,7 +52,7 @@
   </header>
 
   <main>
-    <section class="hero wrap" aria-labelledby="hero-heading">
+    <section class="hero wrap intro" aria-labelledby="hero-heading">
       <div class="hero-copy">
         <p class="product">A Claude Code plugin</p>
         <h1 id="hero-heading">The agent says “done.” <span>Where’s the evidence?</span></h1>
@@ -88,7 +88,23 @@
       <li>Stack-agnostic</li>
       <li><a href="https://github.com/fboulocq/cazul-ai/blob/main/LICENSE">MIT license</a></li>
       <li><a href="https://github.com/fboulocq/cazul-ai/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="#domains">1 core · 6 domains · .NET pack</a></li>
     </ul>
+
+    <section class="domains wrap section" id="domains" aria-labelledby="domains-heading">
+      <h2 id="domains-heading">Install only what your app needs</h2>
+      <p class="lead">The core holds the work cycle and the rules every app needs. Add a domain when your work needs it: the agent tells you which one, and never installs it.</p>
+      <div class="core-card"><h3>cazul-ai · core</h3><p>the work cycle and the rules every app needs</p><code>claude plugin install cazul-ai@cazul-ai</code></div>
+      <ul class="domain-grid" data-animate role="list">
+        <li><div class="domain-head"><h3>operations</h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div><p>Logging, retries and recovery, background jobs, dates and time zones</p><p class="when"><span>When:</span> any backend app</p><code>cazul-ai-operations</code></li>
+        <li><div class="domain-head"><h3>data</h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><p>Archive, purge and restore old rows safely</p><p class="when"><span>When:</span> a database that grows</p><code>cazul-ai-data</code></li>
+        <li><div class="domain-head"><h3>performance</h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><p>Find why a flow is slow, benchmark against a baseline</p><p class="when"><span>When:</span> something is slow</p><code>cazul-ai-performance</code></li>
+        <li><div class="domain-head"><h3>security</h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div><p>Audit a flow and plan the fixes</p><p class="when"><span>When:</span> before exposing a flow</p><code>cazul-ai-security</code></li>
+        <li><div class="domain-head"><h3>quality</h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg></div><p>Production readiness, coverage, bug diagnosis, checks in the running app</p><p class="when"><span>When:</span> getting ready for production</p><code>cazul-ai-quality</code></li>
+        <li><div class="domain-head"><h3>automation</h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></div><p>Turn a process you do by hand into tested skills</p><p class="when"><span>When:</span> you repeat a process</p><code>cazul-ai-automation</code></li>
+        <li class="stack"><div class="domain-head"><h3>dotnet <small>Stack pack</small></h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><p>C#/.NET companions for the domain skills (EF Core, ASP.NET Core, BenchmarkDotNet, xUnit), plus the author’s own C# conventions, optional like everything else.</p><p class="when"><span>When:</span> your app is .NET</p><code>cazul-ai-dotnet</code></li>
+      </ul>
+    </section>
 
     <section class="problems" aria-labelledby="problems-heading">
       <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -161,6 +177,26 @@
       </ul>
     </section>
 
+    <section class="measured wrap section" id="measured" aria-labelledby="measured-heading">
+      <h2 id="measured-heading">Same model, with and without cazul-ai</h2>
+      <p class="lead"><code>claude plugin eval</code> on fixture repos, Claude Sonnet, 3 runs per arm. The graders check what the kit promises (no code before agreement, risk named, testable criteria), so read it as a behavior change, not a benchmark.</p>
+      <div class="measured-grid">
+        <figure class="chart" data-animate>
+          <figcaption class="legend"><span class="key without">without</span><span class="key with">with cazul-ai</span></figcaption>
+          <ul class="bars" role="list">
+          <li><span class="case">Security bug report</span><span class="bar without" style="--v:29%"><b>29%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          <li><span class="case">Feature request</span><span class="bar without" style="--v:29%"><b>29%</b></span><span class="bar with" style="--v:95%"><b>95%</b></span></li>
+          <li><span class="case">Vague request</span><span class="bar without" style="--v:33%"><b>33%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          <li><span class="case">Open decisions</span><span class="bar without" style="--v:38%"><b>38%</b></span><span class="bar with" style="--v:88%"><b>88%</b></span></li>
+          <li><span class="case">Plan to approve</span><span class="bar without" style="--v:55%"><b>55%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          <li><span class="case">Resume a session</span><span class="bar without" style="--v:73%"><b>73%</b></span><span class="bar with" style="--v:100%"><b>100%</b></span></li>
+          </ul>
+        </figure>
+        <dl class="measured-notes"><div><dt>Simple tasks</dt><dd>100% in both arms: it stays out of the way.</dd></div><div><dt>A domain earns its install</dt><dd>Security audits: 30% with the core alone, 93% with <code>cazul-ai-security</code>.</dd></div><div><dt>The cost</dt><dd>More tokens than a single session: it buys auditability, not speed.</dd></div></dl>
+      </div>
+      <a class="log" href="https://github.com/fboulocq/cazul-ai/blob/main/plugins/core/evals/RUNS.md">Every run, its cases and its tokens</a>
+    </section>
+
     <section class="evidence" id="criterion" aria-labelledby="criterion-heading">
       <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path class="wave-back" d="M0 23C169 57 334 0 573 12S1010 58 1200 13V56H0Z"/>
@@ -217,7 +253,12 @@
         <a href="https://github.com/fboulocq/cazul-ai/blob/main/README.md#install">Read the full installation instructions</a>
       </div>
       <pre class="terminal commands"><code>claude plugin marketplace add fboulocq/cazul-ai
-claude plugin install cazul-ai@cazul-ai</code></pre>
+claude plugin install cazul-ai@cazul-ai
+# optional domains, e.g. for any backend:
+claude plugin install cazul-ai-operations@cazul-ai
+# only this repo, only for you:   --scope local
+# for the team, in this repo:     --scope project
+# you call /coordinator yourself: --config start_mode=manual</code></pre>
     </section>
 
     <section class="resources wrap" aria-labelledby="resources-heading">
@@ -256,6 +297,14 @@ claude plugin install cazul-ai@cazul-ai</code></pre>
         try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
         label();
       });
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll("[data-animate]").forEach(function (el) {
+          el.classList.add("pending");
+          new IntersectionObserver(function (entries, observer) {
+            if (entries[0].isIntersecting) { el.classList.remove("pending"); observer.disconnect(); }
+          }, { threshold: 0.2 }).observe(el);
+        });
+      }
       dark.addEventListener("change", label);
     })();
   </script>

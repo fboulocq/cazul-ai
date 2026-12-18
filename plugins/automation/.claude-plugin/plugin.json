@@ -1,0 +1,24 @@
+{
+  "name": "cazul-ai-automation",
+  "version": "2.0.0",
+  "description": "Automation skills: turn work processes into skills, write or improve skills, run retrospectives.",
+  "author": {
+    "name": "fboulocq",
+    "url": "https://github.com/fboulocq"
+  },
+  "homepage": "https://fboulocq.github.io/cazul-ai/",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "skills",
+    "automation",
+    "skills",
+    "retrospective"
+  ],
+  "skills": [
+    "./skills/automate-process",
+    "./skills/retrospective",
+    "./skills/write-skill"
+  ],
+  "repository": "https://github.com/fboulocq/cazul-ai"
+}

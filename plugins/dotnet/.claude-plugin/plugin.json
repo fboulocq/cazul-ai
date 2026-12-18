@@ -1,0 +1,32 @@
+{
+  "name": "cazul-ai-dotnet",
+  "version": "2.0.0",
+  "description": ".NET stack pack: C#, EF Core, ASP.NET Core, logging, background services, date and time, tests, coverage, benchmarks, security and data purge.",
+  "author": {
+    "name": "fboulocq",
+    "url": "https://github.com/fboulocq"
+  },
+  "homepage": "https://fboulocq.github.io/cazul-ai/",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "skills",
+    "dotnet",
+    "csharp",
+    "ef-core",
+    "aspnet-core"
+  ],
+  "skills": [
+    "./skills/dotnet-archive-and-purge",
+    "./skills/dotnet-audit-logging",
+    "./skills/dotnet-audit-security",
+    "./skills/dotnet-background-services",
+    "./skills/dotnet-benchmark-performance",
+    "./skills/dotnet-conventions",
+    "./skills/dotnet-datetime-conventions",
+    "./skills/dotnet-improve-test-coverage",
+    "./skills/dotnet-logging-conventions",
+    "./skills/dotnet-testing-conventions"
+  ],
+  "repository": "https://github.com/fboulocq/cazul-ai"
+}
