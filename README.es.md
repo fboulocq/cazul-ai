@@ -32,15 +32,13 @@ Mismo modelo, mismos pedidos, con y sin el kit ([registro de evals](plugins/core
 
 ## Instalar
 
-Necesitás [Claude Code](https://code.claude.com/docs/en/overview) (en Windows, Git Bash).
+Necesitás [Claude Code](https://code.claude.com/docs/en/overview) (en Windows, Git Bash). Agregá el marketplace una vez:
 
 ```bash
 claude plugin marketplace add fboulocq/cazul-ai
-claude plugin install cazul-ai@cazul-ai
-claude plugin install cazul-ai-operations@cazul-ai   # cualquier dominio que necesites
 ```
 
-**Dónde queda prendido.** Sumá `--scope` a cada instalación:
+**Dónde queda prendido.** Elegí uno:
 
 | Scope | Prendido en | Se guarda en |
 |---|---|---|
@@ -48,12 +46,58 @@ claude plugin install cazul-ai-operations@cazul-ai   # cualquier dominio que nec
 | `project` | este repo, para todo el equipo | `.claude/settings.json` (va a Git) |
 | `local` | este repo, solo para vos | `.claude/settings.local.json` |
 
-**Cómo arranca.** Opción `start_mode`, con `--config start_mode=manual` o en `/plugin` → `cazul-ai` → Configure options:
+Todos tus repos:
+
+```bash
+claude plugin install cazul-ai@cazul-ai
+```
+
+Este repo, para todo el equipo:
+
+```bash
+claude plugin install cazul-ai@cazul-ai --scope project
+```
+
+Este repo, solo para vos:
+
+```bash
+claude plugin install cazul-ai@cazul-ai --scope local
+```
+
+Un dominio, con el mismo scope que elegiste (acá, todos tus repos):
+
+```bash
+claude plugin install cazul-ai-operations@cazul-ai
+```
+
+**Cómo arranca.** Opción `start_mode`:
 
 - `auto` (por defecto): cada sesión arranca con `coordinator`, que elige la skill siguiente.
 - `manual`: no agrega nada al arrancar; escribí `/coordinator`, o cualquier skill del kit, cuando lo quieras.
 
-Los dos recuperan el trabajo en curso después de compactar, en repos con `.cazul/`. Actualizar: `claude plugin update cazul-ai@cazul-ai`. Apagarlo en un repo: `claude plugin disable cazul-ai@cazul-ai --scope local`.
+Los dos recuperan el trabajo en curso después de compactar, en repos con `.cazul/`. Instalar en modo manual:
+
+```bash
+claude plugin install cazul-ai@cazul-ai --config start_mode=manual
+```
+
+Cambiarlo después (o en `/plugin` → `cazul-ai` → Configure options):
+
+```bash
+echo '{"start_mode":"auto"}' | claude plugin configure cazul-ai@cazul-ai --values-stdin
+```
+
+Actualizar:
+
+```bash
+claude plugin update cazul-ai@cazul-ai
+```
+
+Apagarlo en un repo:
+
+```bash
+claude plugin disable cazul-ai@cazul-ai --scope local
+```
 
 Escribe `.cazul/` (memoria) y `docs/plans/` en tu repo, y ajustes solo con tu sí. Sin llamadas de red ni telemetría.
 

@@ -32,15 +32,13 @@ Same model, same prompts, with and without the kit ([eval log](plugins/core/eval
 
 ## Install
 
-Needs [Claude Code](https://code.claude.com/docs/en/overview) (on Windows, Git Bash).
+Needs [Claude Code](https://code.claude.com/docs/en/overview) (on Windows, Git Bash). Add the marketplace once:
 
 ```bash
 claude plugin marketplace add fboulocq/cazul-ai
-claude plugin install cazul-ai@cazul-ai
-claude plugin install cazul-ai-operations@cazul-ai   # any domain you need
 ```
 
-**Where it is on.** Add `--scope` to each install:
+**Where it is on.** Pick one:
 
 | Scope | On in | Saved in |
 |---|---|---|
@@ -48,12 +46,58 @@ claude plugin install cazul-ai-operations@cazul-ai   # any domain you need
 | `project` | this repo, for the whole team | `.claude/settings.json` (goes to Git) |
 | `local` | this repo, only for you | `.claude/settings.local.json` |
 
-**How it starts.** Option `start_mode`, set with `--config start_mode=manual` or in `/plugin` → `cazul-ai` → Configure options:
+All your repos:
+
+```bash
+claude plugin install cazul-ai@cazul-ai
+```
+
+This repo, for the whole team:
+
+```bash
+claude plugin install cazul-ai@cazul-ai --scope project
+```
+
+This repo, only for you:
+
+```bash
+claude plugin install cazul-ai@cazul-ai --scope local
+```
+
+A domain, with the same scope you chose (here, all your repos):
+
+```bash
+claude plugin install cazul-ai-operations@cazul-ai
+```
+
+**How it starts.** Option `start_mode`:
 
 - `auto` (default): every session starts with `coordinator`, which picks the next skill.
 - `manual`: nothing is added at start; type `/coordinator`, or any kit skill, when you want it.
 
-Both bring back the work in progress after a compaction, in repos with `.cazul/`. Update: `claude plugin update cazul-ai@cazul-ai`. Off in one repo: `claude plugin disable cazul-ai@cazul-ai --scope local`.
+Both bring back the work in progress after a compaction, in repos with `.cazul/`. Install in manual mode:
+
+```bash
+claude plugin install cazul-ai@cazul-ai --config start_mode=manual
+```
+
+Change it later (or in `/plugin` → `cazul-ai` → Configure options):
+
+```bash
+echo '{"start_mode":"auto"}' | claude plugin configure cazul-ai@cazul-ai --values-stdin
+```
+
+Update:
+
+```bash
+claude plugin update cazul-ai@cazul-ai
+```
+
+Off in one repo:
+
+```bash
+claude plugin disable cazul-ai@cazul-ai --scope local
+```
 
 It writes `.cazul/` (memory) and `docs/plans/` in your repo, and settings only after your yes. No network calls, no telemetry.
 
