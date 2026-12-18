@@ -71,6 +71,7 @@ Installation, use and contents: [README](../../README.md). Options, roles and ho
 |---|---|---|
 | `plugins/core/skills/` | The flow (coordinate, scope, implement, review, close, delegate) and the rules the other skills consult (workflow, Git, documentation, tests, readability, security, observability) | `workflow-conventions` for the plan contract |
 | `plugins/operations/`, `data/`, `performance/`, `security/`, `quality/`, `automation/` | The six domain plugins, installed on demand next to the core (logging, resilience, archiving, benchmarks, audits, process automation, kit maintenance); `plugins/unlisted/` holds skills no plugin registers | `plugins/core/skills/` |
+| `plugins/dotnet/` | The optional .NET stack plugin: companions of core and domain skills, plus the author's own C# conventions | The core and domain skills it complements |
 | `plugins/core/agents/` | The Claude Code executors `implementer`, `reviewer` and `researcher`, with their permissions | The flow skills |
 | `plugins/core/hooks/` | Start the session, keep the state when compacting and draw the progress band | `sh`; the band, Claude Code's plugin module (`plugins/core/hooks/plan-progress.tsx`) |
 | `scripts/` | Validate the skills and run scenarios in a real session | PowerShell 7 (`pwsh`) |
