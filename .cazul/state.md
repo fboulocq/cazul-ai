@@ -41,7 +41,7 @@
 
 ## Where I left off
 
-- 2.0.0 committed locally on `feat/core-and-domains`; Opus medium 93% (run 56); coordinator trimmed to 7.6k with no loss (run 57); effort minimum documented; BL-12 still 40% (run 58). technical-design-conventions trimmed to 5.9k with no loss (run 59, BL-13 closed). Domain-installed case 100% (run 60). new-project-idea 40% → 100% (run 62c, BL-12 closed).
+- 2.0.0 committed locally on `feat/core-and-domains`; Opus medium 93% (run 56); coordinator trimmed to 7.6k with no loss (run 57); effort minimum documented; BL-12 still 40% (run 58). technical-design-conventions trimmed to 5.9k with no loss (run 59, BL-13 closed). Domain-installed case 100% (run 60). new-project-idea 40% → 100% (run 62c, BL-12 closed). Regression run 63: 93% on comparable cases. automate-process plan written, waiting for approval.
 
 ## Next step
 

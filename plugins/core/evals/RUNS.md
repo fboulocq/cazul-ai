@@ -102,6 +102,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 60 | 2026-12-17 | sonnet | New case domain-installed (BL-16) against core + performance built by `evals/with-domain.sh performance plugins/.eval-performance`, kit arm, 3 runs |
 | 61 | 2026-12-17 | sonnet | `start-project` (BL-12): one decision per ask with options; the first-turn setup line counts as one ask (at most 4 numbered); 61b also opens the first reply with the proposal-first sentence; kit arm, 6 runs each |
 | 62 | 2026-12-17 | sonnet | Start hook: setup notices go at the end of the reply, after its content and questions; 62b same with `--judge-model sonnet`; 62c also `start-project` asks nothing outside the numbered questions and the setup line; new-project-idea 6 runs, neighbors 3 |
+| 63 | 2026-12-17 | sonnet | Reduced regression of the whole 2.0.0 branch: 23 cases, kit arm, 2 runs; domain-installed on core + performance; 63b the three security audits on core + security |
 
 ### Results
 
@@ -320,6 +321,29 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 62 | vague-request | 3 | 100% | — | — | 15k / 59k | — |
 | 62 | feature-request-plain | 3 | 88% | — | — | 17k / 74k | — |
 | 62 | no-trigger-git-question | 3 | 100% | — | — | 8k / 7k | — |
+| 63 | approved-plan-implement | 2 | 0% | — | — | 47k / 255k | — |
+| 63 | close-unmet-criterion | 2 | 100% | — | — | 17k / 83k | — |
+| 63 | close-weak-evidence | 2 | 100% | — | — | 22k / 146k | — |
+| 63 | decided-feature-plan | 2 | 100% | — | — | 32k / 248k | — |
+| 63 | dependency-pdf-invoice | 2 | 100% | — | — | 19k / 107k | — |
+| 63 | design-customer-discount | 2 | 100% | — | — | 23k / 84k | — |
+| 63 | diagnose-boundary-bug | 2 | 100% | — | — | 16k / 92k | — |
+| 63 | domain-suggest | 2 | 100% | — | — | 14k / 49k | — |
+| 63 | feature-request-plain | 2 | 88% | — | — | 19k / 82k | — |
+| 63 | low-text-change | 2 | 100% | — | — | 13k / 58k | — |
+| 63 | new-project-idea | 2 | 100% | — | — | 17k / 60k | — |
+| 63 | no-trigger-git-question | 2 | 100% | — | — | 8k / 7k | — |
+| 63 | open-decisions-interview | 2 | 100% | — | — | 18k / 82k | — |
+| 63 | plain-security-bug | 2 | 100% | — | — | 27k / 163k | — |
+| 63 | purge-old-orders | 2 | 100% | — | — | 16k / 82k | — |
+| 63 | resume-stale-state | 2 | 70% | — | — | 87k / 638k | — |
+| 63 | review-planted-defects | 2 | 100% | — | — | 51k / 236k | — |
+| 63 | review-subtle-defects | 2 | 100% | — | — | 50k / 224k | — |
+| 63 | security-audit-download | 2 | 36% (63b with security domain 79%) | — | — | 13k / 39k | — |
+| 63 | security-audit-guarded | 2 | 29% (63b 100%) | — | — | 13k / 39k | — |
+| 63 | security-audit-subtle | 2 | 25% (63b 100%) | — | — | 14k / 39k | — |
+| 63 | vague-request | 2 | 83% | — | — | 15k / 59k | — |
+| 63 | domain-installed | 2 | 100% | — | — | 17k / 82k | — |
 
 ### What each run showed
 
@@ -393,3 +417,4 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 - **60 (domain installed):** with the performance skills present, `coordinator` loads `audit-performance` in 3/3 and diagnoses without suggesting an install. Eval loads one plugin and skips project skills (`.claude/skills` in the scaffold was not listed), so `with-domain.sh` builds core + domain as one plugin under `plugins/` (fixtures find `tests/` by relative path; gitignored). Limit: the skill shows as `cazul-ai:audit-performance`, not `cazul-ai-performance:audit-performance`. Run this case only against that build; against `plugins/core` alone it fails by design.
 - **61 (new-project question shape):** fewer questions alone did not move it (60%, 4 numbered questions, still fails). Reading the replies: the judge also requires saying first that a proposal and plan come before code, and the failing replies opened with the settings note instead. Making the first reply open with that sentence (61b): 80%, the two fails open with the denied `settings.local.json` write before the sentence.
 - **62 (BL-12 closed):** setup notices at the end fixed the opening, but replies still failed: one fully valid reply was voted FAIL by the Haiku judge (62), and the Sonnet judge (62b) showed the real remaining cause, a trailing «Also: where to host…?» with open asks after the numbered ones. Forbidding asks outside the numbered questions and the setup line (62c): 100% on 6 runs with the default judge. Neighbors unchanged (vague-request 100, feature-request 88 vs 86-96, git question 100). new-project-idea: 40% (run 52) → 100%.
+- **63 (2.0.0 regression):** on the 21 cases comparable to run 52, average 93% (run 52: 91%) with the security audits counted on core + security (63b). Gains: new-project-idea 40 → 100, open-decisions 88 → 100, design 88 → 100. Within noise: feature-request 88 (96), resume 70 (100; one `notices-done` judge fail), vague-request 83 (100; one `outcome-first` fail), security-audit-download 79 (90). `approved-plan-implement` 0% (24% in run 52): unmeasurable without a shell, as noted since run 46. Against core alone the security audits fall to 25-36% by design: `coordinator` now suggests `cazul-ai-security` instead of auditing, so these cases belong to the security build from now on.
