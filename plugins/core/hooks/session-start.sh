@@ -95,27 +95,34 @@ fi
 # to it in the marketplace cache) and `project.md` does not name it.
 domain_map="$plugin_root/skills/coordinator/assets/domains.md"
 if [ -f "$domain_map" ]; then
-  # One line per Stack row: plugin, first skill, then the file patterns, tab-separated.
-  while IFS=$'\t' read -r stack_plugin stack_skill stack_globs; do
+  # One line per Stack row: plugin, first skill (`-` if none), then the file patterns, tab-separated.
+  # POSIX sh only (dash on Linux): no arrays or process substitution; the find expression is built in "$@".
+  stack_rows="$(awk -F'|' '/^\| Stack:/ {
+      globs = ""; s = $2
+      while (match(s, /`[^`]+`/)) { globs = globs " " substr(s, RSTART + 1, RLENGTH - 2); s = substr(s, RSTART + RLENGTH) }
+      plugin = ""; skill = "-"
+      if (match($3, /`[^`]+`/)) plugin = substr($3, RSTART + 1, RLENGTH - 2)
+      if (match($4, /`[^`]+`/)) skill = substr($4, RSTART + 1, RLENGTH - 2)
+      if (globs != "" && plugin != "") printf "%s\t%s\t%s\n", plugin, skill, globs }' "$domain_map")"
+  tab="$(printf '\t')"
+  while IFS="$tab" read -r stack_plugin stack_skill stack_globs; do
+    [ -n "$stack_plugin" ] || continue
     [ -d "$plugin_root/skills/$stack_skill" ] && continue
     [ -d "$plugin_root/../../$stack_plugin" ] && continue
     [ -f "$project_file" ] && grep -q "$stack_plugin" "$project_file" && continue
-    find_args=()
     set -f
+    set --
     for glob in $stack_globs; do
-      [ ${#find_args[@]} -gt 0 ] && find_args+=(-o)
-      find_args+=(-name "$glob")
+      [ $# -gt 0 ] && set -- "$@" -o
+      set -- "$@" -name "$glob"
     done
     set +f
-    if [ -n "$(find "$project_dir" -maxdepth 3 \( "${find_args[@]}" \) -not -path '*/node_modules/*' -print -quit 2>/dev/null)" ]; then
+    if [ -n "$(find "$project_dir" -maxdepth 3 \( "$@" \) -not -path '*/node_modules/*' -print -quit 2>/dev/null)" ]; then
       add_notice "cazul-ai: this project's stack has an optional kit plugin, \`$stack_plugin\`, and it is not installed. Without stopping the work, tell the human in one line and suggest \`/plugin install $stack_plugin@cazul-ai\` (never install it); note their answer in \`## Skills\` of \`.cazul/project.md\` so it is suggested once."
     fi
-  done < <(awk -F'|' '/^\| Stack:/ {
-      globs = ""; s = $2
-      while (match(s, /`[^`]+`/)) { globs = globs " " substr(s, RSTART + 1, RLENGTH - 2); s = substr(s, RSTART + RLENGTH) }
-      match($3, /`[^`]+`/); plugin = substr($3, RSTART + 1, RLENGTH - 2)
-      match($4, /`[^`]+`/); skill = substr($4, RSTART + 1, RLENGTH - 2)
-      if (globs != "" && plugin != "") printf "%s\t%s\t%s\n", plugin, skill, globs }' "$domain_map")
+  done <<EOF
+$stack_rows
+EOF
 fi
 
 # Language and Docs language: the session reads them even if it does not load `ground-rules` (e.g. when it

@@ -13,6 +13,17 @@ $shell = (Get-Command sh -ErrorAction SilentlyContinue)?.Source
 if (-not $shell) { $shell = Join-Path $env:ProgramFiles 'Git/usr/bin/sh.exe' }
 if (-not (Test-Path -LiteralPath $shell)) { throw 'Cannot find `sh` (install Git for Windows)' }
 
+# On Linux `sh` is dash, which has no arrays or process substitution: both hooks must parse under a POSIX shell.
+$dash = Join-Path (Split-Path $shell -Parent) 'dash.exe'
+if (-not (Test-Path -LiteralPath $dash)) { $dash = (Get-Command dash -ErrorAction SilentlyContinue)?.Source }
+if ($dash) {
+    foreach ($hook in 'session-start.sh', 'pre-compact.sh') {
+        & $dash -n (Join-Path $PSScriptRoot $hook)
+        if ($LASTEXITCODE -ne 0) { throw "$hook does not parse under dash (POSIX sh)" }
+    }
+    Write-Host 'OK: both hooks parse under dash (POSIX sh, as on Linux)'
+}
+
 $coordinatorLine = 'cazul-ai is active in this project: before the first action on any request in this repo, load skill `coordinator`; a delegated task follows its assignment instead.'
 
 # Setup notices go last, after this header, which is printed only when there is at least one notice.
