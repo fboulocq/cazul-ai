@@ -32,6 +32,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 ### Added
 
 - Six domain plugins registered in `.claude-plugin/marketplace.json`: `cazul-ai-operations`, `cazul-ai-data`, `cazul-ai-performance`, `cazul-ai-security`, `cazul-ai-quality`, `cazul-ai-automation`. `cazul-ai-operations` is recommended for any backend app.
+- `technical-design-conventions` is shorter (9.9k → 5.9k characters): what each document holds and the contract rules moved to files read when writing that document; the glossary and the Technical Design offer stay in the skill.
 - Configuration guide: the orchestrating session needs effort `medium` or higher (measured on Opus: `low` skips scoping and the question shape).
 - Domain map in `coordinator` (`assets/domains.md`): which topic belongs to which plugin. When the plugin is missing, `coordinator` suggests `/plugin install cazul-ai-<domain>@cazul-ai` and never installs it.
 - Real-session eval case `domain-suggest`: a slowness request with no domain plugin installed must end in the suggestion, not in the agent auditing it itself.
