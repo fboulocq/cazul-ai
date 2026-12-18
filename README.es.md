@@ -40,7 +40,20 @@ claude plugin install cazul-ai@cazul-ai
 claude plugin install cazul-ai-operations@cazul-ai   # cualquier dominio que necesites
 ```
 
-Sumá `--scope local` para probarlo en un repo. Actualizar: `claude plugin update cazul-ai@cazul-ai`. Apagarlo en un repo: `claude plugin disable cazul-ai@cazul-ai --scope local`.
+**Dónde queda prendido.** Sumá `--scope` a cada instalación:
+
+| Scope | Prendido en | Se guarda en |
+|---|---|---|
+| `user` (por defecto) | todos tus repos | `~/.claude/settings.json` |
+| `project` | este repo, para todo el equipo | `.claude/settings.json` (va a Git) |
+| `local` | este repo, solo para vos | `.claude/settings.local.json` |
+
+**Cómo arranca.** Opción `start_mode`, con `--config start_mode=manual` o en `/plugin` → `cazul-ai` → Configure options:
+
+- `auto` (por defecto): cada sesión arranca con `coordinator`, que elige la skill siguiente.
+- `manual`: no agrega nada al arrancar; escribí `/coordinator`, o cualquier skill del kit, cuando lo quieras.
+
+Los dos recuperan el trabajo en curso después de compactar, en repos con `.cazul/`. Actualizar: `claude plugin update cazul-ai@cazul-ai`. Apagarlo en un repo: `claude plugin disable cazul-ai@cazul-ai --scope local`.
 
 Escribe `.cazul/` (memoria) y `docs/plans/` en tu repo, y ajustes solo con tu sí. Sin llamadas de red ni telemetría.
 

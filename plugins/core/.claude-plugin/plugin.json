@@ -43,6 +43,13 @@
     "./skills/workflow-conventions"
   ],
   "userConfig": {
+    "start_mode": {
+      "type": "string",
+      "title": "How the kit starts",
+      "description": "auto: every session starts with the coordinator skill. manual: nothing is added at start; type /coordinator when you want the kit. Both keep the thread of work in progress after a compaction.",
+      "options": ["auto", "manual"],
+      "default": "auto"
+    },
     "review_timing": {
       "type": "string",
       "title": "When the code is reviewed",

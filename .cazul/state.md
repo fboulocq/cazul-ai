@@ -15,6 +15,7 @@
 - [x] README and site rework (approved 2026-12-18), animated domain cards
 - [x] `cazul-ai-dotnet`: 10 skills translated from the human's personal skills (originals untouched); `write-skill` stack rule; `coordinator` offers a stack plugin once; eval cases `dotnet-suggest`, `dotnet-installed`
 - [x] Run 66 (+b-d): in line with run 63; dotnet-installed 100%, dotnet-suggest offer 3/6 (BL-18)
+- [x] Option `start_mode` (auto/manual) and install scopes in README; run 67: manual 92-100%, auto in line with 66
 - [ ] PR to main + tag `v2.0.0` + GitHub Release, each with the human's approval
 
 ## In flight

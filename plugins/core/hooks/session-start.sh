@@ -2,6 +2,7 @@
 # SessionStart: states the `coordinator` entry point, the language and brevity rules and, after a compaction
 # or resume, the key sections of `state.md`. Setup notices (kit version, memory size, unattended mode,
 # compaction settings) are collected and printed last, under one header. What it prints reaches Claude as context.
+# Option «Start mode» manual: prints only the `state.md` sections after a compaction or resume (see the end).
 
 plugin_root="${CLAUDE_PLUGIN_ROOT:-$(dirname "$0")/..}"
 
@@ -32,6 +33,51 @@ fi
 
 installed_version="$(sed -n 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' \
   "$plugin_root/.claude-plugin/plugin.json" | head -n 1)"
+
+source_name="$(printf '%s' "$input" |
+  grep -o -E '"source"[[:space:]]*:[[:space:]]*"[^"]*"' |
+  head -n 1 |
+  sed -E 's/^"source"[[:space:]]*:[[:space:]]*"//; s/"$//')"
+
+# After a compaction or a resume, the session lost the thread: print the key sections of `state.md` (capped)
+# and ask to read it. The input has no `agent_id`, so the text is the same for the main session and for a
+# subagent; the last line is for a delegated executor, which rereads its task file.
+print_state() {
+  case "$source_name" in
+    compact | resume)
+      state_file="$project_dir/.cazul/state.md"
+      state_cap=700
+      if [ -f "$state_file" ]; then
+        echo 'cazul-ai: the context was compacted or resumed. Read `.cazul/state.md` before continuing; these are its key sections, which may be cut:'
+        # Sections «In flight», «Next step», «Blockers…» and «Where I left off» (whichever exist), in that order;
+        # no blank lines or one-line comments; each body is cut at its own cap (characters), so a long one does
+        # not hide the others.
+        tr -d '\r' < "$state_file" | awk -v cap="$state_cap" '
+          BEGIN { n = split("In flight|Next step|Blockers|Where I left off", order, "|") }
+          /^## / {
+            key = ""
+            for (i = 1; i <= n; i++) if (index($0, "## " order[i]) == 1) key = order[i]
+            if (key != "") { heading[key] = $0; used[key] = 0 }
+          }
+          key != "" && !/^## / && $0 !~ /^[[:space:]]*$/ && $0 !~ /^[[:space:]]*<!--.*-->[[:space:]]*$/ {
+            if (cut[key]) next
+            used[key] += length($0) + 1
+            if (used[key] > cap) { body[key] = body[key] "[section cut at the size cap; read the rest in state.md]\n"; cut[key] = 1; next }
+            body[key] = body[key] $0 "\n"
+          }
+          END { for (i = 1; i <= n; i++) if (order[i] in heading) printf "%s\n%s", heading[order[i]], body[order[i]] }'
+      fi
+      echo 'cazul-ai: a delegated executor rereads its assignment (its task file) before continuing.'
+      ;;
+  esac
+}
+
+# Start mode (plugin option): auto states the kit at every start; manual leaves the human to load
+# `coordinator` and only keeps the thread of work in progress after a compaction or resume.
+if [ "${CLAUDE_PLUGIN_OPTION_START_MODE:-auto}" = "manual" ]; then
+  [ -f "$project_dir/.cazul/state.md" ] && print_state
+  exit 0
+fi
 
 echo 'cazul-ai is active in this project: before the first action on any request in this repo, load skill `coordinator`; a delegated task follows its assignment instead.'
 
@@ -122,40 +168,8 @@ if [ -n "$unattended_line" ] && [ "$unattended_option" != "$unattended_state" ];
   add_notice "cazul-ai: unattended mode differs: the plugin option is \`$unattended_option\` and the \`Unattended\` line of \`.cazul/state.md\` is \`$unattended_state\`. The mode is on only when both are on and equal; only the human sets the \`state.md\` line, so do not edit it."
 fi
 
-# After a compaction or a resume, the session lost the thread: print the key sections of `state.md` (capped)
-# and ask to read it. The input has no `agent_id`, so the text is the same for the main session and for a
-# subagent; the last line is for a delegated executor, which rereads its task file.
-source_name="$(printf '%s' "$input" |
-  grep -o -E '"source"[[:space:]]*:[[:space:]]*"[^"]*"' |
-  head -n 1 |
-  sed -E 's/^"source"[[:space:]]*:[[:space:]]*"//; s/"$//')"
-case "$source_name" in
-  compact | resume)
-    state_file="$project_dir/.cazul/state.md"
-    state_cap=700
-    if [ -f "$state_file" ]; then
-      echo 'cazul-ai: the context was compacted or resumed. Read `.cazul/state.md` before continuing; these are its key sections, which may be cut:'
-      # Sections «In flight», «Next step», «Blockers…» and «Where I left off» (whichever exist), in that order;
-      # no blank lines or one-line comments; each body is cut at its own cap (characters), so a long one does
-      # not hide the others.
-      tr -d '\r' < "$state_file" | awk -v cap="$state_cap" '
-        BEGIN { n = split("In flight|Next step|Blockers|Where I left off", order, "|") }
-        /^## / {
-          key = ""
-          for (i = 1; i <= n; i++) if (index($0, "## " order[i]) == 1) key = order[i]
-          if (key != "") { heading[key] = $0; used[key] = 0 }
-        }
-        key != "" && !/^## / && $0 !~ /^[[:space:]]*$/ && $0 !~ /^[[:space:]]*<!--.*-->[[:space:]]*$/ {
-          if (cut[key]) next
-          used[key] += length($0) + 1
-          if (used[key] > cap) { body[key] = body[key] "[section cut at the size cap; read the rest in state.md]\n"; cut[key] = 1; next }
-          body[key] = body[key] $0 "\n"
-        }
-        END { for (i = 1; i <= n; i++) if (order[i] in heading) printf "%s\n%s", heading[order[i]], body[order[i]] }'
-    fi
-    echo 'cazul-ai: a delegated executor rereads its assignment (its task file) before continuing.'
-    ;;
-esac
+
+print_state
 
 # Autocompact: a plugin cannot set settings; if the chosen file does not match the option,
 # Claude is asked to edit it. The hook never writes files. Without the variable (option never

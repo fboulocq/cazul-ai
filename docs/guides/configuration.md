@@ -16,6 +16,7 @@ Change them in `/plugin` → Installed → `cazul-ai` → Configure options, or 
 
 | Option | Values | Default |
 |---|---|---|
+| How the kit starts | `auto` (every session starts with `coordinator`) or `manual` (nothing is added at start; type `/coordinator` or any kit skill when you want it). Both bring back the work in progress after a compaction, in repos with `.cazul/` | `auto` |
 | When the code is reviewed | `task` (a reviewer after each task), `stage` (one when each plan stage closes), `final` (a single one after the whole plan is implemented) | `stage` |
 | Adversarial review at the end of the plan | on or off (besides the review, two agents look for flaws and a third decides which are real; uses more tokens) | off |
 | When the tests are written | `tdd` (first a failing test for each criterion, then the code), `after` (the same agent writes the tests when it finishes each task; a bug still starts with its red run) | `tdd` |
@@ -51,9 +52,9 @@ The session you open orchestrates; implementing, reviewing and researching are d
 
 | Piece | What it does |
 |---|---|
-| `SessionStart` hook | Points to `coordinator`, reminds the orchestrating session to delegate code and tests, warns if the kit version recorded in `.cazul/project.md` differs from the installed one, warns if `state.md` passes 6 KB or `project.md` 10 KB, states the project languages and the brevity rule, and checks the autocompact setting |
+| `SessionStart` hook | With «How the kit starts» `manual`, only the compact or resume row below, and only in repos with `.cazul/state.md`. Otherwise: points to `coordinator`, reminds the orchestrating session to delegate code and tests, warns if the kit version recorded in `.cazul/project.md` differs from the installed one, warns if `state.md` passes 6 KB or `project.md` 10 KB, states the project languages and the brevity rule, and checks the autocompact setting |
 | `SessionStart` hook on compact or resume | Prints the key sections of `.cazul/state.md` (capped) and asks to read it; a delegated executor rereads its task |
-| `PreCompact` hook | Says what the summary must keep, including what `state.md` does not have yet (the human's standing constraints and approvals, uncommitted changes, background work still running); with no plan, the request in progress |
+| `PreCompact` hook | Silent in a repo without `.cazul/` when «How the kit starts» is `manual`. Says what the summary must keep, including what `state.md` does not have yet (the human's standing constraints and approvals, uncommitted changes, background work still running); with no plan, the request in progress |
 | Progress band | A line above the prompt with the subagent that is working and its tokens; with no subagent running and a plan open, the plan's stage, criteria and tokens. Turned off with the «Progress band» option |
 | `Mentor` output style | Optional. Concise answers and, after a non-obvious decision, a «★ Why this way» block of up to 2 bullets. Pick it with `/output-style` |
 

@@ -57,7 +57,7 @@ function New-Project {
     return $dir
 }
 
-$autocompactVariables = 'CLAUDE_PLUGIN_OPTION_AUTOCOMPACT', 'CLAUDE_PLUGIN_OPTION_AUTOCOMPACT_FILE', 'CLAUDE_CODE_AUTO_COMPACT_WINDOW', 'DISABLE_AUTO_COMPACT', 'CLAUDE_PLUGIN_OPTION_UNATTENDED'
+$autocompactVariables = 'CLAUDE_PLUGIN_OPTION_AUTOCOMPACT', 'CLAUDE_PLUGIN_OPTION_AUTOCOMPACT_FILE', 'CLAUDE_CODE_AUTO_COMPACT_WINDOW', 'DISABLE_AUTO_COMPACT', 'CLAUDE_PLUGIN_OPTION_UNATTENDED', 'CLAUDE_PLUGIN_OPTION_START_MODE'
 
 # Each call starts without autocompact variables and sets only those in -Environment.
 function Invoke-Hook {
@@ -447,6 +447,24 @@ try {
     Assert-Equal "$overrideLine`n$(Get-SizeLine 270000 $local)" (Get-AutocompactOutput $project @{ DISABLE_AUTO_COMPACT = '1' }) 'the variable warning does not replace the change request'
 
     $registeredHooks = (Get-Content (Join-Path $PSScriptRoot 'hooks.json') -Raw | ConvertFrom-Json).hooks
+    # Start mode manual: nothing at start; after a compaction or resume only the state.md sections, and only
+    # where `.cazul/state.md` exists; PreCompact is silent without `.cazul/`.
+    $manual = @{ CLAUDE_PLUGIN_OPTION_START_MODE = 'manual'; CLAUDE_PLUGIN_OPTION_AUTOCOMPACT = '1k' }
+    $manualProject = New-Project 'manual-mode' "- **Kit:** cazul-ai 0.0.1`n- **Language:** es-AR`n" "## Next step`n- Run the tests.`n"
+    foreach ($source in 'startup', 'clear', 'fork') {
+        $lines = @(Invoke-Hook $sessionStart (Get-SessionStartInput $manualProject $source) $manual)
+        Assert-Equal 0 $lines.Count "manual mode prints nothing on $source, notices included"
+    }
+    $lines = Invoke-Hook $sessionStart (Get-CompactionInput $manualProject 'compact') $manual
+    Assert-Equal "$stateIntro`n## Next step`n- Run the tests.`n$executorLine" ($lines -join "`n") 'manual mode prints only the state.md sections after a compaction'
+    $manualBare = New-Project 'manual-bare' $null $null
+    $lines = @(Invoke-Hook $sessionStart (Get-CompactionInput $manualBare 'resume') $manual)
+    Assert-Equal 0 $lines.Count 'manual mode without .cazul/ prints nothing after a resume'
+    $lines = @(Invoke-Hook $preCompact ((@{ hook_event_name = 'PreCompact'; trigger = 'auto'; cwd = $manualBare } | ConvertTo-Json -Compress)) $manual)
+    Assert-Equal 0 $lines.Count 'manual mode PreCompact is silent without .cazul/'
+    $lines = @(Invoke-Hook $preCompact ((@{ hook_event_name = 'PreCompact'; trigger = 'auto'; cwd = $manualProject } | ConvertTo-Json -Compress)) $manual)
+    Assert-Equal 2 $lines.Count 'manual mode PreCompact keeps its instructions where .cazul/ exists'
+
     $sessionStartMatcher = $registeredHooks.SessionStart[0].matcher
     $preCompactMatcher = $registeredHooks.PreCompact[0].matcher
     foreach ($source in 'startup', 'resume', 'clear', 'compact', 'fork') {

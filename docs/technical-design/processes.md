@@ -20,7 +20,7 @@ For each process: what triggers it, its steps and what happens if it fails. The 
 
 - **Trigger:** the agent opens, resumes, clears or compacts a session in a project with the kit; or the human does not know what comes next.
 - **Steps:**
-  1. The `SessionStart` hook names `coordinator` as the entry point and warns if the kit version recorded in `.cazul/project.md` differs from the installed one.
+  1. The `SessionStart` hook names `coordinator` as the entry point and warns if the kit version recorded in `.cazul/project.md` differs from the installed one. With option «How the kit starts» `manual` it adds nothing and the human types `/coordinator`.
   2. `coordinator` loads `ground-rules` and identifies the goal, folder and stack of each component with minimal evidence.
   3. If `.cazul/` exists, it reads `project.md` and resumes with `coordinator`'s «Continuity» (`state.md`, checked against `git log` and `git status`).
   4. If it does not exist, it asks once whether the memory is versioned or outside Git and, in the same question, the two languages (`Language`, which it proposes from the human's message, and `Docs language`, which it neither infers nor proposes), and creates `project.md`, `state.md` and `agent-routing.json`.
@@ -110,7 +110,7 @@ For each process: what triggers it, its steps and what happens if it fails. The 
 
 - **Trigger:** starting, resuming, clearing, compacting or forking a session in Claude Code (`plugins/core/hooks/hooks.json`).
 - **Steps:**
-  1. `plugins/core/hooks/session-start.sh` reads the project directory from the input JSON and the installed version from `plugins/core/.claude-plugin/plugin.json`.
+  1. `plugins/core/hooks/session-start.sh` reads the project directory from the input JSON and the installed version from `plugins/core/.claude-plugin/plugin.json`. With option «How the kit starts» `manual` it only does the compact-or-resume step below, where `.cazul/state.md` exists, and stops.
   2. It prints that the entry point is `coordinator`, except in a delegated task, which follows its assignment, and that the orchestrating session delegates code and tests (`implement-task`) to the implementer; a trivial change goes to the trivial `Implement` row or, without one, the orchestrator makes it (skill `delegate-work`). It also prints the language of the dialogue and of the documents (or that the reply follows the human's language if the project declares none) and a brevity line. Since it also runs on compaction, the rule survives even if no skill stays loaded.
   3. If `.cazul/project.md` records another version, it prints the notice to use `sync-setup`.
   4. If `.cazul/state.md` is over 6 KB or `project.md` over 10 KB, it prints one line per file asking to rewrite or trim it (skill `coordinator`).

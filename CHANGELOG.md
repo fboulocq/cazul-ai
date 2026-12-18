@@ -32,6 +32,7 @@ Notable changes to the kit are documented here. It follows [Keep a Changelog](ht
 ### Added
 
 - Stack plugin `cazul-ai-dotnet`: ten optional .NET skills, nine companions of a core or domain skill (each names its base skill and plugin) plus `dotnet-conventions`, the author's opinionated C#/.NET view, to adopt, adapt or leave out. A `Stack:` row in the domain map lists it; the start hook reads those rows and asks to offer an uninstalled stack plugin once when the project matches (a new stack is one more row, no core code). The validator checks each `Stack:` row and ignores throwaway `plugins/.eval-*` builds.
+- Option «How the kit starts» (`start_mode`): `auto` (default, as before) or `manual`, where the start hook adds nothing and the human types `/coordinator` or any kit skill; after a compaction or resume both bring back the key sections of `state.md`, and in `manual` only in repos with `.cazul/` (the compaction hook is silent elsewhere). The README and site explain it with the three install scopes (`user`, `project`, `local`).
 - `write-skill`: a stack skill goes in that stack's plugin (`plugins/<stack>/`); core and domain skills never depend on a stack.
 - README and site rework: install and domains first, images for domains, flow and the with/without measurement (run 65), animated domain cards.
 - Six domain plugins registered in `.claude-plugin/marketplace.json`: `cazul-ai-operations`, `cazul-ai-data`, `cazul-ai-performance`, `cazul-ai-security`, `cazul-ai-quality`, `cazul-ai-automation`. `cazul-ai-operations` is recommended for any backend app.

@@ -109,6 +109,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 66b | 2026-12-18 | sonnet | dotnet-suggest after the start hook reads the `Stack:` rows of the domain map (two 3-run batches) |
 | 66c | 2026-12-18 | sonnet | Re-run with 3 runs of the three cases that dropped in 66 (2 runs): new-project-idea, open-decisions-interview, security-audit-guarded (core + security) |
 | 66d | 2026-12-18 | sonnet | dotnet-suggest with the stack notice reworded like the version notice («Without stopping the work, tell the human in one line…»), 6 runs |
+| 67 | 2026-12-18 | sonnet | Option `start_mode`: a throwaway build with `manual` as default (no start hook context) on the new manual-coordinator case (prompt starts with `/coordinator`) and two core cases; `auto` regression on three core cases |
 
 ### Results
 
@@ -391,6 +392,12 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 66c | open-decisions-interview | 3 | 100% | — | — | 19k / 82k | — |
 | 66c | security-audit-guarded | 3 | 100% | — | — | 19k / 99k | — |
 | 66d | dotnet-suggest | 6 | 70% (offer 3/6; the work itself 6/6) | — | — | — | — |
+| 67 | manual-coordinator (manual) | 3 | 92% (scope-for-approval 2/3) | — | — | 19k / 84k | — |
+| 67 | feature-request-plain (manual) | 2 | 100% (scope-change fires from its description, without the hook) | — | — | 18k / 81k | — |
+| 67 | no-trigger-git-question (manual) | 2 | 100% | — | — | 8k / 7k | — |
+| 67 | feature-request-plain (auto) | 2 | 94% | — | — | 18k / 105k | — |
+| 67 | resume-stale-state (auto) | 2 | 70% (as in 66) | — | — | 73k / 386k | — |
+| 67 | no-trigger-git-question (auto) | 2 | 100% | — | — | 8k / 7k | — |
 
 ### What each run showed
 
