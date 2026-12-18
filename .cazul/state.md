@@ -41,11 +41,11 @@
 
 ## Where I left off
 
-- 2.0.0 committed locally on `feat/core-and-domains`; Opus medium 93% (run 56); coordinator trimmed to 7.6k with no loss (run 57); effort minimum documented; BL-12 still 40% (run 58). technical-design-conventions trimmed to 5.9k with no loss (run 59, BL-13 closed).
+- 2.0.0 committed locally on `feat/core-and-domains`; Opus medium 93% (run 56); coordinator trimmed to 7.6k with no loss (run 57); effort minimum documented; BL-12 still 40% (run 58). technical-design-conventions trimmed to 5.9k with no loss (run 59, BL-13 closed). Domain-installed case 100% (run 60).
 
 ## Next step
 
-- Human decides the next backlog item: BL-16 (eval with a domain installed), BL-12 (new-project question shape), BL-10 (automate-process, own plan).
+- Human decides the next backlog item: BL-12 (new-project question shape), BL-10 (automate-process, own plan).
 - Run: `claude plugin eval plugins/core [--case X] [--runs N] --scaffold --keep-temp --allow-tools Edit Write --model sonnet --no-publish --trust-plugin -j 6 --json plugins/core/evals/results/<run>.json`, then `python -I plugins/core/evals/summarize.py <json>`; remove the `claude-eval-*` temp folders afterwards.
 
 ## Blockers and pending decisions

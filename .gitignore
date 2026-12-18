@@ -18,3 +18,4 @@ obj/
 
 # Raw eval output (results are summarized in plugins/core/evals/RUNS.md)
 plugins/core/evals/results/
+plugins/.eval-*/

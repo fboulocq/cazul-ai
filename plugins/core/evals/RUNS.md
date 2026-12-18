@@ -99,6 +99,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 57 | 2026-12-17 | sonnet | `coordinator` SKILL.md trimmed 10.7k → 7.6k (continuity, reply shapes, project skills to assets), kit arm, 3 runs, 12 cases that go through coordinator; 57b/57c reruns |
 | 58 | 2026-12-17 | sonnet | `coordinator` «Outcome first»: asked together with a round, it is one of its 5 questions; kit arm, 3 runs |
 | 59 | 2026-12-17 | sonnet | `technical-design-conventions` trimmed 9.9k → 5.9k (document rules and contract rules to assets, BL-13), kit arm, 3 runs; 59b design-customer-discount 6 runs |
+| 60 | 2026-12-17 | sonnet | New case domain-installed (BL-16) against core + performance built by `evals/with-domain.sh performance plugins/.eval-performance`, kit arm, 3 runs |
 
 ### Results
 
@@ -311,6 +312,7 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 | 59 | design-customer-discount | 3 | 75% (59b 6 runs 100%) | — | — | 21k / 75k | — |
 | 59 | decided-feature-plan | 3 | 100% | — | — | 31k / 194k | — |
 | 59 | new-project-idea | 3 | 60% | — | — | 18k / 84k | — |
+| 60 | domain-installed | 3 | 100% | — | — | 19k / 90k | — |
 
 ### What each run showed
 
@@ -381,3 +383,4 @@ claude plugin eval plugins/core [--case <one case>] --scaffold --keep-temp --all
 - **57 (coordinator trimmed):** same 93% average on the 12 cases as run 52, fewer tokens (resume-stale-state 47k / 271k vs 72k / 433k). Two cases dropped steadily over 6 runs: open-decisions (77% vs 88%) and feature-request (86% vs 96%). Cause: the trim dropped «Questions come from the tensions» from «Rounds»; the `grounded` and `interview-shape` judges failed. Restored it (57c): open-decisions 100%, feature-request 92%. Lesson: in an entry skill, a clause that says where questions come from is behavior, not wording.
 - **58 (outcome inside the cap):** no regression; new-project-idea unchanged at 40%. The replies have 5 numbered questions plus the grouped setup line; the judge fails them because the fifth question is open, bundles several asks and has no recommendation. BL-12 rewritten with that cause.
 - **59 (technical-design-conventions trimmed):** no loss. design-customer-discount 75% on 3 runs, then 100% on 6 (59b): the two fails asked rounding with a worked example and the judge still voted FAIL, so judge noise (the case has ranged 62-100% across runs 44-56). decided-feature-plan 100%, new-project-idea 60% (base 40%).
+- **60 (domain installed):** with the performance skills present, `coordinator` loads `audit-performance` in 3/3 and diagnoses without suggesting an install. Eval loads one plugin and skips project skills (`.claude/skills` in the scaffold was not listed), so `with-domain.sh` builds core + domain as one plugin under `plugins/` (fixtures find `tests/` by relative path; gitignored). Limit: the skill shows as `cazul-ai:audit-performance`, not `cazul-ai-performance:audit-performance`. Run this case only against that build; against `plugins/core` alone it fails by design.
