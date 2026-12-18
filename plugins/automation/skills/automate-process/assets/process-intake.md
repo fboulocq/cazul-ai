@@ -1,6 +1,6 @@
 # Process intake: <process name>
 
-Fill it with the person, in rounds of at most 5 questions. Mark unknowns as `?`, do not guess.
+Fill it with the person, in rounds as in skill `coordinator`, «Interview». Mark unknowns as `?`, do not guess.
 
 - **Goal:** what the process achieves, in one sentence.
 - **Who asks for it, and how often:** <person or team> · <frequency or trigger>

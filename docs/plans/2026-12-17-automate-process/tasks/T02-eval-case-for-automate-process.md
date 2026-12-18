@@ -21,7 +21,7 @@
 ## Implemented
 
 - **Executor:** orchestrator · opus
-- **Commit:** `uncommitted`
+- **Commit:** `50f888d`
 - **Tokens:** 25k
 - **Locations:** 1 outside, 0 wrong
 

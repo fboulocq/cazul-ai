@@ -9,12 +9,12 @@ Turns a process a person does by hand into skills they can run. You interview, m
 
 ## Steps
 
-1. **Interview.** Fill the [intake](assets/process-intake.md) with the person: steps as done today, inputs and outputs, systems touched, frequency, who asks for it. Rounds of at most 5 questions, in the question shape (skill `coordinator`, «Question»); ask what the rest depends on first. With the first round, state the rules of «Constraints» that apply as one `Assumptions` block (production read-only, writes elsewhere confirmed, no credentials in the skill); nothing is asked outside the round. Any repetitive process doable with the available tools qualifies, not only software.
-2. **Mark the risky steps.** For each step that touches a real system, say so and apply the rules in «Constraints». Show the list to the person.
+1. **Interview.** Fill the [intake](assets/process-intake.md) with the person: steps as done today, inputs and outputs, systems touched, frequency, who asks for it. Rounds and question shape as in skill `coordinator` («Interview», «Question»); ask what the rest depends on first. With the first round, state the rules of «Constraints» that apply as one `Assumptions` block (production read-only, writes elsewhere confirmed, no credentials in the skill); nothing is asked outside the round. Any repetitive process doable with the available tools qualifies, not only software.
+2. **Mark the risky steps.** Mark each step that touches a real system in the intake's `Risk` column and apply the rules in «Constraints». Show the list to the person.
 3. **Agree the closing check and the output template.**
    - Check: the step that proves the process worked («verify the database»); it is always the last step.
    - Template: what the person sees at the end instead of the raw detail of each step. Draft it from the [example](assets/output-template-example.md) and have the person adjust it.
-4. **Propose the split.** Look at what exists first: the person's skills, MCPs, scripts. Then propose one skill, several chained, or one that orchestrates others, with the reason. Name each MCP or connector the process lacks; do not build it. Write nothing until the person agrees.
+4. **Propose the split.** Look at what exists first: the person's skills, MCPs, scripts. Then propose one skill, several chained, or one that orchestrates others, with the reason. Name each MCP or connector the process lacks; do not build it. Write nothing until the person says yes to the split, the check and the template; silence or a vague reply is not a yes.
 5. **Hand the writing to `write-skill`** with the agreed steps, the risk rules, the closing check, the output template and the assets (scripts, template, check). Where: `~/.claude/skills/` unless the person picks another place.
 6. **Try it once with the person,** in development or as a dry run, step by step. Adjust the skills with `write-skill` until the person accepts the result and the output template. Only then is it done.
 

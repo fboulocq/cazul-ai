@@ -41,11 +41,11 @@ People automate repetitive work processes by explaining them to `write-skill` by
 
 ### S01 — A described process becomes agreed, tested skills
 
-- **Review:** pending
+- **Review:** round 1 · no blockers, F02 F04 F05 F06 F08 applied → [review](review.md#s01--round-1)
 
 - [x] **AC01 — Interview and split before writing**
   When a person describes a work process to automate → The system must ask about steps, inputs, outputs, systems and frequency, mark the risky steps and propose the skill split with the closing check and the output template → And it must write no skill before the person agrees.
-  Tested in eval case `automate-process-orders` (`plugins/core/evals`, run on core + automation) · Evidence: run 64b 100% (3/3), run 64 75% before the Assumptions fix · commit `uncommitted`
+  Tested in eval case `automate-process-orders` (`plugins/core/evals`, run on core + automation) · Evidence: run 64b 100% (3/3), run 64 75% before the Assumptions fix · commit `50f888d`
 
 - [ ] **AC02 — Writing and trial**
   When the person approves the split → The system must write the skills with `write-skill` in `~/.claude/skills/` unless the person picks another place → And run them once with the person, in development or dry, before calling them done.
@@ -53,7 +53,7 @@ People automate repetitive work processes by explaining them to `write-skill` by
 
 - [x] **AC03 — Discoverable**
   When a reader looks at the automation domain → The system must list `automate-process` in the plugin manifest, `docs/skills.md` and `CHANGELOG.md` → And `coordinator`'s domain map routes «automate a process» to `cazul-ai-automation`.
-  Tested in `scripts/check-skills.ps1` · Evidence: «✔ 39 skills without problems», rows in `docs/skills.md`, `domains.md`, CHANGELOG · commit `uncommitted`
+  Tested in `scripts/check-skills.ps1` · Evidence: «✔ 39 skills without problems», rows in `docs/skills.md`, `domains.md`, CHANGELOG · commit `50f888d`
 
 - [x] [T01 — Write the automate-process skill](tasks/T01-write-the-automate-process-skill.md) · 50k / 60-100k
 - [x] [T02 — Eval case for automate-process](tasks/T02-eval-case-for-automate-process.md) · 25k / 30-50k

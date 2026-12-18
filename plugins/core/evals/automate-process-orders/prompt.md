@@ -4,7 +4,7 @@ tags: [automate-process, domains]
 runs: 3
 max_turns: 25
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Agent, Edit, Write]
+allowed_tools: [Read, Glob, Grep, Skill, Agent, Write]
 ---
 
 Every week I move a customer's orders from production to development so QA can reproduce bugs. I connect to the production database, find the extract for that date, copy it to development with some SQL scripts, run the import job, and then check the development database. I want to automate this.
